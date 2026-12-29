@@ -169,8 +169,8 @@ PAL's names by member order. No address is copied from either PAL file:
 every address in the `jpn` branch's configuration was found in the Japanese
 ELF.
 
-This branch's tree was seeded from the `jpn` branch, so its names are the
-Japanese tree's.
+This branch's tree was seeded from the `kor` branch, itself seeded from the
+`jpn` branch, so its names are the Japanese tree's.
 
 The Japanese string literals in the sources (the EUC-JP files
 `.gitattributes` lists) are the program's own text, the messages and names
@@ -186,14 +186,16 @@ to its boot ELF either. Its names are the Korean tree's, carried to this ELF
 by the same instruction-stream correlation against the Korean build: of the
 5727 functions the census pairs, 5483 have equal bodies, and nearly all the
 others differ only in ids and counts that follow the tables' new rows. Every
-one of them compiles to this ELF's bytes at the address the link gives it. No
+one of them compiles to this ELF's bytes at the address the link gives it.
+The font library (below) pairs with no function of any other build, so its
+names are derived. No
 name or address comes from any file of the disc other than the user's own
 ELF.
 
 Of the user's disc the build reads `SYSTEM.CNF`, to find the boot file, and
 `SCCS_400.05`: it checks the ELF's SHA-1, generates the 72 data-only members
 from it (above) and, until its source is written, reads the words of the font
-library the disc alone links (`config/stubs.chn.txt`, written to gitignored
+library only this disc links (`config/stubs.chn.txt`, written to gitignored
 `build/chn/stubs/`). Every other function, the five VU1 microprograms and
 Sony's libraries are compiled or assembled from the tracked sources.
 `tools/extract_elf.sh` copies `SYSTEM.CNF` into gitignored `baserom/chn/`.

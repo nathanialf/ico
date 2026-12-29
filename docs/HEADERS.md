@@ -7,11 +7,11 @@ The evidence is the PAL disc's January 2002 listing (`SRCFILE.TXT`, an
 `objdump -dl` of the game with a source path and line on every instruction)
 and its `MAIN.MAP`; on `main`, `tools/extract_elf.sh` copies both into
 `baserom/pal/`, and neither is ever committed (`docs/LEGAL.md`). The
-Japanese, Korean and mainland China discs ship neither: this branch keeps the Japanese
-tree's headers (the PAL tree's, changed where the Japanese build's records
-or declarations differ), and this build's records are the Japanese ones, by
-way of the Korean branch. The listing
-contains no source text. A header shows up in it only when code from the
+Japanese, Korean and mainland China discs ship neither: this branch keeps
+the Japanese tree's headers (the PAL tree's, changed where the Japanese
+build's records or declarations differ), and this build's records are the
+Japanese ones, by way of the Korean branch. The listing contains no source
+text. A header shows up in it only when code from the
 header was compiled into a caller: a header that only declares leaves no
 rows at all.
 
@@ -28,7 +28,7 @@ the listing records for it, under the programmer directory that owns it.
 | `ico2/common/include/typedef.h` | one helper at line 74, inlined twice into `avoid_obstacle2` | the engine's shared object records (`GObj`, `Sub15C`, `Act`, ...) and the game's VU0 asm templates |
 | `ico2/omori/include/{b50,b100,b200}climb.h` | whole functions, emitted into `fumi/src/boyact.c`'s object | the boy's climb handlers |
 | `ico2/omori/include/{g50,g100,g200}climb.h` | whole functions, emitted into `fumi/src/girl_act.c`'s object | the girl's climb handlers |
-| `ico2/common/include/charFileName.h` | no listing rows; the ROM's message at `0x00612710` (PAL `0x00619370`) names `commmon/include/charFileName.h` (the typo is the message's) | `MAX_CHARS` (1621 in this build, PAL 1637), the size of `charFileManager.c`'s character-file table and the bound its four id checks compare against |
+| `ico2/common/include/charFileName.h` | no listing rows; the ROM's message at `0x006159C0` (PAL `0x00619370`) names `commmon/include/charFileName.h` (the typo is the message's) | `MAX_CHARS` (1624 in this build, PAL 1637), the size of `charFileManager.c`'s character-file table and the bound its four id checks compare against |
 
 Things a reader of these files should know:
 
@@ -116,9 +116,10 @@ Files named `*_internal.h` hold declarations that are not public API, and their 
 are this project's, as is `sce/libsndn2/sound.h`, named after its member
 `sound.o`; the movie player's audio decoder takes the stream PCM calls from
 it. The listing attributes no rows to `/usr/local/sce/ee/include`, so no SDK
-header compiled code into the game. This link, like the Japanese and Korean ones,
-has no `libscf` member, so this branch has no `sce/libscf/` and no
-`libscf.h`.
+header compiled code into the game. This link, like the Japanese and
+Korean ones, has no `libscf` member, so this branch has no `sce/libscf/` and
+no `libscf.h`. The font library only this link has, `sce/libgb18030/`, has no
+header: `main.c` declares the one function it calls, `fontRomCheck`.
 
 ## Derived names
 
@@ -129,11 +130,12 @@ whose field names are derived carries one `/* field names derived */` token
 on its opening line rather than one per field. Sony's public types keep
 their public names. Besides PAL's derived names, this branch derives
 `actEndLogoFade` (`script/src/end.c`, the ending step PAL's map calls
-`actEndLogoChk`; the Japanese, Korean and mainland China builds give that name to the save
-step, as the August 6, 2001 prototype's `TRFILE.TXT` does), `DummyIcoMisc`
-(`common/src/icoMisc.c`, an empty function the Japanese, Korean and
-mainland China builds have and PAL's does not), `bga_updateMotionFrame` and `bgaRotDeg`
-(`seki/src/BgAnimation.c`) and `warning_mes` (`script/src/e3.c`).
+`actEndLogoChk`; the Japanese, Korean and mainland China builds give that
+name to the save step, as the August 6, 2001 prototype's `TRFILE.TXT` does),
+`DummyIcoMisc` (`common/src/icoMisc.c`, an empty function the Japanese,
+Korean and mainland China builds have and PAL's does not),
+`bga_updateMotionFrame` and `bgaRotDeg` (`seki/src/BgAnimation.c`),
+`warning_mes` (`script/src/e3.c`) and every name in `sce/libgb18030/`.
 
 ## Search order
 

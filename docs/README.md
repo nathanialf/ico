@@ -22,7 +22,7 @@ This branch is the `kor` branch's source with this build's differences. The
 debug menu's `DISC VER.` line (`debug.c`) dates it `Oct 27 2003 16:54:44`, the
 Korean one `Jan  9 2002 19:03:40`. [`TARGETS.md`](TARGETS.md) lists each
 difference and where it lives: the disc's ids, the start-up warning sign and
-the table rows it adds, three more models, the ids that follow from those
+the table rows it adds, three empty model rows, the ids that follow from those
 rows, the font ROM check in `boot`, one assertion pair, two prints, and the
 font library. Everything else is as in the Korean build.
 

@@ -100,9 +100,9 @@ dvp-as sizes each `.DVP.overlay.*` section as one byte repeated over the
 program's length and never writes that byte (`create_vuoverlay_section` in
 `gas/config/tc-dvp.c` drops the pointer `frag_var` returns), so the section
 carries whatever the assembler's heap held. The five constant-address
-overlays, one per program, are zero on the PAL, Korean and mainland China discs and 0x6E on
-the JPN, USA and Aug-6-2001 discs; the seven continuation overlays are zero
-on all five.
+overlays, one per program, are zero on the PAL, Korean and mainland China
+discs and 0x6E on the JPN, USA and Aug-6-2001 discs; the seven continuation
+overlays are zero on all six.
 Assembling with `MALLOC_PERTURB_=145` (glibc then fills new memory with 0x6E)
 reproduces the second pattern in all twelve. The patch writes the byte
 explicitly: `--overlay-fill=N` (0 to 255, default 0) for an overlay whose VU

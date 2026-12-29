@@ -44,13 +44,16 @@ Ids and numbers:
   one higher than the Japanese ones (`layout_action.c`, `layout_texture.c`,
   `kanbanBootMcCheck`'s item 12, `jimakuDisp`'s 411 and 412).
 - `model-path` has 1624 rows for 1621 (`MAX_CHARS` in `charFileName.h`), the
-  new ones at 1535 to 1537, so the empty model is 1551 for 1548 (`DObj.c`,
+  new ones, empty, at 1535 to 1537, so the empty model is 1551 for 1548 (`DObj.c`,
   `box.c`, `enemy.c`, `enemyKind.c`).
 
 Prints and assertions:
 
 - `debug_Assert` (`debug.c`) keeps its first assertion pair, line 1389, and
-  has no second one.
+  has no second one, line 1390. Its literal `"0"` is still in `.sdata`, now
+  after the file's log handles, so a disabled assertion that follows them
+  brings it: the source has it in `debug_openLog`, a derived place. The later
+  line numbers `debug.c` passes to its allocator are the Korean ones.
 - `actBossCtrlStart` and `InitBossCtrlGeo` (`itou_boss.c`) print with
   `debug_StdPrintfDummy`, as the Japanese build does (Korean `printf`).
 
@@ -59,9 +62,10 @@ between `libsndn2` and `libm` in the link. It turns a GB18030 code into a
 glyph of the console's font ROM (`rom2:GB18030`, `rom2:FNTHANCH`) and keeps
 drawn glyphs in a cache; the game calls only its `fontRomCheck`. Its 68
 functions are stubs read from the user's disc at build time
-(`config/stubs.chn.txt`), and every name in it is derived. Its object also
-brings an empty section, `.mdebug.eabi64`, that no other build has
-(`sce/libgb18030/fontlib_mdebug.s`).
+(`config/stubs.chn.txt`), and every name in it is derived. The compiler and
+flags that built it are not settled. Its object also brings an empty section,
+`.mdebug.eabi64`, that no other build has; until the library is in source,
+`sce/libgb18030/fontlib_mdebug.s` stands in for it.
 
 Link order. The Korean link's, with the font library added; `libscf` is
 absent and `texture-path` is in `.rodata`, as there. `DObj.c`'s `.rodata`
