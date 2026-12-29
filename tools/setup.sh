@@ -5,7 +5,7 @@
 # One-shot host setup. Idempotent: running it twice is fine.
 #
 #   1. Create a Python venv at .venv and install tools/requirements.txt.
-#   2. Fetch the period compilers (ee-gcc 2.9-991111 and ee-gcc 2.96, for its
+#   2. Fetch the period compilers (ee-gcc 2.9-991111, and ee-gcc 2.96 with its
 #      SCE 2.10 assembler), check for a MIPS objcopy, and build the period
 #      linker (GNU ld 2.10) and dvp-as from public source.
 #   3. Install the git hooks (tools/install_hooks.sh).
@@ -39,14 +39,17 @@ python -m pip install --upgrade pip >/dev/null
 python -m pip install -r tools/requirements.txt
 
 # --- 2. EE GCC 2.9-991111 (the game's compiler, and its ee-as 2.9-991111
-#       for the game, libc, libm and libgcc) and ee-gcc 2.96 (only its
-#       bundled SCE 2.10 assembler, for the SDK-install sce/ archives) ----
+#       for the game, libc, libm and libgcc) and ee-gcc 2.96 (its bundled
+#       SCE 2.10 assembler for the SDK-install sce/ archives, and its
+#       compiler for sce/libgb18030 alone, which only the chn target has) --
 
 EEGCC29_DIR="$ROOT/tools/cc/ee-gcc2.9-991111"
 EEGCC29_BIN="$EEGCC29_DIR/ee-gcc"
 EEGCC29_URL="${EEGCC29_URL:-https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111-01.tar.xz}"
 
 EEGCC96_DIR="$ROOT/tools/cc/ee-gcc2.96"
+EEGCC96_BIN="$EEGCC96_DIR/ee-gcc"
+EEGCC96_CC1="$EEGCC96_DIR/gcc-lib/ee/2.96-ee-001003-1/cc1"
 EEGCC96_AS="$EEGCC96_DIR/bin/as"
 EEGCC96_URL="${EEGCC96_URL:-https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz}"
 
@@ -71,7 +74,7 @@ fetch_compiler() {
 }
 
 fetch_compiler "ee-gcc 2.9-991111" "$EEGCC29_DIR" "$EEGCC29_URL" "$EEGCC29_BIN"
-fetch_compiler "ee-gcc 2.96 (for ee-as 2.10)" "$EEGCC96_DIR" "$EEGCC96_URL" "$EEGCC96_AS"
+fetch_compiler "ee-gcc 2.96 (with ee-as 2.10)" "$EEGCC96_DIR" "$EEGCC96_URL" "$EEGCC96_AS"
 
 # Both compilers are 32-bit i386 ELFs. On a 64-bit Linux host they
 # require multilib / 32-bit libc; check and warn so failures are obvious.
@@ -87,6 +90,16 @@ if [[ -f "$EEGCC_BIN" ]] && ! "$EEGCC_BIN" --version >/dev/null 2>&1; then
 
     Then re-run tools/setup.sh to verify.
 EOF
+fi
+
+# The 2.96 driver and its cc1 compile sce/libgb18030 (tools/compile_c.sh).
+if [[ "${SKIP_TOOLCHAIN:-0}" != "1" && -d "$EEGCC96_DIR" ]]; then
+    for f in "$EEGCC96_BIN" "$EEGCC96_CC1"; do
+        if ! "$f" --version </dev/null >/dev/null 2>&1; then
+            echo "==> ee-gcc 2.96: $f is missing or won't run on this host" >&2
+            echo "    (32-bit libraries as above; delete $EEGCC96_DIR to fetch it again)" >&2
+        fi
+    done
 fi
 
 # --- 2b. MIPS objcopy (build/<slug>/ico.rom, the ROM view of the linked ELF) ---

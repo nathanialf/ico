@@ -16,6 +16,8 @@
 #                                         + SYSTEM.CNF
 #   cn   : baserom/Ico_CN.iso          -> baserom/cn/baseelf.{elf,rom}
 #                                         + SYSTEM.CNF
+#   chn  : baserom/Ico_CHN.iso         -> baserom/chn/baseelf.{elf,rom}
+#                                         + SYSTEM.CNF
 #   ntsc : baserom/Ico_USA.bin + .cue  -> baserom/ntsc/baseelf.{elf,rom}
 #                                         + SYSTEM.CNF
 #   aug6 : baserom/Ico_AUG6.bin + .cue -> baserom/aug6/baseelf.{elf,rom}

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # tools/compile_c.sh <src.c> <out.o>
 #
-# Compile one C source: ee-gcc 2.9-991111 to a .s, then the assembler of the
-# source's archive to the object. build.ninja's cc rule (tools/gen_ninja.py)
-# runs it per object.
+# Compile one C source: the compiler of the source's archive to a .s (ee-gcc
+# 2.9-991111 for every archive but sce/libgb18030, which is 2.96), then the
+# assembler of the source's archive to the object. build.ninja's cc rule
+# (tools/gen_ninja.py) runs it per object.
 #
 # <src.c> is the source's path (the link-order row, ico2/... or sce/...), or
 # a generated data member build/<slug>/data/<member>.c. The target is VERSION
@@ -28,8 +29,8 @@ SRCROOT="${ROOT}"
 # #if defined(VERSION_JPN) || defined(VERSION_KOR), #elif defined(...); PAL's
 # in the #else), and the compile defines VERSION_<SLUG> for the one it
 # builds. LN picks a hand-written source line number for the target,
-# LN(pal, jpn, kor, ntsc, aug6, jun26, cn): the original build passed __LINE__ to its debug
-# allocators and asserts, and those lines are part of each build's data
+# LN(pal, jpn, kor, ntsc, aug6, jun26, cn, chn): the original build passed __LINE__
+# to its debug allocators and asserts, and those lines are part of each build's data
 # (mv_defs.h's alloc_zeroed, FileManager.c's iosMallocDebug calls). A
 # joining target appends its own argument. Measured 2026-10-15: with them
 # every object equals its build without them outside .mdebug, which the link
@@ -37,18 +38,29 @@ SRCROOT="${ROOT}"
 # get VERSION_<SLUG> and no LN, since its sources use neither until it joins.
 VERSION_DEFS="-DVERSION_$(printf '%s' "${ICO_VERSION}" | tr '[:lower:]' '[:upper:]')"
 case "${ICO_VERSION}" in
-    pal) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn)=pal" ;;
-    jpn) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn)=jpn" ;;
-    kor) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn)=kor" ;;
-    ntsc) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn)=ntsc" ;;
-    aug6) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn)=aug6" ;;
-    jun26) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn)=jun26" ;;
-    cn) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn)=cn" ;;
+    pal) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=pal" ;;
+    jpn) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=jpn" ;;
+    kor) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=kor" ;;
+    ntsc) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=ntsc" ;;
+    aug6) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=aug6" ;;
+    jun26) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=jun26" ;;
+    cn) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=cn" ;;
+    chn) VERSION_DEFS="${VERSION_DEFS} -DLN(pal,jpn,kor,ntsc,aug6,jun26,cn,chn)=chn" ;;
 esac
 
+# TWO COMPILERS, SELECTED PER ARCHIVE. ee-gcc 2.9-991111 builds the game and
+# every archive but one. sce/libgb18030 (derived name), the Chinese ROM font
+# library only the chn target links (mainland China disc SCCS-40005, built in
+# 2003), was built with SCE's ee-gcc 2.96-ee-001003-1: its functions save
+# callee registers in 8-byte slots, which 2.9-991111 cannot emit for the 5900
+# under any option (mips.c fixes TImode slots), and the chn ELF has the empty
+# .mdebug.eabi64 section 2.96 puts in each object, which no other target's ELF
+# has. It takes the SDK archives' flags and assembler.
 EEGCC_DIR="${EEGCC_DIR:-${ROOT}/tools/cc/ee-gcc2.9-991111}"
-EEGCC_LIB="${EEGCC_DIR}/gcc-lib/ee/2.9-ee-991111-01/"
-CC="${EEGCC_DIR}/ee-gcc"
+EE_CC_29="${EEGCC_DIR}/ee-gcc"
+EE_LIB_29="${EEGCC_DIR}/gcc-lib/ee/2.9-ee-991111-01/"
+EE_CC_296="${ROOT}/tools/cc/ee-gcc2.96/ee-gcc"
+EE_LIB_296="${ROOT}/tools/cc/ee-gcc2.96/gcc-lib/ee/2.96-ee-001003-1/"
 
 # TWO ASSEMBLERS, SELECTED PER ARCHIVE BY THE DISC'S LINK. MAIN.MAP takes
 # libc.a, libm.a and libgcc.a from the studio's ee-gcc 2.9-991111-01 install and
@@ -112,16 +124,26 @@ EE_AS_SDK="${ROOT}/tools/cc/ee-gcc2.96/bin/as"
 # 2026-09-30; the one object it moved was geometryManager's charGObjList, a
 # static that a redundant later extern declaration turned from .bss into
 # .data, and that declaration is gone).
+# The compiler is chosen here with the flags, by archive only (TWO COMPILERS
+# above); tools/check_dev_native.py holds the choice to this case.
 case "${1:-}" in
     sce/libc/*|*/sce/libc/*|sce/libm/*|*/sce/libm/*|sce/libgcc/*|*/sce/libgcc/*)
+        SELECTED_EE_CC="${EE_CC_29}"; SELECTED_EE_LIB="${EE_LIB_29}"
         GNUM=0; BUILTIN="-fno-builtin"; DBG=""; COMMON="" ;;   # compiler-install archives
-    sce/*|*/sce/*) GNUM=0; BUILTIN=""; DBG=""; COMMON="" ;;    # SDK-install archives
-    *) GNUM=8; BUILTIN=""; DBG="-g"; COMMON="-fno-common" ;;
+    sce/libgb18030/*|*/sce/libgb18030/*)
+        SELECTED_EE_CC="${EE_CC_296}"; SELECTED_EE_LIB="${EE_LIB_296}"
+        GNUM=0; BUILTIN=""; DBG=""; COMMON="" ;;               # the chn font library: SDK flags, 2.96
+    sce/*|*/sce/*)
+        SELECTED_EE_CC="${EE_CC_29}"; SELECTED_EE_LIB="${EE_LIB_29}"
+        GNUM=0; BUILTIN=""; DBG=""; COMMON="" ;;               # SDK-install archives
+    *)
+        SELECTED_EE_CC="${EE_CC_29}"; SELECTED_EE_LIB="${EE_LIB_29}"
+        GNUM=8; BUILTIN=""; DBG="-g"; COMMON="-fno-common" ;;  # the game
 esac
 # The SDK's and newlib's own public headers, reconstructed under sce/<archive>/
 # by public naming (the members and the game TUs include them as <libdma.h>).
 SCE_INCS=""
-for _a in libc libm libvu0 libkernl libpkt libgraph libdma libpad libscf libmpeg libmc libipu libcdvd libsndn2; do
+for _a in libc libm libvu0 libkernl libpkt libgraph libdma libpad libscf libmpeg libmc libipu libcdvd libsndn2 libgb18030; do
     SCE_INCS="${SCE_INCS} -I${SRCROOT}/sce/${_a}"
 done
 # build/<slug>/stubs/ holds include_asm.h, the campaign's stub scaffolding, which
@@ -147,7 +169,7 @@ if [ -n "${DUMP_DIR:-}" ]; then
         esac
     done
     CFLAGS="${CFLAGS} -da ${DUMP_FLAGS:-}"
-    # gcc 2.9 writes <basename>.c.<pass> in the compile's working directory (the programmer
+    # gcc (2.9 and 2.96) writes <basename>.c.<pass> in the compile's working directory (the programmer
     # directory for ico2/, ito/ for ito, the member's directory for sce/): move them into
     # DUMP_DIR on exit, success or failure, so nothing is ever left under ico2/ or sce/.
     _collect_dumps() {
@@ -210,7 +232,7 @@ if [ -n "${ICO2_PROG}" ]; then
     # shellcheck disable=SC2086
     DUMP_CWD="${SRCROOT}/ico2/${ICO2_PROG}"
     ( cd "${SRCROOT}/ico2/${ICO2_PROG}" \
-      && "${ROOT}/tools/period_env.sh" "${CC}" -B "${EEGCC_LIB}" ${ICO2_INCS} ${CFLAGS} -o "${S_ABS}" "${SRC_REL}" )
+      && "${ROOT}/tools/period_env.sh" "${SELECTED_EE_CC}" -B "${SELECTED_EE_LIB}" ${ICO2_INCS} ${CFLAGS} -o "${S_ABS}" "${SRC_REL}" )
 else
     # sce/<archive>/<member>.c : the vendor archives were built member by member
     # from inside the member's own directory, so __FILE__ is the bare name
@@ -219,7 +241,7 @@ else
     S_ABS="${S}";    case "${S_ABS}"   in /*) ;; *) S_ABS="${ROOT}/${S_ABS}";; esac
     # shellcheck disable=SC2086
     DUMP_CWD="$(dirname "${SRC_ABS}")"
-    ( cd "$(dirname "${SRC_ABS}")" && "${ROOT}/tools/period_env.sh" "${CC}" -B "${EEGCC_LIB}" ${CFLAGS} -o "${S_ABS}" "$(basename "${SRC_ABS}")" )
+    ( cd "$(dirname "${SRC_ABS}")" && "${ROOT}/tools/period_env.sh" "${SELECTED_EE_CC}" -B "${SELECTED_EE_LIB}" ${CFLAGS} -o "${S_ABS}" "$(basename "${SRC_ABS}")" )
 fi
 
 # Dump mode: the dumps are moved out by the EXIT trap armed above (it runs whether or not the
