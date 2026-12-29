@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # =============================================================================
-# build_pages_site.sh: assemble the seven-version progress dashboard into _site/
+# build_pages_site.sh: assemble the eight-version progress dashboard into _site/
 #
 # Run by .github/workflows/pages.yml on every branch in BRANCHES (main, pal,
-# jpn, kor, cn, ntsc, aug6 and jun26). Every target's numbers come from its own
+# jpn, kor, cn, chn, ntsc, aug6 and jun26). Every target's numbers come from its own
 # branch; it works out what to do from the branch it is running on, so there
 # are no per-branch conditionals to keep in sync.
 #
@@ -21,9 +21,9 @@
 #     branches' copies of docs/index.html (identical to main's once the
 #     change is copied over, tools/check_shared_layer.sh) are never read.
 #   - Each target's progress.json and PROGRESS.md come from that target's own
-#     branch, never from `main`. `main` builds the joined targets in one tree
+#     branch, never from `main`. `main` builds every target in one tree
 #     and keeps their docs/<slug>/ as the build's progress record, but the
-#     site reads the frozen branches (FROZEN below) for those targets. Only
+#     site reads the frozen branches (FROZEN below). Only
 #     the files in DATA_FILES are served.
 #
 # Branch -> version:
@@ -32,6 +32,7 @@
 #   jpn   -> jpn    Japanese retail (SCPS-11003), frozen
 #   kor   -> kor    Korean retail (SCPS-56001), frozen
 #   cn    -> cn     Asian retail (SCPS-55001), frozen
+#   chn   -> chn    Mainland China retail (SCCS-40005), frozen
 #   ntsc  -> ntsc   USA retail (SLUS-20218), frozen
 #   aug6  -> aug6   Aug-6-2001 prototype, frozen
 #   jun26 -> jun26  Jun-26-2001 demo, frozen
@@ -42,6 +43,7 @@
 #   _site/jpn/              the `jpn` branch's docs/jpn/
 #   _site/kor/              the `kor` branch's docs/kor/
 #   _site/cn/               the `cn` branch's docs/cn/
+#   _site/chn/              the `chn` branch's docs/chn/
 #   _site/ntsc/             the `ntsc` branch's docs/ntsc/
 #   _site/aug6/             the `aug6` branch's docs/aug6/
 #   _site/jun26/            the `jun26` branch's docs/jun26/
@@ -75,7 +77,7 @@ BRANCH="${1:-$(git rev-parse --abbrev-ref HEAD)}"
 # target has joined main, so every publishing branch but main is frozen
 # (FROZEN below); a target still on its own branch would map by
 # VERSION_OF_<branch>.
-BRANCHES="main pal jpn kor cn ntsc aug6 jun26"
+BRANCHES="main pal jpn kor cn chn ntsc aug6 jun26"
 MAIN_BRANCH=main
 
 # Frozen branches: targets joined into main, whose numbers the site still
@@ -83,7 +85,7 @@ MAIN_BRANCH=main
 # directory FROZEN_DIR_<slug>. Main's copies of these directories are never
 # published. The frozen branches take hotfixes and main's shared layer, and a
 # push to one deploys like any other branch.
-FROZEN_SLUGS="pal jpn kor cn ntsc aug6 jun26"
+FROZEN_SLUGS="pal jpn kor cn chn ntsc aug6 jun26"
 FROZEN_BRANCH_pal=pal
 FROZEN_DIR_pal=docs/pal
 FROZEN_BRANCH_jpn=jpn
@@ -92,6 +94,8 @@ FROZEN_BRANCH_kor=kor
 FROZEN_DIR_kor=docs/kor
 FROZEN_BRANCH_cn=cn
 FROZEN_DIR_cn=docs/cn
+FROZEN_BRANCH_chn=chn
+FROZEN_DIR_chn=docs/chn
 FROZEN_BRANCH_ntsc=ntsc
 FROZEN_DIR_ntsc=docs/ntsc
 FROZEN_BRANCH_aug6=aug6
@@ -126,7 +130,7 @@ case " $BRANCHES " in
     *" $BRANCH "*) ;;
     *)
         echo "build_pages_site: no version mapping for branch '$BRANCH'" >&2
-        echo "  expected one of: $BRANCHES ('main' -> the page, 'pal' -> pal, 'jpn' -> jpn, 'kor' -> kor, 'cn' -> cn, 'ntsc' -> ntsc, 'aug6' -> aug6, 'jun26' -> jun26)." >&2
+        echo "  expected one of: $BRANCHES ('main' -> the page, 'pal' -> pal, 'jpn' -> jpn, 'kor' -> kor, 'cn' -> cn, 'chn' -> chn, 'ntsc' -> ntsc, 'aug6' -> aug6, 'jun26' -> jun26)." >&2
         exit 1
         ;;
 esac
