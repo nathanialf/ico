@@ -133,7 +133,7 @@ static int kanbanBootMcCheck(void)
     return ret;
 }
 
-static Kanban *waitKanban; /* derived name */ /* the "please wait" sign */
+static Kanban *waitKanban; /* derived name */ /* the sign on show */
 
 static int waitTimer; /* derived name */ /* frames left on that sign */
 

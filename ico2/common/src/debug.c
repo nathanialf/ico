@@ -796,11 +796,10 @@ static int logAppend = 0; /* derived name */
 static unsigned int dmaHandlerId = -1; /* derived name */
 
 /* The log goes to a file on the host only in the DEBUG build; retail leaves
-   the handle at -1 and the path buffer unused.  The open and its reports are
-   disabled in retail.  The disabled block asserts too: this ELF's .sdata holds
-   the literal "0" between this file's handles above and
-   debug_SaveStartStageFile's "%d", where debug_Assert, which uses it first in
-   the other builds, no longer brings it. */
+   the handle at -1 and the path buffer unused.  The open, its assertion and
+   its reports are disabled in retail.  The assertion's place is derived: its
+   "0" lies in .sdata between the handles above and debug_SaveStartStageFile's
+   "%d". */
 void debug_openLog(void)
 {
     char buf[256];
@@ -808,8 +807,10 @@ void debug_openLog(void)
     logFd = -1;
     if (0) {
         debug_StdPrintfDummy("ico_debug.log");
-        debug_assert(__FILE__, __LINE__);
-        __assert(__FILE__, __LINE__, "0");
+        if (logFd < 0) {
+            debug_assert(__FILE__, __LINE__);
+            __assert(__FILE__, __LINE__, "0");
+        }
         debug_StdPrintfDummy("log-file opened.\n");
         debug_StdPrintfDummy("log-file appended.\n");
     }

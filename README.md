@@ -12,8 +12,8 @@ exception: the font library only this disc links (68 functions, one object)
 is not in source yet, and the build reads it from the user's own disc
 (`config/stubs.chn.txt`).
 
-The mainland China build is the latest of the builds this project covers: its debug menu's
-`DISC VER.` line reads `Oct 27 2003` `16:54:44` (`debug.c`; the Korean
+The mainland China build is the latest of the builds this project covers:
+its debug menu's `DISC VER.` line reads `Oct 27 2003` `16:54:44` (`debug.c`; the Korean
 build's reads `Jan  9 2002`) and its save version string `09/17/03 15:59:46`
 (`gamesys.c`). This branch is the `kor` branch's tree with the functions,
 records and tables in which this build differs;
@@ -76,9 +76,8 @@ normal_l, the shared include `vusrc/scissorcommcut.h`, whose name is derived
 code: each section is one byte repeated over the program's size, a byte the
 DVP assembler never set, so the five constant-address overlays
 (`.DVP.overlay..0x0.*`, one per program) carry whatever the assembler's heap
-held. On this disc that byte is zero, as on PAL's and
-the Korean disc's (the Japanese disc
-has 0x6E), and the seven continuation overlays (`..unknvma.*`) are zero.
+held. On this disc that byte is zero, as on PAL's and the Korean disc's (the
+Japanese disc has 0x6E), and the seven continuation overlays (`..unknvma.*`) are zero.
 `tools/binutils-dvp-overlay-fill.patch` makes dvp-as write the byte
 explicitly (`--overlay-fill=N` for the five, 0 for the rest); the `.dsm`
 lines of `config/link_order.chn.txt` carry no `overlay-fill` token, so it
@@ -110,8 +109,9 @@ three runs it does not list, the same set as PAL's
 run's place in this ELF was found from the Korean build's table (whose places
 were found from the code that reads each run), and each member keeps PAL's
 name by member order; the file's header gives the method, and each row says
-how its content compares with PAL's. They are the game's
-content, and nothing of that content is committed, with one exception: the enemy kind table `enemyKind` is committed as
+how its content compares with PAL's. They are the game's content, and
+nothing of that content is committed, with one exception: the enemy kind
+table `enemyKind` is committed as
 `ico2/sugipon/src/enemyKind.c` (the paragraph "One exception: `enemyKind`" in
 [`docs/LEGAL.md`](docs/LEGAL.md)), so 72 runs are generated. The build generates them
 from the user's own `baserom/chn/baseelf.elf` into `build/chn/data/`. Each member
@@ -138,7 +138,8 @@ sce/<archive>/              Sony's runtime libraries (libkernl, libgraph,
                             libdma, libpad, libmc, libcdvd, libmpeg, libipu,
                             libpkt, libsndn2, libvu0) and the compiler's
                             newlib libc and libm and libgcc, plus crt0.s;
-                            this link has no libscf member
+                            this link has no libscf member, and its font
+                            library, libgb18030, is stubs
 config/                     link_order.chn.txt (every object in link order),
                             link.chn.ld (the linker script),
                             data_members.chn.txt (the data-only members),
