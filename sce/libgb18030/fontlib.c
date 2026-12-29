@@ -523,6 +523,8 @@ int fontFormatSize(int num, int format) /* derived name */
     return 0;
 }
 
+/* set a font up and load its classes.  The expanded glyphs are loaded at buffer + 2688;
+   fontGetGlyph reads them from buffer + 1344 */
 void fontInit(FONT *font, int format, int loadMask, int cacheMask, /* derived name */
               int directMask, int cacheNum, unsigned char *buffer, unsigned char *cache)
 {
