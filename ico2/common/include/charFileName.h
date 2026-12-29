@@ -7,8 +7,12 @@
 #ifndef CHARFILENAME_H
 #define CHARFILENAME_H
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+#define MAX_CHARS 1624
+#else
 #define MAX_CHARS 1621
+#endif
 #else
 #ifdef VERSION_NTSC
 #define MAX_CHARS 1582

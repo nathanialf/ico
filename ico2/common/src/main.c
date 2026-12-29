@@ -34,6 +34,10 @@
 #include "libgraph.h"
 #include <stdlib.h>
 
+#ifdef VERSION_CHN
+#include <fontlib.h>
+#endif
+
 #ifdef VERSION_JUN26
 #include <libcdvd.h>
 #include <sound.h>
@@ -41,7 +45,7 @@
 #endif
 
 /* main.c's .data globals, each with an initialiser. systemStatus starts in PAL mode (word 0;
-   NTSC on JPN, KOR and CN)
+   NTSC on JPN, KOR, CN and CHN)
    at a frame step of 2 (word 1). db is the GS double buffer (libgraph's
    sceGsDBuff, 0x230 B), stageMgrMsg the stage manager's message (main.h's
    StgMgrMsg, 0x18 B) and SchedulerMsgQ the scheduler's queue (message.c's
@@ -259,7 +263,7 @@ void Main(void)
     thisIsYourStartStage = n < 103 ? n : 102;
 #else
     *T0_COUNT = 0;
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 #ifndef VERSION_AUG6
     NonLinearCameraMove = 3;
 #endif
@@ -313,7 +317,7 @@ void Main(void)
                loop (pinned) */
             int ret = 0;
 #else
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 #ifndef VERSION_AUG6
         gsb_ResetSnap();
 #endif
@@ -343,7 +347,7 @@ void Main(void)
             ret = movie_proc(movie_abort_check);
             mpegPlay = 0;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
             movie_init(&movieFile[mpegPlay * 0x20], 720, 480, 36, 12, soundOutputModeGet() == 1,
                        mpegPlayInitColor);
 #else
@@ -396,7 +400,7 @@ void Main(void)
         }
         iosOmCreateDL();
         ExecDelayFree();
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 #if !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
         gsb_TakeSnap();
 #endif
@@ -545,6 +549,12 @@ static void boot(void)
     systemStatus[2] = 1;
     stage_no = 1;
     CheckPoint();
+#ifdef VERSION_CHN
+    /* 0: neither a readable Chinese font ROM nor a TOOL console */
+    if (fontRomCheck() == 0) {
+        boot();
+    }
+#endif
     iosThreadCreate(&idleThread, 1, idle, 0, idleThreadStack, sizeof(idleThreadStack), 0x1B);
     iosThreadStart(&idleThread);
     iosThreadCreate(&schedulerThread, 1, scheduler, 0, schedulerThreadStack,
@@ -660,7 +670,7 @@ void demoEnd(void)
     }
 }
 #else
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 #ifndef VERSION_AUG6
 void demoEnd(void) {}
 #endif
@@ -762,7 +772,7 @@ int interlace QWORD = 0;
 
 int thisIsYourStartStage QWORD = 0;
 
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 int NonLinearCameraMove QWORD = 0;
 #endif
 

@@ -100,9 +100,13 @@ void *gameSysMemoryFuncList[] = {
 };
 #endif
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#if defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+char stamp_str[] = "09/17/03 15:59:46";
+#else
 char stamp_str[] = "10/23/01 17:47:13";
+#endif
 #else
 char stamp_str[] = "10/23/01 02:02:43";
 #endif
@@ -132,7 +136,7 @@ void *gameSysMemoryFuncList[] = {
 };
 #endif
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 int gamesysStageExitTime[104] = {0};
 #else
 #ifdef VERSION_JUN26

@@ -244,14 +244,14 @@ static ActMail hint1_mes[2] = {{430}, {429}}; /* derived name */
 void actSt20aInit(void)
 {
     if (gflagChk(315) == 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(144, 0, 0);
 #else
         stage_SetAnimation(148, 0, 0);
 #endif
         SetWayGroupActive(4, 0);
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(144, 0, -1);
 #else
         stage_SetAnimation(148, 0, -1);
@@ -912,8 +912,12 @@ void actSt20aBridgeDown(GObj *volatile self)
 {
     GProc *th;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(53);
+#else
     lt_switch_layout(52);
+#endif
 #else
     lt_switch_layout(55);
 #endif
@@ -940,7 +944,7 @@ void actSt20aBridgeDown(GObj *volatile self)
         while (lt_fade_status() != 2) {
             _ACTWait(1);
         }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(144, 0, -1);
 #else
         stage_SetAnimation(148, 0, -1);
@@ -951,8 +955,12 @@ void actSt20aBridgeDown(GObj *volatile self)
     SetWayGroupActive(4, 1);
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(52);
+#else
     lt_switch_layout(51);
+#endif
 #else
     lt_switch_layout(54);
 #endif
@@ -977,13 +985,13 @@ void actSt20aGondolaDown(GObj *volatile self)
     gflagOn(288);
     while (stage_CheckAnimationFrame(126, 150, 0) == 0) {
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(143, 1, 0);
 #else
     stage_SetAnimation(147, 1, 0);
 #endif
     gflagOn(316);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(143, 150, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(147, 150, 0) == 0) {
@@ -993,7 +1001,7 @@ void actSt20aGondolaDown(GObj *volatile self)
     }
     _ACTWait(1);
     iosPadActRequest(boyPad, 17);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(143, 500, 1) == 0) {
 #else
 #ifdef VERSION_AUG6
@@ -1046,13 +1054,13 @@ void actSt20aGondolaUp(GObj *volatile self)
     gflagOff(288);
     while (stage_CheckAnimationFrame(126, 820, 0) == 0) {
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(143, 1, 500);
 #else
     stage_SetAnimation(147, 1, 500);
 #endif
     gflagOff(316);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(143, 820, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(147, 820, 0) == 0) {
@@ -1062,7 +1070,7 @@ void actSt20aGondolaUp(GObj *volatile self)
     }
     _ACTWait(1);
     iosPadActRequest(boyPad, 17);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(143, 1000, 1) == 0) {
 #else
 #ifdef VERSION_AUG6
@@ -1129,7 +1137,7 @@ void actSt20aFence(GObj *volatile self)
         scpSearchGobj(2028)->active = 0;
         scpSearchGobj(2029)->active = 0;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         scpLinkBGAtoLayoutedTarget(2022, 145);
         stage_SetAnimation(145, 0, 30);
 #else
@@ -1168,7 +1176,7 @@ void actSt20aFence(GObj *volatile self)
 
         gflagOff(309);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         scpLinkBGAtoLayoutedTarget(2024, 145);
         stage_SetAnimation(145, 0, 0);
 #else
@@ -1206,7 +1214,7 @@ void actSt20aFenceDownChk(GObj *volatile self)
     while (scpTriggerBall(self, scpSearchGobj(2022), 5.0f) == 0) {
         _ACTWait(1);
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(145, 1, 0);
     while (stage_CheckAnimationFrame(145, 10, 0) == 0) {
 #else
@@ -1222,7 +1230,7 @@ void actSt20aFenceDownChk(GObj *volatile self)
     while (stage_CheckAnimationFrame(128, 30, 1) == 0) {
 #else
     soundSeDefPlay(1339, 0, 0, 1);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(145, 30, 1) == 0) {
 #else
     while (stage_CheckAnimationFrame(149, 30, 1) == 0) {
@@ -1262,7 +1270,7 @@ void actSt20aFenceUpChk(GObj *volatile self)
         _ACTWait(1);
     }
     SetWayGroupActive(19, 0);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(145, 1, 31);
     while (stage_CheckAnimationFrame(145, 40, 0) == 0) {
 #else
@@ -1282,7 +1290,7 @@ void actSt20aFenceUpChk(GObj *volatile self)
     while (stage_CheckAnimationFinish(128) == 0) {
 #else
     soundSeDefPlay(1339, 0, 0, 1);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFinish(145) == 0) {
 #else
     while (stage_CheckAnimationFinish(149) == 0) {
@@ -1333,7 +1341,7 @@ void actSt20aFenceDownChk2(GObj *volatile self)
     while (scpTriggerBall(self, scpSearchGobj(2024), 5.0f) == 0) {
         _ACTWait(1);
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(145, 1, 0);
     while (stage_CheckAnimationFrame(145, 10, 0) == 0) {
 #else
@@ -1349,7 +1357,7 @@ void actSt20aFenceDownChk2(GObj *volatile self)
     while (stage_CheckAnimationFrame(anim, 30, 1) == 0) {
 #else
     soundSeDefPlay(1339, 0, 0, 1);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(145, 30, 1) == 0) {
 #else
     while (stage_CheckAnimationFrame(149, 30, 1) == 0) {
@@ -1390,7 +1398,7 @@ void actSt20aFenceUpChk2(GObj *volatile self)
         _ACTWait(1);
     }
     SetWayGroupActive(19, 0);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(145, 1, 31);
     while (stage_CheckAnimationFrame(145, 40, 0) == 0) {
 #else
@@ -1410,7 +1418,7 @@ void actSt20aFenceUpChk2(GObj *volatile self)
     while (stage_CheckAnimationFinish(128) == 0) {
 #else
     soundSeDefPlay(1339, 0, 0, 1);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFinish(145) == 0) {
 #else
     while (stage_CheckAnimationFinish(149) == 0) {
@@ -1473,19 +1481,19 @@ void actSt20aGondola(GObj *volatile self)
         stage_SetAnimation(126, 0, 0);
 #else
     if (gflagChk(316) != 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(143, 0, 0);
 #else
         stage_SetAnimation(147, 0, 0);
 #endif
         _ACTWait(10);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(143, 0, 500);
 #else
         stage_SetAnimation(147, 0, 500);
 #endif
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(143, 0, 0);
 #else
         stage_SetAnimation(147, 0, 0);
@@ -1883,7 +1891,7 @@ static void actSt20aBridgeDownSub(GObj *volatile self)
         _ACTWait(1);
     }
     AdpcmPlay(brg20a->stream);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(144, 1, 0);
 #else
     stage_SetAnimation(148, 1, 0);
@@ -1891,7 +1899,7 @@ static void actSt20aBridgeDownSub(GObj *volatile self)
     st20a_yure = iosPadActRequest(boyPad, 9);
     st20a_yure_vol = 128;
     iosPadActVolumeSet(st20a_yure, 128);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFinish(144) == 0) {
 #else
     while (stage_CheckAnimationFinish(148) == 0) {
@@ -1909,8 +1917,12 @@ void actSt20aGondolaMain(GObj *volatile self)
 {
     Act *p = GOBJ_ACT(self);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(52);
+#else
     lt_switch_layout(51);
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
     lt_switch_layout(50);
@@ -1961,8 +1973,12 @@ void actSt20aGondolaSwitch(GObj *volatile self)
         sub->mail = gondolaSwitchUp_mes;
         ACTSendMailCorrect(self, 393);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(53);
+#else
     lt_switch_layout(52);
+#endif
 #else
     lt_switch_layout(55);
 #endif

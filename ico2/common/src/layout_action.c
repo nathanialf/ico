@@ -202,7 +202,7 @@ inline int PSH_RIGHT(int idx) /* derived name */
 inline int PSH_POSITIVE_OR_NEGATIVE(int idx)
 {
     int v = pad[idx].flags;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if ((v & 0x20) != 0)
         goto one;
     if ((v & 0x40) == 0)
@@ -761,8 +761,12 @@ inline int la_boot_memory_card_check(void)
     layout_boot_flag = 1;
     lt_set_item_select_func(0);
     actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    return 53;
+#else
     return 0x34;
+#endif
 #else
     return 0x37;
 #endif
@@ -819,7 +823,7 @@ inline int la_boot_memory_card_check(void)
 
 inline int la_boot_confirm_memory_card(void)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x20) {
 #else
 #ifdef VERSION_JUN26
@@ -916,16 +920,20 @@ inline void keyconfig_reset(void)
 
 int la_vibe_select(void)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (lt_fade_status() == 2 && (pad[0].flags & 0x820)) {
 #else
     if (lt_fade_status() == 2 && (pad[0].flags & 0x840)) {
 #endif
         soundSeDefPlay(415, 0xFFFFFFFF, 0, 0);
         switch (lt_current_property_item()) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 15:
+#else
         case 8:
+#endif
 #else
         case 14:
 #endif
@@ -934,9 +942,13 @@ int la_vibe_select(void)
 #endif
             iosPadActRequestEnable = 1;
             break;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 16:
+#else
         case 9:
+#endif
 #else
         case 15:
 #endif
@@ -959,7 +971,7 @@ int la_vibe_select(void)
     if (lt_fade_status() != 2) {
         return -1;
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if ((pad[0].flags & 0x40) == 0) {
 #else
     if ((pad[0].flags & 0x10) == 0) {
@@ -969,8 +981,12 @@ int la_vibe_select(void)
     NEGATIVE_SE();
     lt_set_item_select_func(0);
     actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    return 10;
+#else
     return 0x9;
+#endif
 #else
     return 0xC;
 #endif
@@ -1308,10 +1324,15 @@ int la_title_continue_or_new(int first)
     }
     if (continueDecided != 0) {
         lt_item_select_disable = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(21, 0);
+        lt_mask_property(22, 0);
+#else
         lt_mask_property(14, 0);
         lt_mask_property(15, 0);
+#endif
 #else
         lt_mask_property(20, 0);
         lt_mask_property(21, 0);
@@ -1322,10 +1343,15 @@ int la_title_continue_or_new(int first)
 #endif
     } else {
         lt_item_select_disable = 1;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(21, 1);
+        lt_mask_property(22, 1);
+#else
         lt_mask_property(14, 1);
         lt_mask_property(15, 1);
+#endif
 #else
         lt_mask_property(20, 1);
         lt_mask_property(21, 1);
@@ -1335,7 +1361,7 @@ int la_title_continue_or_new(int first)
         lt_mask_property(50, 1);
 #endif
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (continueDecided != 0 && (pad[0].flags & 0x820) && lt_fade_status() == 2) {
 #else
     if (continueDecided != 0 && (pad[0].flags & 0x840) && lt_fade_status() == 2) {
@@ -1343,9 +1369,13 @@ int la_title_continue_or_new(int first)
         lt_continue_selected = 1;
         soundSeDefPlay(414, 0xFFFFFFFF, 0, 0);
         switch (lt_current_property_item()) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 21:
+#else
         case 14:
+#endif
 #else
         case 20:
 #endif
@@ -1355,10 +1385,15 @@ int la_title_continue_or_new(int first)
             opTitleLogoMode = 2;
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 18;
+        case 22:
+#else
             return 0x11;
         case 15:
+#endif
 #else
             return 0x11;
         case 21:
@@ -1371,8 +1406,12 @@ int la_title_continue_or_new(int first)
             gFlagGameClear = 0;
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 7;
+#else
             return 6;
+#endif
 #else
             return 9;
 #endif
@@ -1385,8 +1424,12 @@ int la_title_continue_or_new(int first)
         if ((curPortInfo->flags.w & 0x22) == 2) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 11;
+#else
             return 0xA;
+#endif
 #else
             return 0xD;
 #endif
@@ -1396,8 +1439,12 @@ int la_title_continue_or_new(int first)
     case -1:
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 11;
+#else
         return 0xA;
+#endif
 #else
         return 0xD;
 #endif
@@ -1425,9 +1472,13 @@ int la_title_new_game_only(int first)
     }
     if (newGameDecided != 0) {
         lt_item_select_disable = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(23, 0);
+#else
         lt_mask_property(16, 0);
+#endif
 #else
         lt_mask_property(22, 0);
 #endif
@@ -1436,9 +1487,13 @@ int la_title_new_game_only(int first)
 #endif
     } else {
         lt_item_select_disable = 1;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(23, 1);
+#else
         lt_mask_property(16, 1);
+#endif
 #else
         lt_mask_property(22, 1);
 #endif
@@ -1446,7 +1501,7 @@ int la_title_new_game_only(int first)
         lt_mask_property(51, 1);
 #endif
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (newGameDecided != 0 && (pad[0].flags & 0x820) && lt_fade_status() == 2) {
 #else
     if (newGameDecided != 0 && (pad[0].flags & 0x840) && lt_fade_status() == 2) {
@@ -1457,8 +1512,12 @@ int la_title_new_game_only(int first)
         gFlagGameClear = 0;
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 7;
+#else
         return 6;
+#endif
 #else
         return 9;
 #endif
@@ -1473,8 +1532,12 @@ int la_title_new_game_only(int first)
         if ((curPortInfo->flags.w >> 5) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 10;
+#else
             return 9;
+#endif
 #else
             return 0xC;
 #endif
@@ -1499,9 +1562,13 @@ static int fileFirst = 1; /* derived name */
 
 static inline int la_mc_saved_file_select(int item)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    int i = item - 34;
+#else
     int i = item - 27;
+#endif
 #else
     int i = item - 33;
 #endif
@@ -1533,9 +1600,13 @@ static inline int la_mc_saved_file_select(int item)
     if (old != i) {
         CUR_SE();
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    return i + 34;
+#else
     return i + 27;
+#endif
 #else
     return i + 33;
 #endif
@@ -1571,9 +1642,13 @@ int la_mc_file_select(int first)
 {
     int i;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    curFile = lt_current_property_item() - 34;
+#else
     curFile = lt_current_property_item() - 27;
+#endif
 #else
     curFile = lt_current_property_item() - 33;
 #endif
@@ -1598,9 +1673,13 @@ int la_mc_file_select(int first)
         } else {
             curFile = mcFileNoOfPort();
         }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texLayout[12].curItem = curFile + 34;
+#else
         texLayout[11].curItem = curFile + 27;
+#endif
 #else
         texLayout[11].curItem = curFile + 33;
 #endif
@@ -1612,10 +1691,15 @@ int la_mc_file_select(int first)
 
     for (i = 0; i < 10; i++) {
         if (((fileMask >> i) & 1) && IosMcProductFile[filePort].file[i].stage != 0xFFFFFFFF) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            lt_mask_property(i + 34, 0);
+            lt_mask_property(i + 24, 1);
+#else
             lt_mask_property(i + 27, 0);
             lt_mask_property(i + 17, 1);
+#endif
 #else
             lt_mask_property(i + 33, 0);
             lt_mask_property(i + 23, 1);
@@ -1625,10 +1709,15 @@ int la_mc_file_select(int first)
             lt_mask_property(i + 52, 1);
 #endif
         } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            lt_mask_property(i + 34, 1);
+            lt_mask_property(i + 24, 0);
+#else
             lt_mask_property(i + 27, 1);
             lt_mask_property(i + 17, 0);
+#endif
 #else
             lt_mask_property(i + 33, 1);
             lt_mask_property(i + 23, 0);
@@ -1642,33 +1731,55 @@ int la_mc_file_select(int first)
 
     previewInfo = *(struct McPreview *)&IosMcProductFile[filePort].file[curFile];
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     return (pad[0].flags & 0x30) ? curFile : -1;
 #else
     return (pad[0].flags & 0x50) ? curFile : -1;
 #endif
 }
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
 static void _la_mask_preview_info(void)
 {
     int i;
 
     for (i = 0; i < 10; i++) {
+#ifdef VERSION_CHN
+        lt_mask_property(i + 48, 1);
+        lt_mask_property(i + 58, 1);
+        lt_mask_property(i + 68, 1);
+        lt_mask_property(i + 78, 1);
+        lt_mask_property(i + 88, 1);
+        lt_mask_property(i + 98, 1);
+#else
         lt_mask_property(i + 41, 1);
         lt_mask_property(i + 51, 1);
         lt_mask_property(i + 61, 1);
         lt_mask_property(i + 71, 1);
         lt_mask_property(i + 81, 1);
         lt_mask_property(i + 91, 1);
+#endif
     }
+#ifdef VERSION_CHN
+    lt_mask_property(46, 1);
+    lt_mask_property(47, 1);
+#else
     lt_mask_property(39, 1);
     lt_mask_property(40, 1);
+#endif
     for (i = 0; i < 39; i++) {
+#ifdef VERSION_CHN
+        lt_mask_property(i + 109, 1);
+#else
         lt_mask_property(i + 102, 1);
+#endif
     }
+#ifdef VERSION_CHN
+    lt_mask_property(108, 1);
+#else
     lt_mask_property(101, 1);
+#endif
 }
 #else
 static void _la_mask_preview_info(void)
@@ -1851,7 +1962,17 @@ static void _la_set_preview_info(void)
 #endif
 #else
 #if !defined(VERSION_PAL) && !defined(VERSION_NTSC)
-#if defined(VERSION_KOR) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
+#if defined(VERSION_KOR) || defined(VERSION_CHN) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+    lt_mask_property(48 + hour / 10, 0);
+    lt_mask_property(58 + hour % 10, 0);
+    lt_mask_property(68 + min / 10, 0);
+    lt_mask_property(78 + min % 10, 0);
+    lt_mask_property(88 + sec / 10, 0);
+    lt_mask_property(98 + sec % 10, 0);
+    lt_mask_property(46, 0);
+    lt_mask_property(47, 0);
+#else
     lt_mask_property(41 + hour / 10, 0);
     lt_mask_property(51 + hour % 10, 0);
     lt_mask_property(61 + min / 10, 0);
@@ -1860,6 +1981,7 @@ static void _la_set_preview_info(void)
     lt_mask_property(91 + sec % 10, 0);
     lt_mask_property(39, 0);
     lt_mask_property(40, 0);
+#endif
 #else
     lt_mask_property(47 + hour / 10, 0);
     lt_mask_property(57 + hour % 10, 0);
@@ -1902,9 +2024,13 @@ static void _la_set_preview_info(void)
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
         lt_mask_property(n + 98, 0);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(n + 106, 0);
+#else
         lt_mask_property(n + 99, 0);
+#endif
 #else
         lt_mask_property(n + 105, 0);
 #endif
@@ -1912,9 +2038,13 @@ static void _la_set_preview_info(void)
         lt_mask_property(n + 134, 0);
 #endif
         if (previewInfo.cleared != 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            lt_mask_property(108, 0);
+#else
             lt_mask_property(101, 0);
+#endif
 #else
             lt_mask_property(107, 0);
 #endif
@@ -2019,10 +2149,15 @@ int la_mc_load_current_slot_select(void)
 #else
 inline int la_mc_current_slot(void)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_mask_property(148, curPort);
+    lt_mask_property(149, curPort ^ 1);
+#else
     lt_mask_property(141, curPort);
     lt_mask_property(142, curPort ^ 1);
+#endif
 #else
     lt_mask_property(147, curPort);
     lt_mask_property(148, curPort ^ 1);
@@ -2039,9 +2174,13 @@ inline int la_mc_current_slot(void)
 static inline void setLoadGameStartItem(void) /* derived name */
 {
     if (loadSerial == IosMcProductFile[0].serial || saveSerial != IosMcProductFile[1].serial) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texLayout[15].defaultItem = 159;
+#else
         texLayout[14].defaultItem = 152;
+#endif
 #else
         texLayout[14].defaultItem = 158;
 #endif
@@ -2049,9 +2188,13 @@ static inline void setLoadGameStartItem(void) /* derived name */
         texLayout[17].defaultItem = 186;
 #endif
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texLayout[15].defaultItem = 160;
+#else
         texLayout[14].defaultItem = 153;
+#endif
 #else
         texLayout[14].defaultItem = 159;
 #endif
@@ -2065,10 +2208,15 @@ int la_load_game_memory_card_check(int first)
 {
     _la_mask_preview_info();
     mcLoadMode = 1;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_mask_property(148, 1);
+    lt_mask_property(149, 1);
+#else
     lt_mask_property(141, 1);
     lt_mask_property(142, 1);
+#endif
 #else
     lt_mask_property(147, 1);
     lt_mask_property(148, 1);
@@ -2084,8 +2232,12 @@ int la_load_game_memory_card_check(int first)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 20;
+#else
         return 0x13;
+#endif
 #else
         return 0x16;
 #endif
@@ -2093,16 +2245,24 @@ int la_load_game_memory_card_check(int first)
         if ((curPortInfo->flags.w >> 1) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 21;
+#else
             return 0x14;
+#endif
 #else
             return 0x17;
 #endif
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 20;
+#else
         return 0x13;
+#endif
 #else
         return 0x16;
 #endif
@@ -2111,8 +2271,12 @@ int la_load_game_memory_card_check(int first)
             setLoadGameStartItem();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 15;
+#else
             return 0xE;
+#endif
 #else
             return 0x11;
 #endif
@@ -2120,16 +2284,24 @@ int la_load_game_memory_card_check(int first)
         if ((curPortInfo->flags.w >> 5) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 17;
+#else
             return 0x10;
+#endif
 #else
             return 0x13;
 #endif
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 21;
+#else
         return 0x14;
+#endif
 #else
         return 0x17;
 #endif
@@ -2140,10 +2312,14 @@ int la_load_game_memory_card_check(int first)
 inline int la_mc_load_current_slot_select(void)
 {
     _la_mask_preview_info();
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
     if (pad[0].flags & 0x20) {
+#ifdef VERSION_CHN
+        curPort = lt_current_property_item() - 159;
+#else
         curPort = lt_current_property_item() - 152;
+#endif
 #else
     if (pad[0].flags & 0x20) {
         curPort = lt_current_property_item() - 158;
@@ -2157,13 +2333,17 @@ inline int la_mc_load_current_slot_select(void)
         POSITIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 17;
+#else
         return 0x10;
+#endif
 #else
         return 0x13;
 #endif
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x40) {
 #else
     if (pad[0].flags & 0x10) {
@@ -2171,8 +2351,12 @@ inline int la_mc_load_current_slot_select(void)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 10;
+#else
         return 0x9;
+#endif
 #else
         return 0xC;
 #endif
@@ -2209,12 +2393,19 @@ int la_mc_load_file_select(int first, int item)
         lt_mask_property(160, 1);
         lt_mask_property(161, 1);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(45, 1);
+        lt_mask_property(44, 1);
+        lt_mask_property(168, 0);
+        lt_mask_property(169, 0);
+#else
         lt_mask_property(38, 1);
         lt_mask_property(37, 1);
         lt_mask_property(161, 0);
         lt_mask_property(162, 0);
+#endif
 #else
         lt_mask_property(44, 1);
         lt_mask_property(43, 1);
@@ -2229,12 +2420,19 @@ int la_mc_load_file_select(int first, int item)
 #endif
     } else {
         _la_mask_preview_info();
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(45, 0);
+        lt_mask_property(44, 0);
+        lt_mask_property(168, 1);
+        lt_mask_property(169, 1);
+#else
         lt_mask_property(38, 0);
         lt_mask_property(37, 0);
         lt_mask_property(161, 1);
         lt_mask_property(162, 1);
+#endif
 #else
         lt_mask_property(44, 0);
         lt_mask_property(43, 0);
@@ -2260,7 +2458,7 @@ int la_mc_load_file_select(int first, int item)
 
     if ((fileMask != 0 || loadFileChosen != 0) && PSH_POSITIVE(0)) {
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x40) {
 #else
     if (pad[0].flags & 0x10) {
@@ -2269,13 +2467,17 @@ int la_mc_load_file_select(int first, int item)
         lt_set_item_select_func(0);
         actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+        return 10;
+#else
         return 9;
+#endif
 #else
         return 12;
 #endif
     }
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if ((fileMask != 0 || loadFileChosen != 0) && (pad[0].flags & 0x20)) {
 #else
     if ((fileMask != 0 || loadFileChosen != 0) && (pad[0].flags & 0x40)) {
@@ -2288,7 +2490,11 @@ int la_mc_load_file_select(int first, int item)
             lt_set_item_select_func(0);
             actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+            return 19;
+#else
             return 18;
+#endif
 #else
 #ifdef VERSION_JUN26
             return 18;
@@ -2306,7 +2512,11 @@ int la_mc_load_file_select(int first, int item)
             lt_set_item_select_func(0);
             actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+            return 20;
+#else
             return 19;
+#endif
 #else
 #ifdef VERSION_JUN26
             return 19;
@@ -2318,7 +2528,11 @@ int la_mc_load_file_select(int first, int item)
         lt_set_item_select_func(0);
         actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+        return 21;
+#else
         return 20;
+#endif
 #else
 #ifdef VERSION_JUN26
         return 20;
@@ -2331,7 +2545,11 @@ int la_mc_load_file_select(int first, int item)
             lt_set_item_select_func(0);
             actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+            return 20;
+#else
             return 19;
+#endif
 #else
 #ifdef VERSION_JUN26
             return 19;
@@ -2344,7 +2562,11 @@ int la_mc_load_file_select(int first, int item)
             lt_set_item_select_func(0);
             actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+            return 21;
+#else
             return 20;
+#endif
 #else
 #ifdef VERSION_JUN26
             return 20;
@@ -2366,7 +2588,11 @@ int la_mc_load_file_select(int first, int item)
                 lt_set_item_select_func(0);
                 actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+                return 15;
+#else
                 return 14;
+#endif
 #else
 #ifdef VERSION_JUN26
                 return 14;
@@ -2449,8 +2675,12 @@ int la_load_confirm_no_memory_card(int first)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 11;
+#else
         return 0xA;
+#endif
 #else
 #ifdef VERSION_AUG6
         return 10;
@@ -2474,8 +2704,12 @@ int la_load_confirm_no_memory_card(int first)
         if ((curPortInfo->flags.w & 0x32) == 2 || (curPortInfo->flags.w & 0x22) == 2) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 21;
+#else
             return 0x14;
+#endif
 #else
             return 0x17;
 #endif
@@ -2485,8 +2719,12 @@ int la_load_confirm_no_memory_card(int first)
         if ((curPortInfo->flags.w >> 1) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 18;
+#else
             return 0x11;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 17;
@@ -2502,8 +2740,12 @@ int la_load_confirm_no_memory_card(int first)
         if ((curPortInfo->flags.w & 0x32) == 2 || (curPortInfo->flags.w & 0x22) == 2) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 21;
+#else
             return 0x14;
+#endif
 #else
             return 0x17;
 #endif
@@ -2512,8 +2754,12 @@ int la_load_confirm_no_memory_card(int first)
         if ((curPortInfo->flags.w >> 1) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 18;
+#else
             return 0x11;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 17;
@@ -2543,8 +2789,12 @@ int la_load_confirm_no_data(int first)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 11;
+#else
         return 0xA;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
         return 10;
@@ -2561,8 +2811,12 @@ int la_load_confirm_no_data(int first)
         if (((curPortInfo->flags.w >> 1) & 1) == 0) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 20;
+#else
             return 0x13;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 19;
@@ -2577,8 +2831,12 @@ int la_load_confirm_no_data(int first)
         if ((curPortInfo->flags.w >> 5) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 18;
+#else
             return 0x11;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 17;
@@ -2642,8 +2900,12 @@ int la_load_start_check(int first)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 44;
+#else
         return 0x2B;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 42;
@@ -2654,8 +2916,12 @@ int la_load_start_check(int first)
     case -1:
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 44;
+#else
         return 0x2B;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 42;
@@ -2667,8 +2933,12 @@ int la_load_start_check(int first)
         if (filePort != curPort) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 44;
+#else
             return 0x2B;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 42;
@@ -2680,8 +2950,12 @@ int la_load_start_check(int first)
         if ((curPortInfo->flags.w & 3) != 3) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 20;
+#else
             return 0x13;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 19;
@@ -2694,8 +2968,12 @@ int la_load_start_check(int first)
             fileMask = 0x3FF;
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 23;
+#else
             return 0x16;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 22;
@@ -2711,8 +2989,12 @@ int la_load_start_check(int first)
     }
     return -1;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 21;
+#else
         return 0x14;
+#endif
 #else
         return 0x17;
 #endif
@@ -2816,8 +3098,12 @@ int la_load_processing(int first)
         debug_StdPrintfDummy("chk:%d\n", err);
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 44;
+#else
         return 43;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 42;
@@ -2880,8 +3166,12 @@ int la_load_processing(int first)
         if (gflagChk(395)) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 7;
+#else
             return 6;
+#endif
 #else
             return 9;
 #endif
@@ -2895,7 +3185,11 @@ int la_load_processing(int first)
         lt_set_item_select_func(0);
         actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+        return 18;
+#else
         return 17;
+#endif
 #else
 #ifdef VERSION_JUN26
         return 17;
@@ -2909,7 +3203,7 @@ int la_load_processing(int first)
 
 inline int la_general_mc_confirm(void)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x20) {
 #else
 #ifdef VERSION_JUN26
@@ -3060,10 +3354,15 @@ int la_mc_confirm_save_file(int first, int item)
     int i;
 
     _la_mask_preview_info();
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_mask_property(148, 1);
+    lt_mask_property(149, 1);
+#else
     lt_mask_property(141, 1);
     lt_mask_property(142, 1);
+#endif
 #else
     lt_mask_property(147, 1);
     lt_mask_property(148, 1);
@@ -3117,9 +3416,13 @@ int la_mc_confirm_save_file(int first, int item)
         {
             if (lt_fade_status() == 2) {
                 switch (item) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                case 191:
+#else
                 case 184:
+#endif
 #else
                 case 190:
 #endif
@@ -3129,10 +3432,15 @@ int la_mc_confirm_save_file(int first, int item)
                     POSITIVE_SE();
                     lt_set_item_select_func(0);
                     actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                    return 28;
+                case 192:
+#else
                     return 0x1B;
                 case 185:
+#endif
 #else
                     return 0x1B;
                 case 191:
@@ -3145,8 +3453,12 @@ int la_mc_confirm_save_file(int first, int item)
                     systemStatus[5] = 0;
                     lt_set_item_select_func(0);
                     actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                    return 52;
+#else
                     return 0x33;
+#endif
 #else
                     return 0x36;
 #endif
@@ -3155,14 +3467,14 @@ int la_mc_confirm_save_file(int first, int item)
             if (lt_fade_status() != 2) {
                 return -1;
             }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
             if ((pad[0].flags & 0x40) == 0) {
 #else
             if ((pad[0].flags & 0x10) == 0) {
 #endif
                 return -1;
             }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
             if (stage_no == 0x3D) {
 #else
             if (stage_no == 0x3F) {
@@ -3172,8 +3484,12 @@ int la_mc_confirm_save_file(int first, int item)
             NEGATIVE_SE();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 52;
+#else
             return 0x33;
+#endif
 #else
             return 0x36;
 #endif
@@ -3187,9 +3503,13 @@ int la_mc_confirm_save_file(int first, int item)
 static inline void setSaveGameStartItem(void) /* derived name */
 {
     if (loadSerial == IosMcProductFile[0].serial || loadSerial != IosMcProductFile[1].serial) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texLayout[16].defaultItem = 159;
+#else
         texLayout[15].defaultItem = 152;
+#endif
 #else
         texLayout[15].defaultItem = 158;
 #endif
@@ -3197,9 +3517,13 @@ static inline void setSaveGameStartItem(void) /* derived name */
         texLayout[18].defaultItem = 186;
 #endif
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texLayout[16].defaultItem = 160;
+#else
         texLayout[15].defaultItem = 153;
+#endif
 #else
         texLayout[15].defaultItem = 159;
 #endif
@@ -3219,10 +3543,15 @@ int la_save_game_memory_card_check(int first)
     lt_mask_property(141, 1);
 #else
     mcLoadMode = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_mask_property(148, 1);
+    lt_mask_property(149, 1);
+#else
     lt_mask_property(141, 1);
     lt_mask_property(142, 1);
+#endif
 #else
     lt_mask_property(147, 1);
     lt_mask_property(148, 1);
@@ -3248,8 +3577,12 @@ int la_save_game_memory_card_check(int first)
                 setSaveGameStartItem();
                 lt_set_item_select_func(0);
                 actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                return 16;
+#else
                 return 0xF;
+#endif
 #else
                 return 0x12;
 #endif
@@ -3258,8 +3591,12 @@ int la_save_game_memory_card_check(int first)
             if (((curPortInfo->flags.w >> 4) & 1) == 0) {
                 lt_set_item_select_func(0);
                 actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                return 30;
+#else
                 return 0x1D;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
                 return 28;
@@ -3271,8 +3608,12 @@ int la_save_game_memory_card_check(int first)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 29;
+#else
         return 0x1C;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 27;
@@ -3292,8 +3633,12 @@ int la_save_game_memory_card_check(int first)
             setSaveGameStartItem();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 16;
+#else
             return 0xF;
+#endif
 #else
             return 0x12;
 #endif
@@ -3302,8 +3647,12 @@ int la_save_game_memory_card_check(int first)
         if ((curPortInfo->flags.w & 0x30) != 0 || (curPortInfo->flags.w & 0xA) == 2) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 31;
+#else
             return 0x1E;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 29;
@@ -3317,8 +3666,12 @@ int la_save_game_memory_card_check(int first)
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 28;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 30;
+#else
         return 0x1D;
+#endif
 #else
         return 0x20;
 #endif
@@ -3328,15 +3681,19 @@ int la_save_game_memory_card_check(int first)
 
 inline int la_mc_save_current_slot_select(void)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x20) {
 #else
     if (pad[0].flags & 0x40) {
 #endif
         POSITIVE_SE();
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        curPort = lt_current_property_item() - 159;
+#else
         curPort = lt_current_property_item() - 152;
+#endif
 #else
         curPort = lt_current_property_item() - 158;
 #endif
@@ -3347,13 +3704,17 @@ inline int la_mc_save_current_slot_select(void)
         curPortInfo = &mcPortInfo[curPort];
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 31;
+#else
         return 0x1E;
+#endif
 #else
         return 0x21;
 #endif
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x40) {
 #else
     if (pad[0].flags & 0x10) {
@@ -3361,8 +3722,12 @@ inline int la_mc_save_current_slot_select(void)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 26;
+#else
         return 0x19;
+#endif
 #else
         return 0x1C;
 #endif
@@ -3547,12 +3912,19 @@ int la_mc_save_file_select(int first, int item)
         lt_mask_property(208, 1);
         lt_mask_property(209, 1);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(45, 1);
+        lt_mask_property(44, 1);
+        lt_mask_property(217, 0);
+        lt_mask_property(218, 0);
+#else
         lt_mask_property(38, 1);
         lt_mask_property(37, 1);
         lt_mask_property(210, 0);
         lt_mask_property(211, 0);
+#endif
 #else
         lt_mask_property(44, 1);
         lt_mask_property(43, 1);
@@ -3566,12 +3938,19 @@ int la_mc_save_file_select(int first, int item)
         lt_mask_property(240, 0);
 #endif
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(45, 0);
+        lt_mask_property(44, 0);
+        lt_mask_property(217, 1);
+        lt_mask_property(218, 1);
+#else
         lt_mask_property(38, 0);
         lt_mask_property(37, 0);
         lt_mask_property(210, 1);
         lt_mask_property(211, 1);
+#endif
 #else
         lt_mask_property(44, 0);
         lt_mask_property(43, 0);
@@ -3594,7 +3973,7 @@ int la_mc_save_file_select(int first, int item)
             actionStarted = 0;
             return 25;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         if (pad[0].flags & 0x40) {
 #else
         if (pad[0].flags & 0x10) {
@@ -3603,7 +3982,11 @@ int la_mc_save_file_select(int first, int item)
             lt_set_item_select_func(0);
             actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+            return 26;
+#else
             return 25;
+#endif
 #else
             return 28;
 #endif
@@ -3614,7 +3997,7 @@ int la_mc_save_file_select(int first, int item)
 #ifdef VERSION_JUN26
     if ((fileMask != 0 || saveSelectReady != 0) && PSH_POSITIVE(0)) {
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if ((fileMask != 0 || saveSelectReady != 0) && (pad[0].flags & 0x20)) {
 #else
     if ((fileMask != 0 || saveSelectReady != 0) && (pad[0].flags & 0x40)) {
@@ -3624,8 +4007,12 @@ int la_mc_save_file_select(int first, int item)
         selectFile = item;
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 32;
+#else
         return 31;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 30;
@@ -3641,8 +4028,12 @@ int la_mc_save_file_select(int first, int item)
         if (((curPortInfo->flags.w >> 1) & 1) == 0) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 29;
+#else
             return 28;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 27;
@@ -3653,8 +4044,12 @@ int la_mc_save_file_select(int first, int item)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 30;
+#else
         return 29;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 28;
@@ -3667,7 +4062,11 @@ int la_mc_save_file_select(int first, int item)
             lt_set_item_select_func(0);
             actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+            return 26;
+#else
             return 25;
+#endif
 #else
 #ifdef VERSION_JUN26
             return 25;
@@ -3682,7 +4081,11 @@ int la_mc_save_file_select(int first, int item)
                     lt_set_item_select_func(0);
                     actionStarted = 0;
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
+#ifdef VERSION_CHN
+                    return 16;
+#else
                     return 15;
+#endif
 #else
 #ifdef VERSION_JUN26
                     return 15;
@@ -3732,8 +4135,12 @@ inline int la_save_confirm_no_memory_card(int first)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 26;
+#else
         return 0x19;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
         return 25;
@@ -3750,8 +4157,12 @@ inline int la_save_confirm_no_memory_card(int first)
         if ((curPortInfo->flags.w >> 1) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 28;
+#else
             return 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 26;
@@ -3766,8 +4177,12 @@ inline int la_save_confirm_no_memory_card(int first)
         if ((curPortInfo->flags.w >> 1) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 28;
+#else
             return 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 26;
@@ -3793,8 +4208,12 @@ inline int la_save_confirm_no_free_area(int first)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 26;
+#else
         return 0x19;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
         return 25;
@@ -3811,8 +4230,12 @@ inline int la_save_confirm_no_free_area(int first)
         if (((curPortInfo->flags.w >> 1) & 1) == 0) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 29;
+#else
             return 0x1C;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 27;
@@ -3827,8 +4250,12 @@ inline int la_save_confirm_no_free_area(int first)
         if ((curPortInfo->flags.w >> 4) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 28;
+#else
             return 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 26;
@@ -3856,8 +4283,12 @@ int la_save_start_check(int first)
         if (((curPortInfo->flags.w >> 1) & 1) == 0) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 29;
+#else
             return 0x1C;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
             return 27;
@@ -3868,8 +4299,12 @@ int la_save_start_check(int first)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 28;
+#else
         return 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
         return 26;
@@ -3882,8 +4317,12 @@ int la_save_start_check(int first)
         if (filePort != curPort) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 42;
+#else
             return 0x29;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 40;
@@ -3895,8 +4334,12 @@ int la_save_start_check(int first)
         if ((curPortInfo->flags.w & 0xA) == 2) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 34;
+#else
             return 0x21;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 32;
@@ -3909,8 +4352,12 @@ int la_save_start_check(int first)
             if (IosMcProductFile[filePort].file[selectFile].stage != 0xFFFFFFFF) {
                 lt_set_item_select_func(0);
                 actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                return 33;
+#else
                 return 0x20;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
                 return 31;
@@ -3923,8 +4370,12 @@ int la_save_start_check(int first)
                 debug_StdPrintfDummy("already exist save data\n");
                 lt_set_item_select_func(0);
                 actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                return 36;
+#else
                 return 0x23;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
                 return 34;
@@ -3937,8 +4388,12 @@ int la_save_start_check(int first)
         debug_StdPrintfDummy("new save. system data making..\n");
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 37;
+#else
         return 0x24;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 35;
@@ -3970,7 +4425,7 @@ int la_save_confirm_overwrite(int first, int item)
         actionStarted = 0;
         return 29;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (lt_fade_status() == 2 && (pad[0].flags & 0x40)) {
 #else
     if (lt_fade_status() == 2 && (pad[0].flags & 0x10)) {
@@ -3985,17 +4440,26 @@ int la_save_confirm_overwrite(int first, int item)
     case 183:
     case 187:
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 31;
+#else
         return 0x1E;
+#endif
 #else
         return 0x21;
 #endif
     }
     switch (item) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    case 191:
+    case 195:
+#else
     case 184:
     case 188:
+#endif
 #else
     case 190:
     case 194:
@@ -4008,11 +4472,17 @@ int la_save_confirm_overwrite(int first, int item)
         POSITIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 36;
+    case 192:
+    case 196:
+#else
         return 0x23;
     case 185:
     case 189:
+#endif
 #else
         return 0x23;
     case 191:
@@ -4032,8 +4502,12 @@ int la_save_confirm_overwrite(int first, int item)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 31;
+#else
         return 0x1E;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
         return 29;
@@ -4049,8 +4523,12 @@ int la_save_confirm_overwrite(int first, int item)
     case -1:
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 29;
+#else
         return 0x1C;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 27;
@@ -4065,8 +4543,12 @@ int la_save_confirm_overwrite(int first, int item)
             }
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 16;
+#else
             return 0xF;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 15;
@@ -4084,8 +4566,12 @@ int la_save_confirm_overwrite(int first, int item)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 28;
+#else
         return 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 26;
@@ -4115,7 +4601,7 @@ int la_format_confirm(int first, int item)
         actionStarted = 0;
         return 29;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (lt_fade_status() == 2 && (pad[0].flags & 0x40)) {
 #else
     if (lt_fade_status() == 2 && (pad[0].flags & 0x10)) {
@@ -4130,17 +4616,26 @@ int la_format_confirm(int first, int item)
     case 183:
     case 187:
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 31;
+#else
         return 0x1E;
+#endif
 #else
         return 0x21;
 #endif
     }
     switch (item) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    case 191:
+    case 195:
+#else
     case 184:
     case 188:
+#endif
 #else
     case 190:
     case 194:
@@ -4153,11 +4648,17 @@ int la_format_confirm(int first, int item)
         POSITIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 35;
+    case 192:
+    case 196:
+#else
         return 0x22;
     case 185:
     case 189:
+#endif
 #else
         return 0x22;
     case 191:
@@ -4177,8 +4678,12 @@ int la_format_confirm(int first, int item)
         NEGATIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 31;
+#else
         return 0x1E;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
         return 29;
@@ -4194,8 +4699,12 @@ int la_format_confirm(int first, int item)
     case -1:
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 29;
+#else
         return 0x1C;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 27;
@@ -4210,8 +4719,12 @@ int la_format_confirm(int first, int item)
             }
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 16;
+#else
             return 0xF;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 15;
@@ -4229,8 +4742,12 @@ int la_format_confirm(int first, int item)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 28;
+#else
         return 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 26;
@@ -4307,8 +4824,12 @@ inline int la_format_processing(int first)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 43;
+#else
         return 0x2A;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 41;
@@ -4325,8 +4846,12 @@ inline int la_format_processing(int first)
     }
     return -1;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 37;
+#else
         return 0x24;
+#endif
 #else
         return 0x27;
 #endif
@@ -4408,8 +4933,12 @@ int la_system_save_processing(int first)
         curPortInfo->flags.w |= 0x80;
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 42;
+#else
         return 41;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 40;
@@ -4450,8 +4979,12 @@ int la_system_save_processing(int first)
         if (systemSaveRetry >= 10) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 36;
+#else
             return 35;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 34;
@@ -4531,8 +5064,12 @@ int la_save_processing(int first)
         IosMcPreviewInfo[0] = stage_no;
         IosMcPreviewInfo[2] = GetSaveSofaLayoutID();
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 42;
+#else
         return 41;
+#endif
 #else
         return 44;
 #endif
@@ -4575,8 +5112,12 @@ int la_save_processing(int first)
         saveStep = 0;
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 39;
+#else
         return 38;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 37;
@@ -4603,9 +5144,13 @@ inline int la_save_confirm_complete(int first, int item)
     switch (item) {
     case 233:
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        debug_StdPrintfDummy("%d %d %d\n", 242, 243, item);
+#else
         debug_StdPrintfDummy("%d %d %d\n", 235, 236, item);
+#endif
 #else
         debug_StdPrintfDummy("%d %d %d\n", 241, 242, item);
 #endif
@@ -4614,9 +5159,13 @@ inline int la_save_confirm_complete(int first, int item)
 #endif
     }
     switch (item) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    case 242:
+#else
     case 235:
+#endif
 #else
     case 241:
 #endif
@@ -4627,10 +5176,15 @@ inline int la_save_confirm_complete(int first, int item)
         systemStatus[5] = 0;
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 52;
+    case 243:
+#else
         return 0x33;
     case 236:
+#endif
 #else
         return 0x33;
     case 242:
@@ -4647,8 +5201,12 @@ inline int la_save_confirm_complete(int first, int item)
         nextStage = 1;
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 61;
+#else
         return 0x3C;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 59;
@@ -4735,7 +5293,7 @@ int la_end_confirm(void)
 {
     int item;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (lt_fade_status() == 2 && (pad[0].flags & 0x40)) {
 #else
     if (lt_fade_status() == 2 && (pad[0].flags & 0x10)) {
@@ -4755,10 +5313,15 @@ int la_end_confirm(void)
                     actionStarted = 0;
                     return 53;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        if (item >= 248) {
+            if (item < 250) {
+#else
         if (item >= 241) {
             if (item < 243) {
+#endif
 #else
         if (item >= 247) {
             if (item < 249) {
@@ -4769,16 +5332,25 @@ int la_end_confirm(void)
 #endif
                 lt_set_item_select_func(0);
                 actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                return 39;
+#else
                 return 0x26;
+#endif
 #else
                 return 0x29;
 #endif
             }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            if (item < 404) {
+                if (item >= 402) {
+#else
             if (item < 397) {
                 if (item >= 395) {
+#endif
 #else
             if (item < 403) {
                 if (item >= 401) {
@@ -4789,8 +5361,12 @@ int la_end_confirm(void)
 #endif
                     lt_set_item_select_func(0);
                     actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                    return 55;
+#else
                     return 0x36;
+#endif
 #else
                     return 0x39;
 #endif
@@ -4799,7 +5375,7 @@ int la_end_confirm(void)
             }
         }
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x20) {
 #else
     if (pad[0].flags & 0x40) {
@@ -4815,10 +5391,15 @@ int la_end_confirm(void)
             stgmgrForceSwitchWithFade(1, 0.025f, 4.0f);
         case 240:
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 248:
+        case 402:
+#else
         case 241:
         case 395:
+#endif
 #else
         case 247:
         case 401:
@@ -4835,9 +5416,13 @@ int la_end_confirm(void)
             soundDataSegAllClose(0, 2);
             nextStage = 1;
             stgmgrForceSwitchWithFade(1, 0.025f, 4.0f);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 249:
+#else
         case 242:
+#endif
 #else
         case 248:
 #endif
@@ -4848,10 +5433,15 @@ int la_end_confirm(void)
             NEGATIVE_SE();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 39;
+        case 403:
+#else
             return 0x26;
         case 396:
+#endif
 #else
             return 0x26;
         case 402:
@@ -4868,8 +5458,12 @@ int la_end_confirm(void)
             NEGATIVE_SE();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 55;
+#else
             return 0x36;
+#endif
 #else
 #ifdef VERSION_AUG6
             return 53;
@@ -4890,7 +5484,7 @@ static int deleteStep = 0; /* derived name */
 
 inline int la_save_confirm_yesno(void)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x40) {
 #else
 #ifdef VERSION_JUN26
@@ -4922,8 +5516,12 @@ inline int la_delete_start_check(int first)
     case -1:
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 28;
+#else
         return 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 26;
@@ -4935,8 +5533,12 @@ inline int la_delete_start_check(int first)
         if ((curPortInfo->fileMask >> selectFile) & 1) {
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 47;
+#else
             return 0x2E;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 45;
@@ -4947,8 +5549,12 @@ inline int la_delete_start_check(int first)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 31;
+#else
         return 0x1E;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 29;
@@ -4973,9 +5579,13 @@ inline int la_delete_confirm(int first, int item)
         actionStarted = 0;
         return 26;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    case 191:
+#else
     case 184:
+#endif
 #else
     case 190:
 #endif
@@ -4984,10 +5594,15 @@ inline int la_delete_confirm(int first, int item)
 #endif
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 48;
+    case 192:
+#else
         return 0x2F;
     case 185:
+#endif
 #else
         return 0x2F;
     case 191:
@@ -4998,8 +5613,12 @@ inline int la_delete_confirm(int first, int item)
 #endif
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 28;
+#else
         return 0x1B;
+#endif
 #else
         return 0x1E;
 #endif
@@ -5039,8 +5658,12 @@ int la_delete_processing(int first)
     case 5:
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 49;
+#else
         return 0x30;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 47;
@@ -5063,7 +5686,7 @@ inline int la_delete_confirm_complete(void)
     return -1;
 #else
     int ret;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if ((pad[0].flags & 0x40) == 0)
         goto fail;
 #else
@@ -5072,8 +5695,12 @@ inline int la_delete_confirm_complete(void)
 #endif
     lt_set_item_select_func(0);
     actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    ret = 28;
+#else
     ret = 0x1B;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
     ret = 26;
@@ -5440,8 +6067,12 @@ int la_game_loop(int first)
         adpcmPauseRequest(1);
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 55;
+#else
         return 0x36;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 53;
@@ -5493,8 +6124,12 @@ inline int la_game_demo_pause(int first)
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
     return 51;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    return 53;
+#else
     return 0x34;
+#endif
 #else
     return 0x37;
 #endif
@@ -5518,8 +6153,12 @@ inline int la_game_demo(int first)
         }
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 61;
+#else
         return 0x3C;
+#endif
 #else
         return 0x3F;
 #endif
@@ -5534,9 +6173,13 @@ inline int la_game_pause(int first)
         systemStatus[5] = 1;
 #if !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
         iosPadActStopAll();
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texLayout[56].defaultItem = 286;
+#else
         texLayout[55].defaultItem = 279;
+#endif
 #else
         texLayout[55].defaultItem = 285;
 #endif
@@ -5548,9 +6191,13 @@ inline int la_game_pause(int first)
     if (lt_fade_status() != 2) {
         return -1;
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    if (((pad[0].flags & 0x20) && lt_current_property_item() == 273) || (pad[0].flags & 0x840)) {
+#else
     if (((pad[0].flags & 0x20) && lt_current_property_item() == 266) || (pad[0].flags & 0x840)) {
+#endif
 #else
     if (((pad[0].flags & 0x20) && lt_current_property_item() == 272) || (pad[0].flags & 0x840)) {
 #endif
@@ -5565,8 +6212,12 @@ inline int la_game_pause(int first)
         adpcmPauseRequest(0);
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 52;
+#else
         return 0x33;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
         return 50;
@@ -5624,9 +6275,13 @@ int la_game_over_continue(int first)
         }
     } else {
         switch (lt_current_property_item()) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 407:
+#else
         case 400:
+#endif
             if ((pad[0].flags & 0x20) == 0 || lt_fade_status() != 2) {
 #else
         case 406:
@@ -5649,10 +6304,15 @@ int la_game_over_continue(int first)
             releaseGameLoopCursor();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 61;
+        case 408:
+#else
             return 0x3C;
         case 401:
+#endif
             if ((pad[0].flags & 0x20) == 0 || lt_fade_status() != 2) {
 #else
             return 0x3C;
@@ -5681,8 +6341,12 @@ int la_game_over_continue(int first)
             releaseGameLoopCursor();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 61;
+#else
             return 0x3C;
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
             return 59;
@@ -5711,10 +6375,15 @@ static inline void keyconfigMaskAll(void) /* derived name */
     int i;
 
     for (i = 0; i < 48; i++) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(i + 320, 1);
+        lt_default_mask_property(i + 320, 1);
+#else
         lt_mask_property(i + 313, 1);
         lt_default_mask_property(i + 313, 1);
+#endif
 #else
         lt_mask_property(i + 319, 1);
         lt_default_mask_property(i + 319, 1);
@@ -5901,9 +6570,13 @@ int la_key_config(int first)
     sel = lt_current_property_item() - 285;
     if (first) {
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    sel = lt_current_property_item() - 314;
+#else
     sel = lt_current_property_item() - 307;
+#endif
 #else
     sel = lt_current_property_item() - 313;
 #endif
@@ -5911,9 +6584,13 @@ int la_key_config(int first)
     sel = lt_current_property_item() - 336;
 #endif
     if (first) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texLayout[56].defaultItem = 301;
+#else
         texLayout[55].defaultItem = 294;
+#endif
 #else
         texLayout[55].defaultItem = 300;
 #endif
@@ -5958,10 +6635,15 @@ int la_key_config(int first)
         if (lt_current_property_item() == 340) {
 #endif
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_mask_property(i * 8 + 320 + keyConfigSlot[i], 0);
+        lt_default_mask_property(i * 8 + 320 + keyConfigSlot[i], 0);
+#else
         lt_mask_property(i * 8 + 313 + keyConfigSlot[i], 0);
         lt_default_mask_property(i * 8 + 313 + keyConfigSlot[i], 0);
+#endif
 #else
         lt_mask_property(i * 8 + 319 + keyConfigSlot[i], 0);
         lt_default_mask_property(i * 8 + 319 + keyConfigSlot[i], 0);
@@ -5971,10 +6653,14 @@ int la_key_config(int first)
         lt_default_mask_property(i * 8 + 342 + keyConfigSlot[i], 0);
 #endif
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
     if (pad[0].flags & 0x20) {
+#ifdef VERSION_CHN
+        if (lt_current_property_item() == 369) {
+#else
         if (lt_current_property_item() == 362) {
+#endif
 #else
     if (pad[0].flags & 0x20) {
         if (lt_current_property_item() == 368) {
@@ -5995,9 +6681,13 @@ int la_key_config(int first)
 #else
             NEGATIVE_SE();
         }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        if (lt_current_property_item() == 368) {
+#else
         if (lt_current_property_item() == 361) {
+#endif
 #else
         if (lt_current_property_item() == 367) {
 #endif
@@ -6023,10 +6713,15 @@ int la_key_config(int first)
             }
             keyconfigMaskAll();
             for (i = 0; i < 6; i++) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                lt_default_mask_property(i * 8 + 320 + keyConfigSlot[i], 0);
+                lt_mask_property(i * 8 + 320 + keyConfigSlot[i], 0);
+#else
                 lt_default_mask_property(i * 8 + 313 + keyConfigSlot[i], 0);
                 lt_mask_property(i * 8 + 313 + keyConfigSlot[i], 0);
+#endif
 #else
                 lt_default_mask_property(i * 8 + 319 + keyConfigSlot[i], 0);
                 lt_mask_property(i * 8 + 319 + keyConfigSlot[i], 0);
@@ -6052,8 +6747,12 @@ int la_key_config(int first)
         actionStarted = 0;
         return 50;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 56;
+#else
             return 55;
+#endif
 #else
             return 58;
 #endif
@@ -6066,12 +6765,16 @@ int la_key_config(int first)
 #if !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
 /* the option screen's layout items: the five screen modes, the stage
    animation each mode plays (-1 for none), and the two choices of the control
-   type (item 318, JPN and CN 295, KOR 289) followed by the two of the setting item 325 (JPN and CN 302, KOR
-   296) toggles, in one
+   type (item 318, JPN and CN 295, KOR 289, CHN 296) followed by the two of the setting item 325 (JPN and CN 302, KOR
+   296, CHN 303) toggles, in one
    table; the code reaches the second pair through an offset pointer */
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+static const int screenModeItem[5] = {281, 282, 283, 284, 285}; /* derived name */
+#else
 static const int screenModeItem[5] = {274, 275, 276, 277, 278}; /* derived name */
+#endif
 #else
 static const int screenModeItem[5] = {280, 281, 282, 283, 284}; /* derived name */
 #endif
@@ -6079,15 +6782,19 @@ static const int screenModeItem[5] = {280, 281, 282, 283, 284}; /* derived name 
 static const int screenModeItem[5] = {303, 304, 305, 306, 307}; /* derived name */
 #endif
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 static const int screenModeAnim[5] = {-1, 63, 64, 65, 66}; /* derived name */
 #else
 static const int screenModeAnim[5] = {-1, 67, 68, 69, 70}; /* derived name */
 #endif
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+static const int choiceItem[4] = {299, 300, 306, 307}; /* derived name */
+#else
 static const int choiceItem[4] = {292, 293, 299, 300}; /* derived name */
+#endif
 #else
 static const int choiceItem[4] = {298, 299, 305, 306}; /* derived name */
 #endif
@@ -6146,9 +6853,13 @@ int la_game_option(void)
         cur = optionControlType;
         sel = optionScreenMode;
         switch (lt_current_property_item()) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 278:
+#else
         case 271:
+#endif
 #else
         case 277:
 #endif
@@ -6169,9 +6880,13 @@ int la_game_option(void)
                 CUR_SE();
             }
             break;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 296:
+#else
         case 289:
+#endif
 #else
         case 295:
 #endif
@@ -6183,9 +6898,13 @@ int la_game_option(void)
                 CUR_SE();
             }
             break;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 291:
+#else
         case 284:
+#endif
 #else
         case 290:
 #endif
@@ -6197,9 +6916,13 @@ int la_game_option(void)
                 CUR_SE();
             }
             break;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 286:
+#else
         case 279:
+#endif
 #else
         case 285:
 #endif
@@ -6216,9 +6939,13 @@ int la_game_option(void)
                 CUR_SE();
             }
             break;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 303:
+#else
         case 296:
+#endif
 #else
         case 302:
 #endif
@@ -6253,10 +6980,14 @@ int la_game_option(void)
         lt_default_mask_property(choiceItem[sel], 1);
     }
     lt_default_mask_property(choiceItem[optionControlType], 0);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
     if ((pad[0].flags & 0x20) != 0) {
+#ifdef VERSION_CHN
+        if (lt_current_property_item() == 308) {
+#else
         if (lt_current_property_item() == 301) {
+#endif
 #else
     if ((pad[0].flags & 0x20) != 0) {
         if (lt_current_property_item() == 307) {
@@ -6269,8 +7000,12 @@ int la_game_option(void)
             NEGATIVE_SE();
             lt_set_item_select_func(0);
             actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            return 55;
+#else
             return 54;
+#endif
 #else
 #ifdef VERSION_AUG6
             return 53;
@@ -6297,10 +7032,15 @@ int la_game_option(void)
         lt_default_mask_property(278, 0);
     }
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_default_mask_property(289, 0);
+        lt_default_mask_property(290, 1);
+#else
         lt_default_mask_property(282, 0);
         lt_default_mask_property(283, 1);
+#endif
 #else
         lt_default_mask_property(288, 0);
         lt_default_mask_property(289, 1);
@@ -6310,10 +7050,15 @@ int la_game_option(void)
         lt_default_mask_property(312, 1);
 #endif
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_default_mask_property(289, 1);
+        lt_default_mask_property(290, 0);
+#else
         lt_default_mask_property(282, 1);
         lt_default_mask_property(283, 0);
+#endif
 #else
         lt_default_mask_property(288, 1);
         lt_default_mask_property(289, 0);
@@ -6324,10 +7069,15 @@ int la_game_option(void)
 #endif
     }
     if (iosPadActRequestEnable != 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_default_mask_property(294, 0);
+        lt_default_mask_property(295, 1);
+#else
         lt_default_mask_property(287, 0);
         lt_default_mask_property(288, 1);
+#endif
 #else
         lt_default_mask_property(293, 0);
         lt_default_mask_property(294, 1);
@@ -6337,10 +7087,15 @@ int la_game_option(void)
         lt_default_mask_property(317, 1);
 #endif
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_default_mask_property(294, 1);
+        lt_default_mask_property(295, 0);
+#else
         lt_default_mask_property(287, 1);
         lt_default_mask_property(288, 0);
+#endif
 #else
         lt_default_mask_property(293, 1);
         lt_default_mask_property(294, 0);
@@ -6365,9 +7120,13 @@ static inline void clearAdjustScreenMarks(void) /* derived name */
     int i;
 
     for (i = 0; i < 15; i++) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        lt_default_mask_property(i + 373, 1);
+#else
         lt_default_mask_property(i + 366, 1);
+#endif
 #else
         lt_default_mask_property(i + 372, 1);
 #endif
@@ -6397,9 +7156,13 @@ int la_adjust_screen(void)
 #else
     int v;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    texLayout[56].defaultItem = 302;
+#else
     texLayout[55].defaultItem = 295;
+#endif
 #else
     texLayout[55].defaultItem = 301;
 #endif
@@ -6422,7 +7185,7 @@ int la_adjust_screen(void)
             systemStatus[11] = v + 1;
         }
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x40) {
 #else
     if (pad[0].flags & 0x10) {
@@ -6444,9 +7207,13 @@ int la_adjust_screen(void)
         actionStarted = 0;
         return 50;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_default_mask_property(systemStatus[11] + 373, 0);
+#else
     lt_default_mask_property(systemStatus[11] + 366, 0);
+#endif
     if (pad[0].flags & 0x20) {
 #else
     lt_default_mask_property(systemStatus[11] + 372, 0);
@@ -6463,8 +7230,12 @@ int la_adjust_screen(void)
         POSITIVE_SE();
         lt_set_item_select_func(0);
         actionStarted = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        return 56;
+#else
         return 0x37;
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6)
         return 54;

@@ -7,7 +7,7 @@
 #include "gobj.h"
 #include "kanbanBoot.h"
 
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN)
+#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_CHN)
 #include <libscf.h>
 #endif
 #endif
@@ -17,7 +17,7 @@
 #include "main.h"
 #include "Basic.h"
 
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 #if !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
 #include "debug.h"
 #endif
@@ -35,7 +35,7 @@ static int bootStarted = 0; /* derived name */
 #if !defined(VERSION_NTSC) && !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
 static int mcRetryCount = 10; /* derived name */
 
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN)
+#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_CHN)
 static int bootKanbanDone = 0; /* derived name */
 #endif
 #endif
@@ -60,12 +60,12 @@ static Kanban *bootKanban; /* derived name */ /* the sign the boot sequence is s
 static Kanban *bootKanbanSub; /* derived name */ /* the second sign shown beside it */
 
 /* the sign id the card check picked: PAL 3 none, 0 ok, 4 full, -1 clear;
-   JPN, KOR and CN 1 no card, 2 full */
+   JPN, KOR, CN and CHN 1 no card, 2 full */
 static int mcKanbanId; /* derived name */
 
 static int mcPort; /* derived name */ /* the card slot being checked, 0 then 1 */
 
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 #if !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
 static int bootVideoMode; /* derived name */ /* the video mode in force when the sign went up */
 #endif
@@ -152,12 +152,12 @@ static int kanbanBootMcCheck(void)
 }
 #else
 #if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_JUN26)
-#ifndef VERSION_CN
+#if !defined(VERSION_CN) && !defined(VERSION_CHN)
 extern void iosMcLoadProductBlock(McMgr *mp);
 #endif
 #endif
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 static int kanbanBootMcCheck(void)
 {
     McMgr *mc = &bootMcReq;
@@ -224,8 +224,12 @@ static int kanbanBootMcCheck(void)
         if (bootKanban->key != 1) {
             break;
         }
-#ifdef VERSION_KOR
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        if (bootKanban->layout->curItem == 12) {
+#else
         if (bootKanban->layout->curItem == 5) {
+#endif
 #else
         if (bootKanban->layout->curItem == 11) {
 #endif
@@ -523,7 +527,7 @@ static int kanbanBootMcCheck(void)
 #endif
 #endif
 
-static Kanban *waitKanban; /* derived name */ /* the "please wait" sign */
+static Kanban *waitKanban; /* derived name */ /* the "please wait" sign (CHN: the sign on show) */
 
 static int waitTimer; /* derived name */ /* frames left on that sign */
 
@@ -551,6 +555,26 @@ void kanbanBootMain(void)
         }
         break;
     case 2:
+#ifdef VERSION_CHN
+        fbKeep = 0;
+        fadeStatus = 0;
+        waitKanban = kanbanReqAdd(4, 1);
+        bootStep++;
+        break;
+    case 3:
+        waitTimer = (60 - systemStatus[0] * 10) / systemStatus[1] * 5;
+        bootStep++;
+        /* fallthrough */
+    case 4:
+        waitTimer--;
+        if (waitTimer != -1) {
+            break;
+        }
+        kanbanReqAllDelFade();
+        bootStep++;
+        /* fallthrough */
+    case 5:
+#endif
         if (kanbanBootMcCheck() == 0) {
             return;
         }
@@ -563,7 +587,11 @@ void kanbanBootMain(void)
 #endif
         bootStep++;
         break;
+#ifdef VERSION_CHN
+    case 6:
+#else
     case 3:
+#endif
 #ifdef VERSION_JUN26
         waitTimer = (60 - systemStatus[0] * 10) / systemStatus[1] * 3;
         fbKeep = 0;
@@ -572,24 +600,40 @@ void kanbanBootMain(void)
 #endif
         bootStep++;
         /* fallthrough */
+#ifdef VERSION_CHN
+    case 7:
+#else
     case 4:
+#endif
         waitTimer--;
         if (waitTimer != -1) {
             break;
         }
         bootStep++;
         /* fallthrough */
+#ifdef VERSION_CHN
+    case 8:
+#else
     case 5:
+#endif
         if (systemStatus[6] != 0) {
             return;
         }
         bootStep++;
         break;
+#ifdef VERSION_CHN
+    case 9:
+#else
     case 6:
+#endif
         kanbanReqAllDelFade();
         bootStep++;
         break;
+#ifdef VERSION_CHN
+    case 10:
+#else
     case 7:
+#endif
         if (waitKanban->layout != 0) {
             return;
         }

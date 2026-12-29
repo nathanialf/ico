@@ -194,10 +194,15 @@ static inline int lt_property_visible(int no) /* derived name */
 {
     int vis = 1;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    if (gFlagGameClear == 0 && current_layout_id == 56 && no >= 278 &&
+        (no < 286 || (no < 308 ? no >= 303 : 0))) {
+#else
     if (gFlagGameClear == 0 && current_layout_id == 55 && no >= 271 &&
         (no < 279 || (no < 301 ? no >= 296 : 0))) {
+#endif
 #else
     if (gFlagGameClear == 0 && current_layout_id == 55 && no >= 277 &&
         (no < 285 || (no < 307 ? no >= 302 : 0))) {
@@ -316,8 +321,12 @@ static inline void lt_switch_layout_3(int no) /* derived name */
    out-of-line function and the second site set 3. */
 static inline void lt_switch_layout_7(int no) /* derived name */
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    if ((fadeState == 2 && no != current_layout_id) || no == 60) {
+#else
     if ((fadeState == 2 && no != current_layout_id) || no == 59) {
+#endif
 #else
     if ((fadeState == 2 && no != current_layout_id) || no == 62) {
 #endif
@@ -334,8 +343,12 @@ static inline void lt_switch_layout_7(int no) /* derived name */
 
 static inline void lt_switch_layout_3(int no) /* derived name */
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    if ((fadeState == 2 && no != current_layout_id) || no == 60) {
+#else
     if ((fadeState == 2 && no != current_layout_id) || no == 59) {
+#endif
 #else
     if ((fadeState == 2 && no != current_layout_id) || no == 62) {
 #endif
@@ -395,7 +408,7 @@ static void default_item_select(int no)
         if (p->curItem != prev) {
             soundSeDefPlay(399, 0xFFFFFFFE, 0, 0);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         if ((pad[0].flags & 0x60) == 0) {
 #else
         if ((pad[0].flags & 0x50) == 0) {
@@ -433,7 +446,7 @@ static void default_item_select(int no)
 #if !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
     e = &texProperty[p->curItem];
 #endif
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x20) {
 #else
     if (pad[0].flags & 0x40) {
@@ -456,7 +469,7 @@ static void default_item_select(int no)
             }
         }
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     if (pad[0].flags & 0x40) {
 #else
     if (pad[0].flags & 0x10) {
@@ -912,15 +925,19 @@ static void display_primary_texture_layout(int no, int sel)
         sel = p->proc(ltSelectFlag, sel);
         if (sel != -1) {
             flag = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
             if ((pad[0].flags & 0x20) != 0) {
 #else
             if ((pad[0].flags & 0x40) != 0) {
 #endif
                 flag = m == 1;
             }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            if ((fadeState == 2 && sel != current_layout_id) || sel == 60) {
+#else
             if ((fadeState == 2 && sel != current_layout_id) || sel == 59) {
+#endif
 #else
             if ((fadeState == 2 && sel != current_layout_id) || sel == 62) {
 #endif
@@ -933,7 +950,7 @@ static void display_primary_texture_layout(int no, int sel)
                     fadeState = flag ? 7 : 3;
                 }
             }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         } else if ((pad[0].flags & 0x20) != 0) {
 #else
         } else if ((pad[0].flags & 0x40) != 0) {
@@ -1020,9 +1037,13 @@ extern char D_002E3508[];
 #ifdef VERSION_NTSC
 extern char D_002E8208[];
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#if defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+extern char D_0030D5EC[];
+#else
 extern char D_0030A6EC[];
+#endif
 #else
 extern char D_0030A66C[];
 #endif
@@ -1060,7 +1081,7 @@ static inline char *lt_texture_base_name(const char *src) /* derived name */
     return p;
 }
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 static inline char *lt_texture_base_name(const char *src) /* derived name */
 #else
 static inline char *lt_texture_base_name(char *src) /* derived name */
@@ -1112,11 +1133,11 @@ static inline int lt_texture_no_of_property(int idx) /* derived name */
     if (no < 0) {
         debug_StdPrintfDummy("no texture loaded.(%s)\n", src);
 #ifdef VERSION_NTSC
-        debug_assert(__FILE__, LN(1054, 1054, 1054, 1054, 1054, 1054, 1054));
-        __assert(__FILE__, LN(1054, 1054, 1054, 1054, 1054, 1054, 1054), "0");
+        debug_assert(__FILE__, LN(1054, 1054, 1054, 1054, 1054, 1054, 1054, 1054));
+        __assert(__FILE__, LN(1054, 1054, 1054, 1054, 1054, 1054, 1054, 1054), "0");
 #else
-        debug_assert(__FILE__, LN(1287, 1287, 1287, 1287, 1054, 981, 1287));
-        __assert(__FILE__, LN(1287, 1287, 1287, 1287, 1054, 981, 1287), "0");
+        debug_assert(__FILE__, LN(1287, 1287, 1287, 1287, 1054, 981, 1287, 1287));
+        __assert(__FILE__, LN(1287, 1287, 1287, 1287, 1054, 981, 1287, 1287), "0");
 #endif
     }
     return no;
@@ -1129,11 +1150,17 @@ static void init_textures_of_specified_property(int first, int last)
 
     for (i = first; i < last; i++) {
         no = lt_texture_no_of_property(i);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#if defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        *(int *)(D_0030D5EC + i * 0x70) = no;
+        *(void **)(D_0030D5EC + i * 0x70 - 4) = tex_GetTextureData(no);
+        tex_SetSamplingType(*(void **)(D_0030D5EC + i * 0x70 - 4), 1, 1);
+#else
         *(int *)(D_0030A6EC + i * 0x70) = no;
         *(void **)(D_0030A6EC + i * 0x70 - 4) = tex_GetTextureData(no);
         tex_SetSamplingType(*(void **)(D_0030A6EC + i * 0x70 - 4), 1, 1);
+#endif
 #else
         *(int *)(D_0030A66C + i * 0x70) = no;
         *(void **)(D_0030A66C + i * 0x70 - 4) = tex_GetTextureData(no);
@@ -1228,7 +1255,11 @@ void init_layout_texture(int stage)
         gflagInit();
         if (layout_boot_flag == 0) {
 #if !defined(VERSION_PAL) && !defined(VERSION_NTSC)
+#ifdef VERSION_CHN
+            current_layout_id = 5;
+#else
             current_layout_id = 4;
+#endif
 #else
             current_layout_id = 7;
 #endif
@@ -1237,27 +1268,43 @@ void init_layout_texture(int stage)
             if (stage_after_skipping_demo == 0xFFFFFFFE) {
                 title_demo_mode = title_demo_mode ^ 1;
 #if !defined(VERSION_PAL) && !defined(VERSION_NTSC)
+#ifdef VERSION_CHN
+                current_layout_id = 11;
+#else
                 current_layout_id = 10;
+#endif
 #else
                 current_layout_id = 13;
 #endif
             } else if (stage_after_skipping_demo == 0xFFFFFFFF) {
 #if !defined(VERSION_PAL) && !defined(VERSION_NTSC)
+#ifdef VERSION_CHN
+                current_layout_id = 8;
+#else
                 current_layout_id = 7;
+#endif
 #else
                 current_layout_id = 10;
 #endif
                 title_demo_mode = title_demo_mode ^ 1;
             } else {
 #if !defined(VERSION_PAL) && !defined(VERSION_NTSC)
+#ifdef VERSION_CHN
+                current_layout_id = 11;
+#else
                 current_layout_id = 10;
+#endif
 #else
                 current_layout_id = 13;
 #endif
             }
         } else {
 #if !defined(VERSION_PAL) && !defined(VERSION_NTSC)
+#ifdef VERSION_CHN
+            current_layout_id = 11;
+#else
             current_layout_id = 10;
+#endif
 #else
             current_layout_id = 13;
 #endif
@@ -1267,7 +1314,11 @@ void init_layout_texture(int stage)
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
         current_layout_id = 50;
 #else
+#ifdef VERSION_CHN
+        current_layout_id = 52;
+#else
         current_layout_id = 51;
+#endif
 #endif
 #else
         current_layout_id = 54;
@@ -1282,8 +1333,12 @@ void init_layout_texture(int stage)
 
 inline void lt_switch_layout(int no)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    if ((fadeState == 2 && no != current_layout_id) || no == 60) {
+#else
     if ((fadeState == 2 && no != current_layout_id) || no == 59) {
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
     if ((fadeState == 2 && no != current_layout_id) || no == 58) {

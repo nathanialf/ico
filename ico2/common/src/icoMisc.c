@@ -110,7 +110,7 @@ static char printBuf[128]; /* derived name */
 
 inline void ExitIcoMisc(void) {}
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 inline void DummyIcoMisc(void) {} /* derived name */
 #endif
 
@@ -197,11 +197,11 @@ static void disp_memory_partition_bar(void)
                         "DISP_MEMORY_PARTITION_BAR():\n\tINVALID MEMORY FREE AREA INDICATED IN PARTITION \"%s\"\n\tMALLOCED MEMORY'S NEXT_FREE: %p\n",
                         p->name, e);
 #ifdef VERSION_NTSC
-                    debug_assertMessage(__FILE__, LN(572, 572, 572, 572, 572, 572, 572), buf);
-                    __assert(__FILE__, LN(572, 572, 572, 572, 572, 572, 572), "e");
+                    debug_assertMessage(__FILE__, LN(572, 572, 572, 572, 572, 572, 572, 572), buf);
+                    __assert(__FILE__, LN(572, 572, 572, 572, 572, 572, 572, 572), "e");
 #else
-                    debug_assertMessage(__FILE__, LN(609, 609, 609, 609, 566, 541, 609), buf);
-                    __assert(__FILE__, LN(609, 609, 609, 609, 566, 541, 609), "e");
+                    debug_assertMessage(__FILE__, LN(609, 609, 609, 609, 566, 541, 609, 609), buf);
+                    __assert(__FILE__, LN(609, 609, 609, 609, 566, 541, 609, 609), "e");
 #endif
                 }
             } while (e != 0);
@@ -619,7 +619,11 @@ void ExecIcoMisc(void)
         seEnvMute = 0;
     } else {
 #if !defined(VERSION_PAL) && !defined(VERSION_NTSC)
+#ifdef VERSION_CHN
+        if (current_layout_id == 26) {
+#else
         if (current_layout_id == 25) {
+#endif
 #else
         if (current_layout_id == 28) {
 #endif
@@ -655,8 +659,12 @@ void ExecIcoMisc(void)
     if (fall_death_active != 0) {
         if (boyGObj != 0) {
             if (GOBJ_SUB(boyGObj)->ctrl.fallHeight > 1000.0f) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                lt_switch_layout(60);
+#else
                 lt_switch_layout(59);
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
                 lt_switch_layout(58);
@@ -668,8 +676,12 @@ void ExecIcoMisc(void)
         }
         if (girlGObj != 0) {
             if (GOBJ_SUB(girlGObj)->ctrl.fallHeight > 1000.0f) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+                lt_switch_layout(60);
+#else
                 lt_switch_layout(59);
+#endif
 #else
 #if defined(VERSION_AUG6) || defined(VERSION_JUN26)
                 lt_switch_layout(58);
@@ -701,7 +713,7 @@ typedef struct { /* field names derived */
     } ent[12];
 
     char pad60[0xC0 - 0x60];
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     char name[0x190 - 0xC0];
 #else
     char name[0x194 - 0xC0];

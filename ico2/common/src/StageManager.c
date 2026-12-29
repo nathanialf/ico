@@ -489,8 +489,12 @@ void StageManager(void)
         stagePreLoadMgrEntry = 0;
         if (msg->stage <= 0xFFFF) {
             exit_stage(msg->stage);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            lt_switch_layout(51);
+#else
             lt_switch_layout(50);
+#endif
 #else
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
             lt_switch_layout(49);

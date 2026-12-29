@@ -44,7 +44,7 @@ extern int motionFrameUpdate;
 extern int interlace;
 extern int thisIsYourStartStage;
 
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)
+#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
 extern int NonLinearCameraMove;
 #endif
 

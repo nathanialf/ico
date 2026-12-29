@@ -373,7 +373,7 @@ void backStageProcessOutStage(void)
     } else {
         o = isysGObjSearchFromObjKindID_begin(4);
         while (o != 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
             if (o->labelId == 3734) {
                 gamesysObjInfoCls(4, 3734);
 #else
@@ -390,7 +390,7 @@ void backStageProcessOutStage(void)
         }
         o = isysGObjSearchFromObjKindID_begin(33);
         while (o != 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
             if (o->labelId == 3735) {
                 gamesysObjInfoCls(33, 3735);
 #else
@@ -434,8 +434,12 @@ void backStageProcessMain(void)
     if (gflagChk(390) != 0) {
         return;
     }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    if (current_layout_id != 52) {
+#else
     if (current_layout_id != 51) {
+#endif
 #else
     if (current_layout_id != 54) {
 #endif
@@ -474,7 +478,7 @@ void backStageProcessMain(void)
                 g1 = gamesysObjInfoPosNewStageSet(3415, 4, gameSysObjInfo[1].stage,
                                                   gameSysObjInfo[1].pos, gameSysObjInfo[1].rot);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
                 tmp.f[0] = objLayout[3735].rot[0];
                 tmp.f[1] = objLayout[3735].rot[1];
                 tmp.f[2] = objLayout[3735].rot[2];
@@ -484,7 +488,7 @@ void backStageProcessMain(void)
                 tmp.f[2] = objLayout[3758].rot[2];
 #endif
                 rot = tmp;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
                 g1 = gamesysObjInfoPosNewStageSet(3734, 4, gameSysObjInfo[1].stage,
                                                   gameSysObjInfo[1].pos, gameSysObjInfo[1].rot);
 #else
@@ -496,7 +500,7 @@ void backStageProcessMain(void)
                 pos.f[0] = nestPos[0];
                 pos.f[2] = nestPos[2];
                 pos.f[1] = nestPos[1] - 10.0f;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
                 g2 = gamesysObjInfoPosNewStageSet(3735, 33, gameSysObjInfo[1].stage, pos.f, rot.f);
 #else
 #ifdef VERSION_AUG6

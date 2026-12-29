@@ -30,7 +30,7 @@ typedef struct VoTag { /* field names derived */
 } VoTag; /* derived name */
 #endif
 
-/* One decoded picture: 720 x 576 RGBA32 (JPN, KOR and CN 720 x 480). */
+/* One decoded picture: 720 x 576 RGBA32 (JPN, KOR, CN and CHN 720 x 480). */
 typedef struct VoData { /* field names derived */
 #if !defined(VERSION_PAL) && !defined(VERSION_JUN26)
     unsigned int pixel[345600];

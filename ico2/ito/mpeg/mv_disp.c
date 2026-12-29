@@ -134,7 +134,7 @@ void setDispEnv(MvDispEnv *self, int imageW, int imageH, int dbx, int dby)
     self->fbp[0] = 0;
     self->fbp[1] = (w + 63) / 64 * 64 * ((h + 31) / 32 * 32) >> 11;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     int w = imageW;
     int h = imageH / 2;
 #else
@@ -143,7 +143,7 @@ void setDispEnv(MvDispEnv *self, int imageW, int imageH, int dbx, int dby)
 #endif
 
     self->fbp[0] = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     self->fbp[1] = (w + 63) / 64 * 64 * ((h + 31) / 32 * 32) >> 11;
 #else
     self->fbp[1] = 108;
@@ -156,7 +156,7 @@ void setDispEnv(MvDispEnv *self, int imageW, int imageH, int dbx, int dby)
 
     sceGsSetDefDispEnv(&self->env.gs, 0, imageW, imageH / 2, 0, 0);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     p = (int *)uncached_accel_addr((int)mvDispPacket);
 #endif
 #if defined(VERSION_NTSC) || defined(VERSION_AUG6) || defined(VERSION_JUN26)
@@ -168,11 +168,11 @@ void setDispEnv(MvDispEnv *self, int imageW, int imageH, int dbx, int dby)
 #else
     self->env.w.dispfbDB = (self->env.w.dispfbDB & ~0x7FF) | (dbx & 0x7FF);
     self->env.w.dispfbDB = (self->env.w.dispfbDB & 0xFFC007FF) | ((dby & 0x7FF) << 11);
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN)
+#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_CHN)
     self->env.w.dispfb = (self->env.w.dispfb & ~0x7E00) | 0x1800;
 #endif
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     p = setGIFtag(p, 14, 1, 0, 0, 0, 1, 6);
 #else
     p = setGIFtag((int *)uncached_accel_addr((int)mvDispPacket), 14, 1, 0, 0, 0, 1, 6);
@@ -369,7 +369,7 @@ void dispSetTags(MvDispEnv *self, int src, int image, int field, int x, int y, i
         uv2.w = texW << 4;
         uv2.h = texH / 2 << 4;
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     r.x = 0;
     r.y = ((self->height + 31) / 32 * 64 + self->height * 2) << 4;
     r.w = texW << 4;
@@ -387,7 +387,7 @@ void dispSetTags(MvDispEnv *self, int src, int image, int field, int x, int y, i
 
     if (field == 0) {
 #endif
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         uv.x = 8;
         uv.y = 8;
         uv.w = texW << 4;
@@ -423,7 +423,7 @@ void dispSetTags(MvDispEnv *self, int src, int image, int field, int x, int y, i
             }
         }
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         uv.x = 8;
 #endif
 #ifdef VERSION_AUG6

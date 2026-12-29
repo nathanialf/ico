@@ -30,14 +30,19 @@ int IosMcLock = -1;
 
 char *iconName[3] = {"boy_blk.ico", "boy_blk.ico", "boy_blk.ico"};
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#if defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 #ifdef VERSION_CN
 char *iOSMcSaveSeg[6] = {"BISCPS-55001ico", "icon.sys",    "boy_blk.ico",
                          "boy_blk.ico",     "boy_blk.ico", "game."};
 #else
+#ifdef VERSION_CHN
+char *iOSMcSaveSeg[6] = {"BISCCS-40005ico", "icon.sys",    "boy_blk.ico",
+                         "boy_blk.ico",     "boy_blk.ico", "game."};
+#else
 char *iOSMcSaveSeg[6] = {"BISCPS-56001ico", "icon.sys",    "boy_blk.ico",
                          "boy_blk.ico",     "boy_blk.ico", "game."};
+#endif
 #endif
 #else
 char *iOSMcSaveSeg[6] = {"BISCPS-11003ico", "icon.sys",    "boy_blk.ico",
@@ -183,7 +188,7 @@ static inline int product_write(McMgr *self)
     (IosMcProductFile + self->port)->vibration = iosPadActRequestEnable;
 #if !defined(VERSION_NTSC) && !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
     (IosMcProductFile + self->port)->controlType = optionControlType;
-#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN)
+#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_CHN)
     (IosMcProductFile + self->port)->cameraMove = NonLinearCameraMove;
     (IosMcProductFile + self->port)->palMode = systemStatus[0];
 #endif
@@ -559,12 +564,16 @@ retry:
     }
 
     if (mp->flags.ll & 2) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#if defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 #ifdef VERSION_CN
         *(McName *)mp->path = *(McName *)"/BISCPS-55001ico";
 #else
+#ifdef VERSION_CHN
+        *(McName *)mp->path = *(McName *)"/BISCCS-40005ico";
+#else
         *(McName *)mp->path = *(McName *)"/BISCPS-56001ico";
+#endif
 #endif
 #else
         *(McName *)mp->path = *(McName *)"/BISCPS-11003ico";
@@ -586,12 +595,16 @@ retry:
         }
     }
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#if defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
 #ifdef VERSION_CN
     *(McName *)mp->dirName = *(McName *)"/BISCPS-55001ico";
 #else
+#ifdef VERSION_CHN
+    *(McName *)mp->dirName = *(McName *)"/BISCCS-40005ico";
+#else
     *(McName *)mp->dirName = *(McName *)"/BISCPS-56001ico";
+#endif
 #endif
 #else
     *(McName *)mp->dirName = *(McName *)"/BISCPS-11003ico";

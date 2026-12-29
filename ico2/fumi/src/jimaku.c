@@ -45,7 +45,7 @@ static IosSema jimakuShownSema; /* derived name */
 static IosSema jimakuFrameSema; /* derived name */
 
 #include "jimaku.h"
-#include "layout_texture.h" /* jimaku's texProperty rows: 434, 435 (JPN and CN 410, 411; KOR 404, 405) */
+#include "layout_texture.h" /* jimaku's texProperty rows: 434, 435 (JPN and CN 410, 411; KOR 404, 405; CHN 411, 412) */
 #include "gflag.h"
 
 typedef struct JimCol { /* field names derived */
@@ -178,7 +178,7 @@ static int jimakuHandler(CdvdBgReq *self, JimakuArg *p)
 static void jimakuMgrBegin(JimakuArg *p)
 {
     JimakuSub *sub = &p->sub;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     int st;
 #else
 #if !defined(VERSION_NTSC) && !defined(VERSION_AUG6) && !defined(VERSION_JUN26)
@@ -209,7 +209,7 @@ static void jimakuMgrBegin(JimakuArg *p)
     sub->bg =
         (void *)iosCdvdBackGroundMgrAdd("Tex_jimaku/data.jim", jimakuHandler, p, 0, 0, 0, 0, 0);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     st = gFlagGameClear != 0;
 #else
     switch (NonLinearCameraMove) {
@@ -284,8 +284,8 @@ static void jimakuMgrNext(JimakuArg *p)
 #endif
     if (g->node->tex == -1) {
         debug_StdPrintfDummy("already exist\n");
-        debug_assert(__FILE__, LN(688, 655, 658, 626, 626, 598, 658));
-        __assert(__FILE__, LN(688, 655, 658, 626, 626, 598, 658), "0");
+        debug_assert(__FILE__, LN(688, 655, 658, 626, 626, 598, 658, 658));
+        __assert(__FILE__, LN(688, 655, 658, 626, 626, 598, 658, 658), "0");
     }
     sub->n = (sub->n + 1) % 4;
     if (iosSemaWait(&jimakuShownSema) < 0) {
@@ -438,10 +438,15 @@ void jimakuDisp(JimakuArg *msg)
     }
     if (jimakuDispOn != 0) {
         int v = g->tex;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        texProperty[412].texNo = v;
+        texProperty[411].texNo = v;
+#else
         texProperty[405].texNo = v;
         texProperty[404].texNo = v;
+#endif
 #else
         texProperty[411].texNo = v;
         texProperty[410].texNo = v;
@@ -459,10 +464,15 @@ void jimakuDisp(JimakuArg *msg)
             return;
         }
         if (jimakuOn != 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
-#ifdef VERSION_KOR
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+            display_texture(&texProperty[411]);
+            display_texture(&texProperty[412]);
+#else
             display_texture(&texProperty[404]);
             display_texture(&texProperty[405]);
+#endif
 #else
             display_texture(&texProperty[410]);
             display_texture(&texProperty[411]);

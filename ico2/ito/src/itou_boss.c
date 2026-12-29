@@ -348,7 +348,7 @@ static void effect_end_func(int id)
 #else
     if (isysGObjSearchFromObjKindID_begin(65) != 0) {
         e = &capsule[GetParticleEffectData(id)->user.capsule];
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         pbga_start(&e->bga, 548);
 #else
         pbga_start(&e->bga, 552);
@@ -1038,7 +1038,7 @@ inline int InitBossCtrlGeo(void *gobj)
     char *r;
 
     ret = (int)iosMallocDebug(ios_partition_sugipon, 0, __FILE__,
-                              LN(350, 350, 350, 350, 367, 350, 350));
+                              LN(350, 350, 350, 350, 367, 350, 350, 350));
     actInitialize(gobj);
     actInitialize_ext_charcter(gobj);
 #if defined(VERSION_KOR) || defined(VERSION_CN)
@@ -1093,7 +1093,7 @@ void BossCtrlDL(void)
         e = &base[k];
         if (e->state >= 2) {
             if (stage_DispBgAnimation(&e->bga) != 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
                 pbga_start(&e->bga, 549);
 #else
 #ifdef VERSION_NTSC

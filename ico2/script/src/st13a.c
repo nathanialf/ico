@@ -568,7 +568,7 @@ static void actSt13aElevUpSub(GObj *volatile self)
 {
     AdpcmPlay(st13a_up->stream);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(169, 1, 0);
     stage_SetAnimation(170, 1, 0);
 #else
@@ -576,7 +576,7 @@ static void actSt13aElevUpSub(GObj *volatile self)
     stage_SetAnimation(174, 1, 0);
 #endif
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(169, 86, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(173, 86, 0) == 0) {
@@ -586,7 +586,7 @@ static void actSt13aElevUpSub(GObj *volatile self)
     _ACTWait(1);
     iosPadActRequest(boyPad, 17);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(169, 140, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(173, 140, 0) == 0) {
@@ -598,7 +598,7 @@ static void actSt13aElevUpSub(GObj *volatile self)
     st13a_yure_vol = 128;
     iosPadActVolumeSet(st13a_yure, 128);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(169, 200, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(173, 200, 0) == 0) {
@@ -608,7 +608,7 @@ static void actSt13aElevUpSub(GObj *volatile self)
     _ACTWait(1);
     st13a_yure_vol = 64;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(169, 380, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(173, 380, 0) == 0) {
@@ -677,9 +677,13 @@ void actSt13aElevDown(GObj *volatile self)
         _ACTWait(10);
         stage_SetAnimation(152, 0, 451);
 #else
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(169, 0, 0);
+#ifdef VERSION_CHN
+        lt_switch_layout(53);
+#else
         lt_switch_layout(52);
+#endif
 #else
         stage_SetAnimation(173, 0, 0);
         lt_switch_layout(55);
@@ -688,7 +692,7 @@ void actSt13aElevDown(GObj *volatile self)
         scpPlayStart(boyGObj);
         scpAdpcmPlayRequestFunc(80, &st13a_down, 1, 1, 0);
         _ACTWait(10);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(169, 0, 451);
 #else
         stage_SetAnimation(173, 0, 451);
@@ -1076,7 +1080,7 @@ void actSt13aChain(GObj *volatile self)
 #else
 static void actSt13aElevDownSub(GObj *volatile self)
 {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(169, 1, 451);
     stage_SetAnimation(171, 1, 0);
 #else
@@ -1090,7 +1094,7 @@ static void actSt13aElevDownSub(GObj *volatile self)
     st13a_yure_vol = 128;
     iosPadActVolumeSet(st13a_yure, 128);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(169, 850, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(173, 850, 0) == 0) {
@@ -1102,7 +1106,7 @@ static void actSt13aElevDownSub(GObj *volatile self)
     iosPadActStop(st13a_yure);
     st13a_yure = -1;
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFinish(169) == 0) {
 #else
     while (stage_CheckAnimationFinish(173) == 0) {
@@ -1145,7 +1149,7 @@ void actSt13aElevDownChk(GObj *volatile self)
         while (lt_fade_status() != 2) {
             _ACTWait(1);
         }
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(171, 0, -1);
         stage_SetAnimation(169, 0, -1);
 #else
@@ -1160,8 +1164,12 @@ void actSt13aElevDownChk(GObj *volatile self)
 
     scpPlayMot(boyGObj, 0);
     scpPlayEnd(boyGObj);
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(52);
+#else
     lt_switch_layout(51);
+#endif
 #else
     lt_switch_layout(54);
 #endif
@@ -1178,8 +1186,12 @@ void actSt13aSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(53);
+#else
     lt_switch_layout(52);
+#endif
 #else
     lt_switch_layout(55);
 #endif
@@ -1190,7 +1202,7 @@ void actSt13aSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     stage_SetAnimation(172, 1, 0);
 #else
     stage_SetAnimation(176, 1, 0);
@@ -1217,7 +1229,7 @@ void actSt13aSekizoChk(GObj *volatile self)
 
     gflagOn(326);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFrame(172, 151, 0) == 0) {
 #else
     while (stage_CheckAnimationFrame(176, 151, 0) == 0) {
@@ -1227,7 +1239,7 @@ void actSt13aSekizoChk(GObj *volatile self)
     _ACTWait(1);
     iosPadActStop(sekizo_13a);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
     while (stage_CheckAnimationFinish(172) == 0) {
 #else
     while (stage_CheckAnimationFinish(176) == 0) {
@@ -1236,8 +1248,12 @@ void actSt13aSekizoChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(52);
+#else
     lt_switch_layout(51);
+#endif
 #else
     lt_switch_layout(54);
 #endif
@@ -1254,7 +1270,7 @@ void actSt13aElev(GObj *volatile self)
     ScpCallCameraSetTarget(4729.0f, 2715.0f, -2504.0f);
 
     if (gflagChk(325) == 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(169, 0, 0);
 #else
         stage_SetAnimation(173, 0, 0);
@@ -1275,7 +1291,7 @@ void actSt13aSekizo(GObj *volatile self)
     _ACTWait(1);
 
     if (gflagChk(326) == 0) {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(172, 0, 0);
 #else
         stage_SetAnimation(176, 0, 0);
@@ -1286,7 +1302,7 @@ void actSt13aSekizo(GObj *volatile self)
         ACTSendMailCorrect(self, 430);
         _ACTWait(0);
     } else {
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
         stage_SetAnimation(172, 0, -1);
 #else
         stage_SetAnimation(176, 0, -1);
@@ -1345,8 +1361,12 @@ void actSt13aElevSwitch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+    lt_switch_layout(53);
+#else
     lt_switch_layout(52);
+#endif
 #else
 #ifdef VERSION_NTSC
     lt_switch_layout(51);
