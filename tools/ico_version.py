@@ -9,6 +9,7 @@ The targets:
     kor    Korean retail, SCPS-56001            SCPS_560.01
     cn     Asian (Traditional Chinese) retail,  SCPS_550.01
            SCPS-55001
+    chn    Mainland China retail, SCCS-40005    SCCS_400.05
     ntsc   USA retail, SLUS-20218               SCUS_971.13
     aug6   Aug-6-2001 prototype                 SCUS_971.13
     jun26  Jun-26-2001 demo, on the US          CUS97113/SCPS_000.00
@@ -33,8 +34,8 @@ first configured one in VERSIONS order.
 
 DISCS is the one table of what each target's disc image is called and how
 tools name it in messages: the file the user copies under baserom/ (a plain
-2048-byte-sector ISO for pal, kor, cn and jun26, a raw .bin with its .cue for the
-others), the product code, the region description, the boot file when it is
+2048-byte-sector ISO for pal, kor, cn, chn and jun26, a raw .bin with its .cue for
+the others), the product code, the region description, the boot file when it is
 not the one SYSTEM.CNF names, and the disc's reference files that
 tools/extract_elf.py copies beside the ELF.
 
@@ -46,7 +47,7 @@ import os
 from pathlib import Path
 
 # Detection order.
-VERSIONS = ("pal", "jpn", "kor", "cn", "ntsc", "aug6", "jun26")
+VERSIONS = ("pal", "jpn", "kor", "cn", "chn", "ntsc", "aug6", "jun26")
 
 # Per-target disc image.
 #   region  : how messages describe the disc
@@ -95,6 +96,15 @@ DISCS = {
         "image": "Ico_CN.iso",
         "cue": "",
         # The Asian (Traditional Chinese) disc ships no map or listing.
+        "extras": ("SYSTEM.CNF",),
+    },
+    "chn": {
+        "region": "Mainland China retail",
+        "product": "SCCS-40005",
+        "where": "China",
+        "image": "Ico_CHN.iso",
+        "cue": "",
+        # The mainland China disc ships no map or listing.
         "extras": ("SYSTEM.CNF",),
     },
     "ntsc": {

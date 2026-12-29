@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs a period toolchain binary (ee-gcc 2.9-991111 and its cc1/cpp/ee-as,
-# SCE's 2.10 assembler) with the obstack chunk size of the machine that built
+# SCE's ee-gcc 2.96 and its 2.10 assembler) with the obstack chunk size of the machine that built
 # the game: see tools/period_obstack.c.  Builds the preload library once.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SO="${ROOT}/build/period_obstack.so"
