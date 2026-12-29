@@ -10,8 +10,8 @@
 #   2. tools/extract_elf.sh, when baserom/<slug>/baseelf.elf is missing. It
 #      reads the user's own image of the target's disc: baserom/Ico_PAL.iso
 #      on PAL, baserom/Ico_KOR.iso on the Korean disc, baserom/Ico_CN.iso
-#      on the Asian disc and baserom/Ico_JUN26.iso on the demo, a .bin and
-#      its .cue
+#      on the Asian disc, baserom/Ico_CHN.iso on the mainland China disc and
+#      baserom/Ico_JUN26.iso on the demo, a .bin and its .cue
 #      (baserom/Ico_JPN.bin, Ico_USA.bin, Ico_AUG6.bin) on the others.
 #   3. tools/build.sh setup when build.ninja is missing (delete build/<slug>/,
 #      verify the base ELF and ROM SHA-1s, write build.ninja); otherwise
@@ -43,6 +43,8 @@ NINJA=".venv/bin/ninja"
 toolchain_ok() {
     [[ -x .venv/bin/python && -x "$NINJA" ]] &&
     [[ -x tools/cc/ee-gcc2.9-991111/ee-gcc ]] &&
+    [[ -x tools/cc/ee-gcc2.96/ee-gcc ]] &&
+    [[ -x tools/cc/ee-gcc2.96/gcc-lib/ee/2.96-ee-001003-1/cc1 ]] &&
     [[ -x tools/cc/ee-gcc2.96/bin/as ]] &&
     [[ -x tools/cc/binutils-2.10-ee/bin/ld ]] &&
     [[ -x tools/cc/dvp-as/bin/dvp-as ]]

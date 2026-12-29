@@ -3,7 +3,9 @@
 
 Run by the pre-commit hook on staged C files (or on the whole tree with
 --all).  Exit 1 on any hit.  --self-test runs rule 8 on the file-scope
-shapes a carve leaves (SELF_TEST) and on the forms it refuses.  The rules follow CLAUDE.md's crutch test and the
+shapes a carve leaves (SELF_TEST) and on the forms it refuses, and rule 5's
+compiler check on compile_c.sh shapes (CC_SELF_TEST).  The rules follow
+CLAUDE.md's crutch test and the
 user's standing instruction of 2026-09-23 (dev-native code; asm and register
 pins are fine only where the developers' own source was assembly).
 
@@ -27,7 +29,13 @@ pins are fine only where the developers' own source was assembly).
      (EE_AS_OLD, the game and the compiler-install libc/libm/libgcc) and SCE's
      2.10-ee-001003-1 (EE_AS_SDK, the SDK-install archives), and SELECTED_EE_AS
      is only ever one of those two, chosen by archive as the disc's link shows:
-     no selection by TU or by function and no config opt-in.
+     no selection by TU or by function and no config opt-in.  It also names
+     exactly two compilers, ee-gcc 2.9-991111 (EE_CC_29, EE_LIB_29) and SCE's
+     2.96-ee-001003-1 (EE_CC_296, EE_LIB_296); SELECTED_EE_CC and
+     SELECTED_EE_LIB are set only in the arms of the per-archive
+     `case "${1:-}"`, and to 2.96 only in the sce/libgb18030 arm (the Chinese
+     ROM font library of the chn target); every compile runs the selected
+     pair.
   6. A file-scope `__asm__(...)` block that defines (`.global NAME`) a function
      the listing attributes to three or more source lines of a .c file: that is
      a compiled-C function typed out as asm, and it is written as C instead.
@@ -275,6 +283,66 @@ def check_one_assembler(bad):
             bad.append(f'tools/compile_c.sh:{i+1}: a config opt-in selects the assembler (selection is by archive only)')
 
 
+# The only lines of compile_c.sh that may spell a compiler or its library dir.
+CC_DEFINITIONS = (
+    'EEGCC_DIR="${EEGCC_DIR:-${ROOT}/tools/cc/ee-gcc2.9-991111}"',
+    'EE_CC_29="${EEGCC_DIR}/ee-gcc"',
+    'EE_LIB_29="${EEGCC_DIR}/gcc-lib/ee/2.9-ee-991111-01/"',
+    'EE_CC_296="${ROOT}/tools/cc/ee-gcc2.96/ee-gcc"',
+    'EE_LIB_296="${ROOT}/tools/cc/ee-gcc2.96/gcc-lib/ee/2.96-ee-001003-1/"',
+)
+# a compiler binary or a compiler library dir (not an install dir's bin/as)
+COMPILER_NAME = re.compile(r'(?<![\w.])(?:ee-|mips[\w-]*-)?(?:gcc|g\+\+|cc1plus|cc1|clang)(?![\w.])')
+CC_PAIRS = {'29': 'SELECTED_EE_CC="${EE_CC_29}"; SELECTED_EE_LIB="${EE_LIB_29}"',
+            '296': 'SELECTED_EE_CC="${EE_CC_296}"; SELECTED_EE_LIB="${EE_LIB_296}"'}
+CC_296_ARM = 'sce/libgb18030/*|*/sce/libgb18030/*'
+
+
+def check_one_compiler(text, bad):
+    """two compilers selected per archive in compile_c.sh's one per-archive
+    case, 2.96 for sce/libgb18030 alone, never per TU, never per function,
+    never by a config file."""
+    in_case, arm, found = False, None, False
+    for i, l in enumerate(text.split('\n')):
+        code = re.sub(r'(^|\s)#.*', '', l).strip()
+        where = f'tools/compile_c.sh:{i+1}'
+        if re.search(r'config/use_\w*(cc|gcc)', code):
+            bad.append(f'{where}: a config opt-in selects the compiler (selection is by archive only)')
+        if code in CC_DEFINITIONS or not code:
+            continue
+        if code == 'case "${1:-}" in':
+            in_case, found = True, True
+            continue
+        if in_case:
+            if code == 'esac':
+                in_case, arm = False, None
+                continue
+            m = re.match(r'([^\s()"$=]+)\)(?:\s+|$)', code)
+            if m:
+                arm, code = m.group(1), code[m.end():]
+        if 'SELECTED_EE_CC=' in code or 'SELECTED_EE_LIB=' in code:
+            which = [k for k, pair in CC_PAIRS.items() if pair in code]
+            rest = code
+            for pair in CC_PAIRS.values():
+                rest = rest.replace(pair, '')
+            if not in_case or arm is None:
+                bad.append(f'{where}: the compiler is selected outside the per-archive case')
+            elif len(which) != 1 or 'SELECTED_EE_CC=' in rest or 'SELECTED_EE_LIB=' in rest:
+                bad.append(f'{where}: the selection is not one of the two compiler and library pairs')
+            elif which[0] == '296' and arm != CC_296_ARM:
+                bad.append(f'{where}: 2.96 is selected for {arm}; only sce/libgb18030 was built with it')
+            code = rest
+        if re.search(r'EE_(CC|LIB)_(29|296)\b', code):
+            bad.append(f'{where}: a compiler variable is used other than to make the selection')
+        if COMPILER_NAME.search(code):
+            bad.append(f'{where}: a compiler other than the two defined ones is named in code')
+        if 'period_env.sh' in code and not ('"${SELECTED_EE_CC}" -B "${SELECTED_EE_LIB}"' in code
+                                            or '"${SELECTED_EE_AS}"' in code):
+            bad.append(f'{where}: a period tool is run that is not the selected compiler or assembler')
+    if not found:
+        bad.append('tools/compile_c.sh: no per-archive `case "${1:-}" in` to select the compiler in')
+
+
 def check_stubs(f, L, stubs, bad, lit=frozenset()):
     """rule 8 on one file: each INCLUDE_ASM and INCLUDE_ASM_LIT line against
     the stub list (by stem), and each row whose line lives in this file (its
@@ -398,8 +466,55 @@ SELF_TEST = [
 ]
 
 
+def _cc_script(libc=CC_PAIRS['29'], sce=CC_PAIRS['29'], font=CC_PAIRS['296'], game=CC_PAIRS['29'],
+               font_arm=CC_296_ARM, before='', after=''):
+    """a compile_c.sh cut down to what check_one_compiler reads."""
+    return '\n'.join(CC_DEFINITIONS + (
+        before,
+        'case "${1:-}" in',
+        '    sce/libc/*|*/sce/libc/*)',
+        f'        GNUM=0; {libc} ;;   # compiler-install archives',
+        f'    {font_arm})',
+        f'        GNUM=0; {font} ;;',
+        f'    sce/*|*/sce/*) GNUM=0; {sce} ;;',
+        f'    *) GNUM=8; {game} ;;',
+        'esac',
+        after,
+        '"${ROOT}/tools/period_env.sh" "${SELECTED_EE_CC}" -B "${SELECTED_EE_LIB}" -S x.c',
+        '"${ROOT}/tools/period_env.sh" "${SELECTED_EE_AS}" -o x.o x.s'))
+
+
+ONLY_296 = 'only sce/libgb18030 was built with it'
+# --self-test: rule 5's compiler check, as (name, script, refusals expected)
+CC_SELF_TEST = [
+    ('two compilers, 2.96 for libgb18030', _cc_script(), []),
+    ('2.96 for every SDK archive', _cc_script(sce=CC_PAIRS['296']), [ONLY_296]),
+    ('2.96 for libc', _cc_script(libc=CC_PAIRS['296']), [ONLY_296]),
+    ('2.96 for the game', _cc_script(game=CC_PAIRS['296']), [ONLY_296]),
+    ('2.96 arm widened to a second archive', _cc_script(font_arm='sce/libgb18030/*|*/sce/libpad/*'), [ONLY_296]),
+    ('2.96 arm for one file', _cc_script(font_arm='sce/libgb18030/fontlib.c'), [ONLY_296]),
+    ('2.96 selected after the case, per file',
+     _cc_script(after='[ "$1" = sce/libpad/a.c ] && ' + CC_PAIRS['296']),
+     ['selected outside the per-archive case']),
+    ('compiler and library of different versions',
+     _cc_script(font='SELECTED_EE_CC="${EE_CC_296}"; SELECTED_EE_LIB="${EE_LIB_29}"'),
+     ['not one of the two compiler and library pairs', 'other than to make the selection']),
+    ('a third compiler', _cc_script(before='OTHER="${ROOT}/tools/cc/ee-gcc3.2/bin/ee-gcc"'),
+     ['other than the two defined ones']),
+    ('a compile that skips the selection',
+     _cc_script(after='"${ROOT}/tools/period_env.sh" "${OTHER_CC}" -S x.c'),
+     ['not the selected compiler or assembler']),
+    ('a config opt-in', _cc_script(before='[ -f config/use_cc296 ] && X=1'), ['config opt-in']),
+]
+
+
+def refused_as(bad, want):
+    return len(bad) == len(want) and all(w in b for w, b in zip(want, bad))
+
+
 def self_test():
-    """rule 8 on the shapes above, against a list of six rows."""
+    """rule 8 on the shapes above, against a list of six rows, and rule 5's
+    compiler check on the scripts above."""
     def row(stem, tu, src=None, line=1, inline=False):
         return dict(name=stem, stem=stem, tu=tu, src=src or tu, line=line, asm=tu if inline else src or tu)
     stubs = {'g': row('g', 'ico2/a.c'), 'h': row('h', 'ico2/a.c', line=2), 'i': row('i', 'ico2/b.c', line=3),
@@ -410,11 +525,19 @@ def self_test():
         bad = []
         mine = {k: r for k, r in stubs.items() if f in (r['tu'], r['src'])}
         check_stubs(f, text.split('\n'), mine, bad, {'i', 'm'})
-        ok = len(bad) == len(want) and all(w in b for w, b in zip(want, bad))
+        ok = refused_as(bad, want)
         failed += not ok
         print(f'check_dev_native: self-test {"ok  " if ok else "FAIL"} {name}'
               + ('' if ok else ': ' + ('; '.join(bad) or 'nothing refused')), file=sys.stderr)
-    print(f'check_dev_native: self-test {len(SELF_TEST) - failed} of {len(SELF_TEST)} as expected', file=sys.stderr)
+    for name, text, want in CC_SELF_TEST:
+        bad = []
+        check_one_compiler(text, bad)
+        ok = refused_as(bad, want)
+        failed += not ok
+        print(f'check_dev_native: self-test {"ok  " if ok else "FAIL"} {name}'
+              + ('' if ok else ': ' + ('; '.join(bad) or 'nothing refused')), file=sys.stderr)
+    total = len(SELF_TEST) + len(CC_SELF_TEST)
+    print(f'check_dev_native: self-test {total - failed} of {total} as expected', file=sys.stderr)
     return 1 if failed else 0
 
 
@@ -439,6 +562,8 @@ def main(argv):
     bad = []
     warn = []
     check_one_assembler(bad)
+    with open(os.path.join(ROOT, 'tools', 'compile_c.sh'), errors='replace') as fh:
+        check_one_compiler(fh.read(), bad)
     for f in files:
         if isinstance(f, tuple):
             f, path = f
