@@ -55,7 +55,7 @@ void actSt01bEneChk(GObj *volatile self)
             scpTriggerFloorAttr(girlGObj, 0x2000000) == 0)) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyOne(3734);
     _ACTWait(30);
@@ -70,7 +70,7 @@ void actSt01bEneChk(GObj *volatile self)
         _ACTWait(1);
     }
     _ACTWait(1);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyOne(3734);
 }
@@ -129,7 +129,7 @@ void actSt01bFloorChk(GObj *volatile self)
     while (scpIsHangChainOptional(boyGObj, 805) == 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
     gflagOn(70);
@@ -183,7 +183,7 @@ void actSt01bFloorChk(GObj *volatile self)
     iosPadActStop(st01b_yure);
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt01bSekizo(GObj *volatile self)

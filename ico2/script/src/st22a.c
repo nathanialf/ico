@@ -126,7 +126,7 @@ void actSt22aIntroChk(GObj *volatile self)
 
     gflagOn(323);
     scpSekizouCheckPoint();
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
     gflagOn(324);
@@ -169,7 +169,7 @@ void actSt22aIntroChk(GObj *volatile self)
         scpPlayMot(boyGObj, 0);
     }
     scpPlayEnd(boyGObj);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 

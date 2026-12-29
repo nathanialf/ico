@@ -45,7 +45,7 @@ inline void actDeja(GObj *volatile self)
     _ACTWait(1);
 
     if (gflagChk(6) == 0) {
-        lt_switch_layout(52);
+        lt_switch_layout(53);
         scpBoyControlReadDisable = 1;
         scpFadeOut(255.0f, 0, 0, 0);
         stage_SetAnimation(68, 0, 0);
@@ -200,7 +200,7 @@ void actDejaAfterChk(GObj *volatile self)
 
     CheckPoint();
     gflagOn(7);
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
     stage_SetAnimation(620, 1, 0);
@@ -215,7 +215,7 @@ void actDejaAfterChk(GObj *volatile self)
     scpPlayMotDir(boyGObj, dir.f);
     scpPlayEnd(boyGObj);
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     _ACTWait(60);
     if (deja != 0) {
         scpAdpcmFadeCloseFunc(&deja, 80);

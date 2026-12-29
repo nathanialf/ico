@@ -92,7 +92,7 @@ void actSt04rDoorChk(GObj *volatile self)
             break;
         case 2:
             scpSearchGobj(1380)->active = 0;
-            lt_switch_layout(52);
+            lt_switch_layout(53);
             scpBoyControlReadDisable = 1;
             scpSleepEnemyAll();
             gflagOn(255);
@@ -120,7 +120,7 @@ void actSt04rDoorChk(GObj *volatile self)
             soundSeDefPlay(1331, 0, 0, 1);
             scpWakeupEnemyAll();
             scpBoyControlReadDisable = 0;
-            lt_switch_layout(51);
+            lt_switch_layout(52);
             break;
         }
     }
@@ -148,7 +148,7 @@ void actSt04rDoor2Chk(GObj *volatile self)
             break;
         case 2:
             scpSearchGobj(1381)->active = 0;
-            lt_switch_layout(52);
+            lt_switch_layout(53);
             scpBoyControlReadDisable = 1;
             scpSleepEnemyAll();
             gflagOn(256);
@@ -176,7 +176,7 @@ void actSt04rDoor2Chk(GObj *volatile self)
             soundSeDefPlay(1331, 0, 0, 1);
             scpWakeupEnemyAll();
             scpBoyControlReadDisable = 0;
-            lt_switch_layout(51);
+            lt_switch_layout(52);
             break;
         }
     }

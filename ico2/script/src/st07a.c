@@ -139,7 +139,7 @@ void actSt07aChanChk(GObj *volatile self)
     scpSleepEnemyAll();
     FinishHint(3);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     stage_SetAnimation(351, 1, 0);
@@ -221,7 +221,7 @@ void actSt07aChanChk(GObj *volatile self)
     }
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 }
 
@@ -290,7 +290,7 @@ void actSt07aTsuroChk(GObj *volatile self)
 
     gflagOn(128);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     brainLockGirl();
@@ -348,7 +348,7 @@ void actSt07aTsuroChk(GObj *volatile self)
         }
     }
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpBoyControlReadDisable = 0;
     brainUnlockGirl();
@@ -456,7 +456,7 @@ void actSt07aSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpSleepEnemyAll();
@@ -535,7 +535,7 @@ void actSt07aSekizoChk(GObj *volatile self)
     scpWakeupEnemyAll();
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 static ActMail chanReady_mes[2] = {{430}, {429}}; /* derived name */
@@ -593,7 +593,7 @@ void actSt07aEneChk(GObj *volatile self)
 
     ((GObj *)scpSearchGobj(396))->active = 1;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpSleepEnemyOne(3734);
@@ -622,7 +622,7 @@ void actSt07aEneChk(GObj *volatile self)
 
     SetStaticBlur(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 
     ((GObj *)scpSearchGobj(396))->active = 0;
@@ -1012,7 +1012,7 @@ void actSt07aIntroChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(129);
 
     scpBoyControlReadDisable = 1;
@@ -1024,7 +1024,7 @@ void actSt07aIntroChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 

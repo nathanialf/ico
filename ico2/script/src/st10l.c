@@ -138,7 +138,7 @@ void actSt10lFloorLeft(GObj *volatile self)
 
     if (gflagChk(295) == 0) {
         scpBoyControlReadDisable = 0;
-        lt_switch_layout(51);
+        lt_switch_layout(52);
         scpWakeupEnemyAll();
 
         if (girlGObj != 0) {
@@ -185,7 +185,7 @@ void actSt10lFloorRight(GObj *volatile self)
     _ACTWait((60 - systemStatus[0] * 10) / systemStatus[1] * 11);
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 
     if (girlGObj != 0) {
@@ -234,7 +234,7 @@ void actSt10lGondolaUp(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     gondolaUp_mes[0].func = actSt10lGondolaMain;
     sub->mail = gondolaUp_mes;
@@ -282,7 +282,7 @@ void actSt10lGondolaDown(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     gondolaDown_mes[0].func = actSt10lGondolaMain;
     sub->mail = gondolaDown_mes;
@@ -299,7 +299,7 @@ void actSt10lEneCam2Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     save = iosPadActRequestEnable;
@@ -328,7 +328,7 @@ void actSt10lEneCam2Chk(GObj *volatile self)
 
     _ACTWait((60 - systemStatus[0] * 10) / systemStatus[1] * 3);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 
     scpWakeupEnemyOne(3734);
@@ -366,14 +366,14 @@ void actSt10lEneCam3Chk(GObj *volatile self)
 
     _ACTWait((60 - systemStatus[0] * 10) / systemStatus[1] * 3);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
 }
 
 void actSt10lChainMove(GObj *volatile self)
 {
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpSleepEnemyAll();
 
     gflagOn(287);
@@ -411,7 +411,7 @@ void actSt10lChainMove(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     _ACTWait((60 - systemStatus[0] * 10) / systemStatus[1]);
 
@@ -759,7 +759,7 @@ void actSt10lFloorSwitch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -791,7 +791,7 @@ void actSt10lGondolaSwitch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 

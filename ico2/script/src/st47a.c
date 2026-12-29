@@ -84,7 +84,7 @@ void actSt47aSekizo1Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     brainLockGirl();
 
@@ -169,7 +169,7 @@ void actSt47aSekizo1Chk(GObj *volatile self)
     scpWakeupEnemyAll();
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 /* the shared pad-state array (op.c's PadState, GsBase.c's GsbPad): 0x58 per
@@ -252,7 +252,7 @@ void actSt47aHane1Down(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 
     SetWayGroupActive(33, 1);
@@ -311,7 +311,7 @@ void actSt47aHane1Up(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 
     SetWayGroupActive(33, 0);
@@ -361,7 +361,7 @@ void actSt47aHane2Down(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 
     SetWayGroupActive(34, 1);
@@ -415,7 +415,7 @@ void actSt47aHane2Up(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 
     SetWayGroupActive(34, 0);
@@ -475,7 +475,7 @@ void actSt47aRopeChk(GObj *volatile self)
         case 2:
             scpSearchGobj(482)->active = 0;
 
-            lt_switch_layout(52);
+            lt_switch_layout(53);
             scpBoyControlReadDisable = 1;
 
             gflagOn(49);
@@ -507,7 +507,7 @@ void actSt47aRopeChk(GObj *volatile self)
 
             scpWakeupEnemyAll();
             scpBoyControlReadDisable = 0;
-            lt_switch_layout(51);
+            lt_switch_layout(52);
             break;
         }
     }
@@ -523,7 +523,7 @@ void actSt47aBarricadeChk(GObj *volatile self)
 
     _ACTWait(1);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     FinishHint(4);
@@ -545,7 +545,7 @@ void actSt47aBarricadeChk(GObj *volatile self)
     _ACTWait((60 - systemStatus[0] * 10) / systemStatus[1] * 3);
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpWakeupEnemyAll();
 }
@@ -852,7 +852,7 @@ void actSt47aHane1Switch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -900,7 +900,7 @@ void actSt47aHane2Switch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 

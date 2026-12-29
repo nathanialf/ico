@@ -104,7 +104,7 @@ void actSt00aEneChk(GObj *volatile self)
     while (gflagChk(42) == 0 || gflagChk(38) != 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     gflagOn(39);
     scpSleepEnemyOne(3734);
@@ -118,7 +118,7 @@ void actSt00aEneChk(GObj *volatile self)
         _ACTWait(1);
     }
     _ACTWait(1);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     _ACTWait(120);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyOne(3734);
@@ -145,7 +145,7 @@ void actSt00aStairChk(GObj *volatile self)
     FinishHint(1);
     SetWayGroupActive(3, 1);
     SetWayGroupActive(13, 0);
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     gflagOn(41);
     scpSleepEnemyAll();
@@ -187,7 +187,7 @@ void actSt00aStairChk(GObj *volatile self)
     _ACTWait(1);
     scpSearchGobj(273)->active = 0;
     scpSearchGobj(272)->active = 1;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     _ACTWait(120);
     ReviveAllCarryableItemsWithNonSleepFrame(60);
     stage_SetAnimation(84, 0, -1);

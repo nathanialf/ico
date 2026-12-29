@@ -139,7 +139,7 @@ void actConte11(GObj *volatile self)
     Vec4St25A ofs;
     float dir[4];
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpPlayStart(boyGObj);
 
     stage_SetAnimation(760, 1, 0);
@@ -185,7 +185,7 @@ void actConte11(GObj *volatile self)
 
     scpSekizouCheckPoint();
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     _ACTWait(60);
 
@@ -226,7 +226,7 @@ void actSt25aQueenTalkChk(GObj *volatile self)
 
     iosPadActStopAll();
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpPlayMotReq(boyGObj, 1);
@@ -321,7 +321,7 @@ void actSt25aQueenTalkChk(GObj *volatile self)
     scpPlayMot(boyGObj, 0);
     scpPlayEnd(boyGObj);
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     CameraSetCameraSet(51);
 
@@ -551,7 +551,7 @@ void actSt25aQueenDeadChk(GObj *volatile self)
 
     iosPadActRequest(boyPad, 16);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
     scpPlayStart(scpSearchGobj(2149));
@@ -708,7 +708,7 @@ static void actSt25aElevChk(GObj *volatile self)
     while (scpTriggerFloorAttr(boyGObj, 0x4000000) == 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     if (gflagChk(337) == 0) {
         scpAdpcmPlayRequestFunc(100, &elevFirst, 1, 1, 1);
@@ -742,7 +742,7 @@ static void actSt25aElevChk(GObj *volatile self)
         RequestStageChange(1, boyGObj, 0, 2.0f, 8.0f);
     }
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     elev_chara_mes[0].func = actSt25aElevCharaChk;
     sub->mail = elev_chara_mes;
     ACTSendMailCorrect(self, 430);

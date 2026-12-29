@@ -128,7 +128,7 @@ void actSt10rFloorChk(GObj *volatile self)
 
     iosPadActRequest(boyPad, 16);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -164,7 +164,7 @@ void actSt10rFloorChk(GObj *volatile self)
     SetWayGroupActive(15, 1);
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 static void actSt10rFloorHitChk(GObj *volatile self)
@@ -203,7 +203,7 @@ void actSt10rCageMain(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -252,7 +252,7 @@ void actSt10rCageMain(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt10rTowerChk(GObj *volatile self)
@@ -269,7 +269,7 @@ void actSt10rTowerChk(GObj *volatile self)
         actCreateSubThread(actSt10rGirlWay, 21);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -325,7 +325,7 @@ void actSt10rTowerChk(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     reg_SetScissorSw(0);
 
@@ -382,7 +382,7 @@ void actSt10rChainMove(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpSleepEnemyAll();
 
@@ -431,7 +431,7 @@ void actSt10rChainMove(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt10rFence(GObj *volatile self)

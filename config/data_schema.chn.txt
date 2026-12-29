@@ -1,14 +1,14 @@
-# config/data_schema.kor.txt -- the data-only members written as C.
+# config/data_schema.chn.txt -- the data-only members written as C.
 #
-# One row per (member, section) of config/data_members.kor.txt that
+# One row per (member, section) of config/data_members.chn.txt that
 # tools/gen_data_c.py writes as one C translation unit instead of assembly.
 # The row holds facts about the member's type, never its values: the build
-# reads the values from the user's own baserom/kor/baseelf.elf and writes
-# build/kor/data/<member>.c, which ninja compiles with the game's flags
+# reads the values from the user's own baserom/chn/baseelf.elf and writes
+# build/chn/data/<member>.c, which ninja compiles with the game's flags
 # (tools/compile_c.sh). Nothing generated is committed (docs/LEGAL.md).
 #
 # Columns: <member> <section> <type> <header> <count> <symbols> [hex=<field>,...]
-#   member    the member's name in config/data_members.kor.txt
+#   member    the member's name in config/data_members.chn.txt
 #   section   data, rodata or sdata: the table row the definition fills;
 #             rodata rows are defined const
 #   type      the element type: a typedef or a struct tag the header
@@ -31,11 +31,13 @@
 # The rows are PAL's (config/data_schema.pal.txt) with each count re-derived
 # from this ELF: the member's span over the record stride, less the trailing
 # fill PAL's row leaves. The counts that differ from PAL's: obj-action 944,
-# obj-layout 3736, tex-property 406, model-path 1621, texture-layout 76,
-# unmapped_0055FBD0 2, moviefile 5, stage-all 104, stage-anim-model 1357,
-# stage-anim 950, texture-path 53. Every count but tex-property's equals
-# the Japanese build's (config/data_schema.jpn.txt on the jpn branch); the
-# Korean tex-property has six rows fewer than the Japanese 412.
+# obj-layout 3736, tex-property 413, model-path 1624, texture-layout 77,
+# unmapped_0055FBD0 2, moviefile 5, stage-all 104, stage-anim-model 1360,
+# stage-anim 950, texture-path 54. Against the Korean build
+# (config/data_schema.kor.txt on the kor branch) five members differ in count:
+# tex-property 413 for 406 (the Japanese build's 412 rows and one more),
+# model-path 1624 for 1621, texture-layout 77 for 76, stage-anim-model 1360
+# for 1357 and texture-path 54 for 53.
 #
 # Two records are not PAL's, and their headers need this target's type
 # before the generator's ROM check can pass:
@@ -56,9 +58,9 @@
 # staffroll_dat's count, staffRollNameDataNum, is the table's 964 entries
 # less its two null entries at the end, as in PAL.
 #
-# A label some source spells inside the member (build/kor/data_labels.txt, the
+# A label some source spells inside the member (build/chn/data_labels.txt, the
 # D_<VMA> placeholders) is not an array of its own: gen_data_c.py binds it to
-# the member's first symbol plus its offset in build/kor/data/<member>.alias.ld.
+# the member's first symbol plus its offset in build/chn/data/<member>.alias.ld.
 
 unmapped_002ADBA0 data HintDef ico2/omori/include/lws_kyomi.h 28 hintTable@0 hex=flags
 accessary data AccessaryRec ico2/sugipon/include/box.h 26 accessary@0
@@ -73,15 +75,15 @@ obj-kind-data data ObjKindEnt ico2/common/include/typedef.h 70 objKindData@0
 obj-layout data GenGeo ico2/common/include/typedef.h 3736 objLayout@0 hex=procPri,flags
 parallel-motion-tbl data ParallelMotionRow ico2/fumi/include/act-parallel-control.h 86 parallelMotionTbl@0
 sekind data unsigned_short ico2/fumi/include/s_init.h 1420 seKind@0
-tex-property data LtProperty ico2/common/include/layout_texture.h 406 texProperty@0
+tex-property data LtProperty ico2/common/include/layout_texture.h 413 texProperty@0
 weapon-def data WeaponDef ico2/sugipon/include/weapon.h 10 weaponKind@0
 staffroll_dat data char* ico2/common/include/staffroll.h 964 staffRollNameData@0
 item-kind-def data ItemBreakRec ico2/sugipon/include/item.h 7 itemKind@0 hex=flags
 mirror-motion-def data MotOriAlt ico2/sugipon/include/motionOrientManager.h 6 mirrorMotionTable@0
-model-path data PObjMdl ico2/common/include/charFileManager.h 1621 modelData@0
+model-path data PObjMdl ico2/common/include/charFileManager.h 1624 modelData@0
 prog-se-link data SePackage ico2/sugipon/include/frameDependSequence.h 128 progSELink@0
 unmapped_00533FC0 data MotSyncPair ico2/sugipon/include/boy.h 5 motSyncPairs@0
-texture-layout data LtProp ico2/common/include/layout_texture.h 76 texLayout@0
+texture-layout data LtProp ico2/common/include/layout_texture.h 77 texLayout@0
 way-point data WaySrcPt ico2/fumi/include/way_tool.h 2924 wayPointSheet@0
 weapon-fumble-def data FumbleRow ico2/sugipon/include/weapon.h 21 weaponFumbleGeo@0
 act-mode-def rodata ActModeRec ico2/fumi/include/act.h 120 actModeTbl@0
@@ -110,7 +112,7 @@ sefile rodata SeBank ico2/fumi/include/s_init.h 104 seFile@0
 selist rodata SeKind ico2/fumi/include/s_init.h 3837 seList@0
 shocklist rodata PadActDef ico2/fumi/include/pad.h 28 shockList@0
 stage-all rodata StgPre ico2/common/include/typedef.h 104 stageData@0
-stage-anim-model rodata StgObjDat ico2/seki/include/StageAnimation.h 1357 objTableScene@0
+stage-anim-model rodata StgObjDat ico2/seki/include/StageAnimation.h 1360 objTableScene@0
 stage-anim rodata StageAnimDef ico2/seki/include/StageAnimation.h 950 stageTable@0
 stream-motion-def rodata StreamMotionFile ico2/sugipon/include/streamMotionManager.h 10 streamMotion@0
 blend-motion-def rodata MotOriSub ico2/sugipon/include/motionOrientManager.h 321 blendMotionKind@0
@@ -130,6 +132,6 @@ obj-trigger rodata ObjActMailEnt ico2/omori/include/objact.h 33 objTrigger@0
 parallel-motion-orient rodata MotOriParallelEnt ico2/sugipon/include/motionOrientManager.h 54 parallelMotionOrient@0
 particle-effect rodata ParticleEffectFile ico2/sugipon/include/particleEffect.h 61 particleEffectFile@0
 spider-def rodata SpiderKindRec ico2/sugipon/include/spider.h 6 spiderDef@0
-texture-path rodata TexRec ico2/common/include/charFileManager.h 53 texFile@0
+texture-path rodata TexRec ico2/common/include/charFileManager.h 54 texFile@0
 way-group rodata WaySrcGrp ico2/fumi/include/way_tool.h 723 wayGroupSheet@0
 staffroll_dat sdata int ico2/common/include/staffroll.h - staffRollNameDataNum@0 count-of=staffRollNameData-2

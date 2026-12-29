@@ -199,7 +199,7 @@ void actSt13cBmg1Chk(GObj *volatile self)
     }
 
     ScpCallCameraOn();
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(18);
 
     scpAdpcmPlayRequestFunc(13, &bmg, 1, 1, 1);
@@ -260,7 +260,7 @@ void actSt13cBmg1Chk(GObj *volatile self)
     scpPlayEnd(boyGObj);
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt13cConte04(GObj *volatile self)
@@ -392,14 +392,14 @@ void actSt13cCage1stDownDemoCancel(GObj *volatile self)
 
     CameraSetCameraSet(37);
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt13cCage1stDown(GObj *volatile self)
 {
     int se;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(20);
 
     scpAdpcmPlayRequestFunc(14, &st13c_adpcm, 1, 1, 1);
@@ -501,7 +501,7 @@ void actSt13cCageFallChk(GObj *volatile self)
     CheckPoint();
     gflagOff(381);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     fightSoundProcessRequestPause();
@@ -639,7 +639,7 @@ void actSt13cCageFallChk(GObj *volatile self)
     GOBJ_ACT(scpSearchGobj(150))->flags20.ll |= 0x20000;
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     _ACTWait(30);
     gflagOn(25);
@@ -650,7 +650,7 @@ void actSt13cCageFallChk(GObj *volatile self)
 
 void actSt13cConte05(GObj *volatile self)
 {
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpPlayStart(boyGObj);
@@ -930,7 +930,7 @@ static void actSt13cSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     SetWayGroupActive(2, 1);
 
@@ -991,7 +991,7 @@ static void actSt13cSekizoChk(GObj *volatile self)
     scpPlayEnd(boyGObj);
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt13cGirlCarryChk(GObj *volatile self)
@@ -1052,7 +1052,7 @@ void actSt13cHandChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -1125,7 +1125,7 @@ void actSt13cHandChk(GObj *volatile self)
     scpPlayMot(girlGObj, 532);
 
     gsb_SetZoom(1.0f, 1000.0f);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     t = (60 - systemStatus[0] * 10) / systemStatus[1];
     _ACTWait(t * 3);

@@ -23,7 +23,7 @@ typedef struct {  /* field names derived */
    dodge range, then the attribute word: the parameter row in bits 0-7, the
    fly type in bits 8-9 and the battle type in bits 10-11. */
 typedef struct {   /* field names derived */
-    int model;     /* 0x00, the model id, 1548 for none */
+    int model;     /* 0x00, the model id, 1551 for none */
     int particle;  /* 0x04, the particle object, -1 for none */
     float life;    /* 0x08 */
     float float0C; /* 0x0C */

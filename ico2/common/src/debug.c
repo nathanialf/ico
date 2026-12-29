@@ -784,8 +784,6 @@ void debug_Assert(char *fmt, ...)
     vsprintf(buf, fmt, (char *)__builtin_next_arg(fmt) - 56);
     debug_assertMessage("src/debug.c", 1389, buf);
     __assert("src/debug.c", 1389, "e");
-    debug_assert("src/debug.c", 1390);
-    __assert("src/debug.c", 1390, "0");
 }
 
 /* the host log file (the DEBUG build opens it) */
@@ -799,7 +797,10 @@ static unsigned int dmaHandlerId = -1; /* derived name */
 
 /* The log goes to a file on the host only in the DEBUG build; retail leaves
    the handle at -1 and the path buffer unused.  The open and its reports are
-   disabled in retail. */
+   disabled in retail.  The disabled block asserts too: this ELF's .sdata holds
+   the literal "0" between this file's handles above and
+   debug_SaveStartStageFile's "%d", where debug_Assert, which uses it first in
+   the other builds, no longer brings it. */
 void debug_openLog(void)
 {
     char buf[256];
@@ -807,6 +808,8 @@ void debug_openLog(void)
     logFd = -1;
     if (0) {
         debug_StdPrintfDummy("ico_debug.log");
+        debug_assert(__FILE__, __LINE__);
+        __assert(__FILE__, __LINE__, "0");
         debug_StdPrintfDummy("log-file opened.\n");
         debug_StdPrintfDummy("log-file appended.\n");
     }
@@ -3830,7 +3833,7 @@ static int menuArg = 0; /* derived name */
 static inline void debug_MenuBlink(void) /* derived name */
 {
     if (menuBlink >> 4) {
-        debug_PrintfDummy(220, 60, 0x80C0FF80u, "DISC VER.%s %s", "Jan  9 2002", "19:03:40");
+        debug_PrintfDummy(220, 60, 0x80C0FF80u, "DISC VER.%s %s", "Oct 27 2003", "16:54:44");
     }
     menuBlink++;
     if (menuBlink >= 0x41) {

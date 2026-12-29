@@ -70,7 +70,7 @@ void actSt09aElvDown(GObj *volatile self)
        the animation wait and read again for soundSeDefStop */
     volatile int se;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     LockForceGroundParent(boyGObj);
 
     stage_SetAnimation(371, 1, 0);
@@ -88,7 +88,7 @@ void actSt09aElvDown(GObj *volatile self)
 
     UnlockForceGroundParent(boyGObj);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     elvDown_mes[0].func = actSt09aElvMain;
     act->mail = elvDown_mes;
@@ -100,7 +100,7 @@ void actSt09aBrgDown(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(86);
     scpAdpcmPlayRequestFunc(90, &st09a_brg, 1, 1, 1);
 
@@ -137,7 +137,7 @@ void actSt09aBrgDown(GObj *volatile self)
         }
     }
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt09aElv(GObj *volatile self)
@@ -278,7 +278,7 @@ void actSt09aElvUp(GObj *volatile self)
        the animation wait and read again for soundSeDefStop */
     volatile int se;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     stage_SetAnimation(371, 1, 211);
 
@@ -293,7 +293,7 @@ void actSt09aElvUp(GObj *volatile self)
 
     soundSeDefStop(se);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     elvUp_mes[0].func = actSt09aElvMain;
     act->mail = elvUp_mes;
@@ -308,7 +308,7 @@ void actSt09aSekizoEvent(int x)
 
 void actSt09aIntroChk(GObj *volatile self)
 {
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(85);
 
     scpBoyControlReadDisable = 1;
@@ -321,7 +321,7 @@ void actSt09aIntroChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpBoyControlReadDisable = 0;
 }

@@ -107,7 +107,7 @@ void actSt20aBridgeDown(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpSleepEnemyAll();
     gflagOn(315);
     gflagOff(391);
@@ -138,7 +138,7 @@ void actSt20aBridgeDown(GObj *volatile self)
     SetWayGroupActive(4, 1);
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt20aGondolaDown(GObj *volatile self)
@@ -582,7 +582,7 @@ void actSt20aGondolaMain(GObj *volatile self)
 {
     Act *p = GOBJ_ACT(self);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
     p->mainMail = gondolaMain_mes;
@@ -596,7 +596,7 @@ void actSt20aGondolaSwitch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
     if (gflagChk(316) != 0) {

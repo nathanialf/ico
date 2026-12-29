@@ -56,7 +56,7 @@ void actSt19aOriUp(GObj *volatile self)
     int skip = 0;
     int i;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     _ACTWait(60);
     scpAdpcmPlayRequestFunc(74, &fence_up_19a, 1, 1, 1);
     while (fence_up_19a == 0) {
@@ -90,7 +90,7 @@ void actSt19aOriUp(GObj *volatile self)
         scpAdpcmFadeCloseFunc(&fence_up_19a, 256);
     }
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 /* A 16-byte constant vector template: the float view carries the values,
@@ -136,7 +136,7 @@ void actSt19aHagurumaChk(GObj *volatile self)
     while (scpTriggerBall(self, scpSearchGobj(1961), 220.0f) == 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     gflagOn(311);
     scpAdpcmPlayRequestFunc(76, &fence_down_19a, 1, 1, 1);
@@ -183,7 +183,7 @@ void actSt19aHagurumaChk(GObj *volatile self)
     }
     scpBoyControlReadDisable = 0;
 done:
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt19aPipeChk(GObj *volatile self)
@@ -193,7 +193,7 @@ void actSt19aPipeChk(GObj *volatile self)
     while (scpTriggerBall(self, boyGObj, 50.0f) == 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
     gflagOn(312);
@@ -227,14 +227,14 @@ void actSt19aPipeChk(GObj *volatile self)
     scpSearchGobj(1959)->active = 1;
     scpPlayEnd(boyGObj);
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt19aChainDown(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpAdpcmPlayRequestFunc(97, &pipe19a, 1, 1, 0);
     th = actCreateSubThread(actSt19aChainDownSub, 21);
     demoEnd = 0;
@@ -262,7 +262,7 @@ void actSt19aChainDown(GObj *volatile self)
         scpAdpcmFadeCloseFunc(&pipe19a, 256);
     }
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt19bIntro(GObj *volatile self)
@@ -275,7 +275,7 @@ void actSt19bIntro(GObj *volatile self)
         while (scpTriggerFloorAttr(boyGObj, 0x1000000) == 0) {
             _ACTWait(1);
         }
-        lt_switch_layout(52);
+        lt_switch_layout(53);
         scpBoyControlReadDisable = 1;
         gflagOn(314);
         stage_SetAnimation(133, 1, 0);
@@ -294,7 +294,7 @@ void actSt19bIntro(GObj *volatile self)
             }
             _ACTWait(1);
         }
-        lt_switch_layout(51);
+        lt_switch_layout(52);
         scpBoyControlReadDisable = 0;
     }
 }

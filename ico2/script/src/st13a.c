@@ -150,7 +150,7 @@ void actSt13aElevDown(GObj *volatile self)
     if (gflagChk(15) != 0) {
         scpFadeOut(255.0f, 0, 0, 0);
         stage_SetAnimation(169, 0, 0);
-        lt_switch_layout(52);
+        lt_switch_layout(53);
         scpBoyControlReadDisable = 1;
         scpPlayStart(boyGObj);
         scpAdpcmPlayRequestFunc(80, &st13a_down, 1, 1, 0);
@@ -232,7 +232,7 @@ void actSt13aElevDownChk(GObj *volatile self)
 
     scpPlayMot(boyGObj, 0);
     scpPlayEnd(boyGObj);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     gflagOff(15);
 }
@@ -246,7 +246,7 @@ void actSt13aSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpAdpcmPlayRequestFunc(18, &sekizo13a, 1, 1, 1);
@@ -288,7 +288,7 @@ void actSt13aSekizoChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 
@@ -380,7 +380,7 @@ void actSt13aElevSwitch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     elevSwitch_mes[0].func = actSt13aElevUp;

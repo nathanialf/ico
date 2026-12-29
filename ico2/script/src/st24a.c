@@ -38,7 +38,7 @@ void actSt24aSwordChk(GObj *volatile self)
     while ((GOBJ_ACT(boyGObj)->pad.trg & 0x20) == 0 || scpTriggerBall(self, boyGObj, 100.0f) == 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
     gflagOn(329);
@@ -73,7 +73,7 @@ void actSt24aSwordChk(GObj *volatile self)
     }
     scpPlayMot(boyGObj, 0);
     scpPlayEnd(boyGObj);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 
@@ -82,7 +82,7 @@ static void actSt24aDemoCamChk(GObj *volatile self)
     while (scpTriggerBall(self, boyGObj, 700.0f) == 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     gflagOn(330);
     stage_SetAnimation(150, 1, 0);
@@ -104,7 +104,7 @@ static void actSt24aDemoCamChk(GObj *volatile self)
         }
         _ACTWait(1);
     }
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 

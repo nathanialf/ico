@@ -62,7 +62,7 @@ void actSt18aIntroChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     gflagOn(55);
 
@@ -91,7 +91,7 @@ void actSt18aIntroChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 
@@ -257,7 +257,7 @@ void actSt18aDoorChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -293,7 +293,7 @@ void actSt18aDoorChk(GObj *volatile self)
     }
 
     scpWakeupEnemyAll();
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     doorChk_mes[0].func = actSt18aDoorDownChk;
     sub->mail = doorChk_mes;

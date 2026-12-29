@@ -106,6 +106,8 @@ static void scheduler(void);
 /* motionOrientManager.h carries MotOriName and declares no movieFile */
 extern char movieFile[];
 int movie_abort_check(void);
+/* the font library's check that the console holds the Chinese font ROM */
+extern int fontRomCheck(void); /* derived name */
 
 /* the development build's Main also called debug_Menu, debug_SetBar and
    debug_SetBar2 and carried a frame-step block; the retail build compiled
@@ -318,6 +320,9 @@ static void boot(void)
     systemStatus[2] = 1;
     stage_no = 1;
     CheckPoint();
+    if (fontRomCheck() == 0) {
+        boot();
+    }
     iosThreadCreate(&idleThread, 1, idle, 0, idleThreadStack, sizeof(idleThreadStack), 0x1B);
     iosThreadStart(&idleThread);
     iosThreadCreate(&schedulerThread, 1, scheduler, 0, schedulerThreadStack,

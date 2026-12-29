@@ -37,7 +37,7 @@ void actSt05eWaterStop(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     demoEnd = 0;
     demoSkipped = 0;
@@ -69,7 +69,7 @@ void actSt05eWaterStop(GObj *volatile self)
     scpSearchGobj(1554)->active = 0;
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpWakeupEnemyAll();
 
@@ -92,7 +92,7 @@ void actSt05eSolarChk(GObj *volatile self)
     FinishHint(26);
 
     if (gflagChk(243) == 0 || gflagChk(244) == 0 || gflagChk(245) == 0) {
-        lt_switch_layout(52);
+        lt_switch_layout(53);
         scpBoyControlReadDisable = 1;
 
         scpSleepEnemyAll();
@@ -121,7 +121,7 @@ void actSt05eSolarChk(GObj *volatile self)
             scpAdpcmFadeCloseFunc(&solar, 80);
         }
 
-        lt_switch_layout(51);
+        lt_switch_layout(52);
 
         scpBoyControlReadDisable = 0;
         scpWakeupEnemyAll();

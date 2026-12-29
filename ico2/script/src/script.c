@@ -1299,7 +1299,7 @@ void scpSekizou(GObj *self, int flag, int anim, int anim2, int kind, float bx, f
         scpFadeOut(255.0f, 0, 0, 0);
     }
     stgmgrNextStagePreLoadForceStageSet(0);
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpAdpcmPlayRequestFunc(kind, &sekizo_common, 1, 1, 0);
     while (sekizo_common == 0) {
@@ -1358,7 +1358,7 @@ void scpSekizou(GObj *self, int flag, int anim, int anim2, int kind, float bx, f
     _ACTWait(1);
     scpPlayMot(girlGObj, 532);
     scpPlayEnd(girlGObj);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 

@@ -297,7 +297,7 @@ void ExecIcoMisc(void)
         ExecGameOverEffect();
         seEnvMute = 0;
     } else {
-        if (current_layout_id == 25) {
+        if (current_layout_id == 26) {
             seEnvMute = 1;
         }
         if (seEnvMute != 0) {
@@ -328,12 +328,12 @@ void ExecIcoMisc(void)
     if (fall_death_active != 0) {
         if (boyGObj != 0) {
             if (GOBJ_SUB(boyGObj)->ctrl.fallHeight > 1000.0f) {
-                lt_switch_layout(59);
+                lt_switch_layout(60);
             }
         }
         if (girlGObj != 0) {
             if (GOBJ_SUB(girlGObj)->ctrl.fallHeight > 1000.0f) {
-                lt_switch_layout(59);
+                lt_switch_layout(60);
             }
         }
     }

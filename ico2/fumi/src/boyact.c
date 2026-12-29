@@ -2242,7 +2242,7 @@ void subBoyCollision(GObj *volatile self)
                 GOBJ_ACT(girlGObj)->actMode == GOBJ_ACT(boyGObj)->actMode) {
                 if (0x3C < sitCount++) {
                     if (sitLayoutDone == 0) {
-                        lt_switch_layout(25);
+                        lt_switch_layout(26);
                         sitLayoutDone = 1;
                     }
                 }

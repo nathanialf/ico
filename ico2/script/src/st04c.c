@@ -76,7 +76,7 @@ void actSt04cIntroChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     gflagOff(390);
 
@@ -106,7 +106,7 @@ void actSt04cIntroChk(GObj *volatile self)
         scpFadeIn(3.0f);
     }
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 
@@ -137,7 +137,7 @@ void actSt04lDoorChk(GObj *volatile self)
             scpSearchGobj(1098)->active = 0;
             FinishHint(15);
 
-            lt_switch_layout(52);
+            lt_switch_layout(53);
 
             scpBoyControlReadDisable = 1;
             scpSleepEnemyAll();
@@ -171,7 +171,7 @@ void actSt04lDoorChk(GObj *volatile self)
             scpWakeupEnemyAll();
             scpBoyControlReadDisable = 0;
 
-            lt_switch_layout(51);
+            lt_switch_layout(52);
             break;
         }
     }

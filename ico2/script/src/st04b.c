@@ -61,7 +61,7 @@ void actSt04bSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     brainLockGirl();
 
@@ -135,7 +135,7 @@ void actSt04bSekizoChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 
@@ -150,7 +150,7 @@ void actSt04bEne1Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpSleepEnemyOne(3734);
@@ -169,7 +169,7 @@ void actSt04bEne1Chk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 
     scpWakeupEnemyOne(3734);

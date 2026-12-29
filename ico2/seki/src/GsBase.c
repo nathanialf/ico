@@ -454,7 +454,7 @@ void gsb_SetMotionBlur(void)
 
 /* gsb_scissorOnDemo's state: the demo state it last saw, the band level and
    its step */
-static int scissorLastState = 51; /* derived name */
+static int scissorLastState = 52; /* derived name */
 
 static float scissorLevel = 0.0f; /* derived name */
 
@@ -464,7 +464,7 @@ static float scissorStep = 0.0f; /* derived name */
 extern void gif_EndPacketPath1(void);
 
 /* The letterbox the demo scenes fade in: two black bars, top and bottom,
- * whose alpha eases to 128 while the scene is layout 52 and back to 0
+ * whose alpha eases to 128 while the scene is layout 53 and back to 0
  * otherwise.  While the bars are visible they are drawn and the motion blur
  * is left alone; once they are gone the stage record's blur setting is
  * restored.  Each bar is drawn by a macro inside the two-iteration loop,
@@ -477,7 +477,7 @@ static void gsb_scissorOnDemo(void)
     unsigned char col[4];
     int i;
 
-    if (current_layout_id == 52 && scissorLastState != current_layout_id) {
+    if (current_layout_id == 53 && scissorLastState != current_layout_id) {
         scissorStep = 2.5f;
     } else if (scissorLastState != current_layout_id) {
         scissorStep = -2.5f;

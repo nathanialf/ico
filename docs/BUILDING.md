@@ -22,35 +22,35 @@ ROM views (`tools/extract_elf.py`, `tools/compile_c.sh`, the ninja `rom`
 rule). Other distributions need the equivalent packages. The first run needs
 network access to fetch the tools listed below.
 
-You also need your own image of the Korean disc, SCPS-56001, as the plain
-2048-byte-sector ISO a DVD dump writes (no `.cue`). The build accepts exactly
-one revision, `VER = 1.00` in the disc's `SYSTEM.CNF`:
+You also need your own image of the mainland China disc, SCCS-40005, as the
+plain 2048-byte-sector ISO a DVD dump writes (no `.cue`). The build accepts exactly
+one revision, `VER = 1.03` in the disc's `SYSTEM.CNF`:
 
-| file | SHA-1 (`config/sha1sums.kor.txt`) |
+| file | SHA-1 (`config/sha1sums.chn.txt`) |
 | --- | --- |
-| `baserom/kor/baseelf.elf`, the disc's `SCPS_560.01` | `f9b00596d133c698df20c8ffe4ca2d7107e236bb` |
-| `baserom/kor/baseelf.rom`, its `objcopy -O binary --gap-fill=0x00` view | `f438c8f841a84837231d79cab0c761bfb211259b` |
+| `baserom/chn/baseelf.elf`, the disc's `SCCS_400.05` | `0cf2d6c47dde1240537b4590b3112f34a6aaed99` |
+| `baserom/chn/baseelf.rom`, its `objcopy -O binary --gap-fill=0x00` view | `383b2c4af38b3006b8d9f76d94bed77ad839b172` |
 
 ## One command
 
 ```sh
 mkdir -p baserom
-cp "/path/to/Ico (Korea).iso" baserom/Ico_KOR.iso
-./build.sh
+cp "/path/to/Ico (China).iso" baserom/Ico_CHN.iso
+VERSION=chn ./build.sh
 ```
 
 `./build.sh` runs the steps below that are not already done, in order, and
 stops with a non-zero exit at the first failure. On a four-core host with
-the toolchain already installed and `baserom/kor/` already extracted,
-`tools/build.sh clean && tools/build.sh setup && .venv/bin/ninja` took 31 s
-and 30 s in two runs and ended with `check_elf: gate PASS`. A second
+the toolchain already installed and `baserom/chn/` already extracted,
+`tools/build.sh clean && tools/build.sh setup && .venv/bin/ninja` took 41 s
+and 40 s in two runs and ended with `check_elf: gate PASS`. A second
 `./build.sh` on the built tree rebuilds
 nothing (`ninja: no work to do.`) and prints the gate again. The sections
 below describe each step; each can also be run on its own. The scripts are
 the same on every target branch and take the target, and with it every
-`config/*.kor.*` and `baserom/kor/` path below, from
+`config/*.chn.*` and `baserom/chn/` path below, from
 `tools/ico_version.py` (the first `config/link_order.<slug>.txt` that
-exists: `config/link_order.kor.txt` on this branch).
+exists: `config/link_order.chn.txt` on this branch).
 
 ## 1. Host setup: `tools/setup.sh`
 
@@ -100,7 +100,7 @@ dvp-as sizes each `.DVP.overlay.*` section as one byte repeated over the
 program's length and never writes that byte (`create_vuoverlay_section` in
 `gas/config/tc-dvp.c` drops the pointer `frag_var` returns), so the section
 carries whatever the assembler's heap held. The five constant-address
-overlays, one per program, are zero on the PAL and Korean discs and 0x6E on
+overlays, one per program, are zero on the PAL, Korean and mainland China discs and 0x6E on
 the JPN, USA and Aug-6-2001 discs; the seven continuation overlays are zero
 on all five.
 Assembling with `MALLOC_PERTURB_=145` (glibc then fills new memory with 0x6E)
@@ -110,7 +110,7 @@ address is a constant, 0 for the others. `tools/gen_ninja.py` passes the
 option only when a `.dsm` line of the link order carries an `overlay-fill=N`
 token; PAL's carries none, so its command line also works with an unpatched
 dvp-as. On this branch, as on PAL's, the `.dsm` lines of
-`config/link_order.kor.txt` carry no token and the five overlays are zero. With
+`config/link_order.chn.txt` carry no token and the five overlays are zero. With
 the patch the build no longer depends on the host's heap; without it a host
 with `MALLOC_PERTURB_` set fails PAL's whole-file SHA-1.
 
@@ -126,15 +126,15 @@ when that changes.
 
 ## 2. The base ELF: `tools/extract_elf.sh`
 
-`./build.sh` runs it when `baserom/kor/baseelf.elf` is missing, and says so
-plainly when `baserom/Ico_KOR.iso` is missing too. The image is already a
+`./build.sh` runs it when `baserom/chn/baseelf.elf` is missing, and says so
+plainly when `baserom/Ico_CHN.iso` is missing too. The image is already a
 2048-byte-sector ISO, so the script reads its ISO9660 filesystem directly
 with pycdlib (`tools/extract_elf.py`), extracts the boot file named by
-`SYSTEM.CNF`'s `BOOT2` line (`SCPS_560.01`), and writes
-`baserom/kor/baseelf.elf` and its `objcopy -O binary` view
-`baserom/kor/baseelf.rom`. It checks both SHA-1s against
-`config/sha1sums.kor.txt` and stops on a mismatch. It also copies the disc's
-`SYSTEM.CNF` into `baserom/kor/`; the Korean disc ships no map or listing
+`SYSTEM.CNF`'s `BOOT2` line (`SCCS_400.05`), and writes
+`baserom/chn/baseelf.elf` and its `objcopy -O binary` view
+`baserom/chn/baseelf.rom`. It checks both SHA-1s against
+`config/sha1sums.chn.txt` and stops on a mismatch. It also copies the disc's
+`SYSTEM.CNF` into `baserom/chn/`; the mainland China disc ships no map or listing
 (`docs/LEGAL.md`). Everything under `baserom/` is gitignored.
 
 ## 3. `tools/build.sh setup`
@@ -143,27 +143,27 @@ with pycdlib (`tools/extract_elf.py`), extracts the boot file named by
 `tools/build.sh verify`, which only checks the two SHA-1s; `build.ninja`
 rewrites itself when `tools/gen_ninja.py` or one of its inputs changes.
 
-`setup` deletes `build/kor/`, verifies the SHA-1s of the base
+`setup` deletes `build/chn/`, verifies the SHA-1s of the base
 ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
 `tools/gen_ninja.py` from these inputs:
 
-- `config/link_order.kor.txt`: every object of the link in the retail link's
+- `config/link_order.chn.txt`: every object of the link in the retail link's
   order, one source per line, with the data-only members as `data:` lines.
   The disc has no map, so the order is PAL's carried over by the function
   census, and each line that departs from it says why.
   `tools/gen_ninja.py` fails if a tracked `.c`, `.s`, `.S` or `.dsm` under
   `ico2/` or `sce/` is missing from it.
-- `config/link.kor.ld`: the hand-written linker script, which places each
+- `config/link.chn.ld`: the hand-written linker script, which places each
   section at the base ELF's addresses and defines the symbols the link needs.
-- `config/data_members.kor.txt`: the data-only members (member, section,
+- `config/data_members.chn.txt`: the data-only members (member, section,
   address range in this ELF, the PAL disc's MAIN.MAP names at their
   offsets).
-- `config/data_schema.kor.txt`: the data-only members written as C (member,
+- `config/data_schema.chn.txt`: the data-only members written as C (member,
   section, element type, the game header that defines it, element count,
   MAIN.MAP's names).
 
 `tools/build.sh` also has `verify` (the SHA-1s only), `regen` (rewrite
-`build.ninja` only), `clean` (delete `build/kor/`), `distclean` (delete
+`build.ninja` only), `clean` (delete `build/chn/`), `distclean` (delete
 `build/`, `build.ninja` and ninja's state) and `progress` (below).
 
 ## 4. `ninja`
@@ -184,14 +184,14 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
 - assembles the five VU1 microprograms: the period cpp reads each program's
   text, `ico2/vusrc/<stem>.vsm`, from standard input in `ico2/` with
   `-Ivusrc` (it includes `vusrc/vu1_common.h` and, in normal_c and normal_l,
-  `vusrc/scissorcommcut.h`) and writes `build/kor/ico2/vusrc/<stem>.i`; dvp-as,
-  run from `ico2/` with `-I` naming `build/kor/ico2`, assembles `vusrc/<stem>.dsm`, the
+  `vusrc/scissorcommcut.h`) and writes `build/chn/ico2/vusrc/<stem>.i`; dvp-as,
+  run from `ico2/` with `-I` naming `build/chn/ico2`, assembles `vusrc/<stem>.dsm`, the
   DMA tags around `.include "vusrc/<stem>.i"`. The overlay section names
   dvp-as writes hash the name of the file it is reading and the line: the
   `.dsm` path for the first overlay of each program, the empty name cpp gives
   standard input and the include's path for the others;
-- writes the data-only members from the base ELF into `build/kor/data/`. Each
-  of the 73, all listed in `config/data_schema.kor.txt`, is written as C by
+- writes the data-only members from the base ELF into `build/chn/data/`. Each
+  of the 72, all listed in `config/data_schema.chn.txt`, is written as C by
   `tools/gen_data_c.py`: an initialized array of its record type per section,
   with every pointer named after the symbol at its address, floats as the
   shortest decimal that reads back to the same bits and names as string
@@ -199,14 +199,15 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
   literals its pointers name, and the compiler lays it out; a count the
   schema marks `count-of=` (staffroll_dat's line count) is written as
   `sizeof` over the table, not read from the ELF. The addresses
-  come from a first link, `build/kor/ico.layout.elf`, in which a zero stand-in of
+  come from a first link, `build/chn/ico.layout.elf`, in which a zero stand-in of
   the member's size takes its place. The C compiles with the game's flags
   like any `ico2/` source, each section of the object is checked against the
   member's ROM range with its relocations applied, and a label a source
   spells inside the member (`D_<VMA>`) is bound to the member's symbol plus
-  its offset by `build/kor/data/<member>.alias.ld`;
-- writes the stubs, when `config/stubs.kor.txt` has rows (on this branch it
-  has none, as on `main`, and this step does nothing). While a target is
+  its offset by `build/chn/data/<member>.alias.ld`;
+- writes the stubs, when `config/stubs.chn.txt` has rows (on this branch
+  they are one object, `sce/libgb18030/fontlib.c`, the font library only this
+  disc links: its 68 functions and its .data and .rodata runs). While a target is
   rebuilt from a tree seeded from another, a function whose C does not yet
   give that target's bytes is listed there with its address range and its
   translation unit, and the C
@@ -215,7 +216,7 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
   in two TUs share a name; a function defined in a `.c.inc` the TU includes
   has its line there, named by the row's `in=<file.c.inc>`, and the TU's
   object depends on that file). `tools/gen_stub_s.py` writes
-  `build/kor/stubs/<stem>.s` from the user's own base ELF, one `.word` per
+  `build/chn/stubs/<stem>.s` from the user's own base ELF, one `.word` per
   instruction with no relocations, and the assembler reads it at that point
   of the compiler's output, so the stub sits between the functions around it
   and the gate passes at every commit. The constants the function brought
@@ -232,7 +233,7 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
   split in two: gcc writes its strings and other constants where the
   function is defined, among its neighbours', and its code after the whole
   file, so its `rdlit` and `sdlit` rows for those carry `def`,
-  `gen_stub_s.py` writes them to `build/kor/stubs/<stem>.lit.s`, and the file
+  `gen_stub_s.py` writes them to `build/chn/stubs/<stem>.lit.s`, and the file
   reads them with `INCLUDE_ASM_LIT(stem);` in the definition's place, while
   the code, the .lit4 floats, the `li.d` doubles and the jump tables (the
   assembler interns .lit4 in load order, and a jump table is referenced
@@ -247,7 +248,7 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
   `%hi`/`%lo` pairs), and the two lists must pair one to one; what cannot be
   placed by a row is printed as HAND and a pair that differs as DISAGREE,
   for the hand. It writes the
-  macro's header too, `build/kor/stubs/include_asm.h`, which
+  macro's header too, `build/chn/stubs/include_asm.h`, which
   `tools/compile_c.sh` searches last: the tree tracks no copy, so a TU that
   includes it compiles only while stubs exist. `--carve NAME` and
   `--restore NAME` (`--carve-all`, `--restore-all`) replace a definition
@@ -275,17 +276,23 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
   range, relocated fields masked, so a function's state is known before the
   link; `tools/object_check.py` compares each object's `.text` with the
   target at the object's address in the link (or, when the link fails, in
-  `build/kor/ico.layout.elf`), relocated fields masked, and with `--order` each
+  `build/chn/ico.layout.elf`), relocated fields masked, and with `--order` each
   TU's function order with the target's, naming a stub placed before
   functions the target emits earlier;
-- links with ld 2.10 and `config/link.kor.ld`, once to `build/kor/ico.syms.elf`
-  (symbols kept, with the map `build/kor/ico.kor.map`) and once stripped to
-  `build/kor/ico.elf`, as the base is;
-- writes `build/kor/ico.rom` with `objcopy -O binary`;
+- assembles `sce/libgb18030/fontlib_mdebug.s`, scaffolding that goes with the
+  stubs: this ELF has a 28th section header, an empty `.mdebug.eabi64` no
+  other build has, which the font library's object brings (ee-gcc 2.96's cc1
+  writes that directive at the top of every file, 2.9-991111's has none) and
+  the stubs cannot. `config/link.chn.ld` lists the twelve overlay sections so
+  that the empty one follows them, as in the disc's header table;
+- links with ld 2.10 and `config/link.chn.ld`, once to `build/chn/ico.syms.elf`
+  (symbols kept, with the map `build/chn/ico.chn.map`) and once stripped to
+  `build/chn/ico.elf`, as the base is;
+- writes `build/chn/ico.rom` with `objcopy -O binary`;
 - runs `tools/check_elf.py --gate`: every allocated section of
-  `build/kor/ico.elf` must hold the base ELF's bytes at the base's addresses,
+  `build/chn/ico.elf` must hold the base ELF's bytes at the base's addresses,
   `.sbss` and `.bss` must be allocated over the base's ranges, and
-  `build/kor/ico.rom` and `build/kor/ico.elf` must have the recorded SHA-1s
+  `build/chn/ico.rom` and `build/chn/ico.elf` must have the recorded SHA-1s
   (`--require-elf-sha`). A second, informational table compares `.reginfo`,
   the `.DVP.*` sections, `e_flags`, `e_entry` and the program and section
   headers. The build fails when a gated check fails.
@@ -307,17 +314,17 @@ ASCII patch and `git apply`.
 ## Progress and the dashboard
 
 `tools/build.sh progress` runs `tools/check_elf.py --progress`, which
-rewrites the README's badge block, the table in `docs/kor/PROGRESS.md` and
-`docs/kor/progress.json` from the built ELF, its link map and the function
-symbols of `build/kor/ico.syms.elf`. A byte counts for its section when the map
+rewrites the README's badge block, the table in `docs/chn/PROGRESS.md` and
+`docs/chn/progress.json` from the built ELF, its link map and the function
+symbols of `build/chn/ico.syms.elf`. A byte counts for its section when the map
 row that places it belongs to an object built from `ico2/` or `sce/` and the
-byte equals the base's; bytes from `build/kor/data/` are counted separately as
+byte equals the base's; bytes from `build/chn/data/` are counted separately as
 extracted tables. The count is by object, so `staffroll_dat`'s count word
 (4 bytes of `.sdata`) counts as from the disc although the generator
 computes it from the table's element count.
 
 The dashboard is `docs/index.html`, which reads `progress.json`. On a push
-that changes `docs/index.html`, `docs/kor/progress.json`, `docs/kor/PROGRESS.md`,
+that changes `docs/index.html`, `docs/chn/progress.json`, `docs/chn/PROGRESS.md`,
 the workflow or its script, `.github/workflows/pages.yml` runs
 `.github/scripts/build_pages_site.sh`, which assembles one site and deploys
 it to GitHub Pages. The page is `main`'s `docs/index.html` (read from
@@ -356,6 +363,6 @@ gate after formatting.
 
 ## Running the rebuilt ELF (optional)
 
-Any PS2 emulator can run `build/kor/ico.elf` as a sanity check, with
-`baserom/Ico_KOR.iso` as the disc for
+Any PS2 emulator can run `build/chn/ico.elf` as a sanity check, with
+`baserom/Ico_CHN.iso` as the disc for
 the game's data files.

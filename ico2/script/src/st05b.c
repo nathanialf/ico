@@ -63,7 +63,7 @@ void actSt05bSekizoChk(GObj *volatile self)
            scpTriggerBall(self, girlGObj, 200.0f) == 0) {
         _ACTWait(1);
     }
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     brainLockGirl();
     scpKillEnemyAll();
@@ -114,7 +114,7 @@ void actSt05bSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
     _ACTWait(1);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 

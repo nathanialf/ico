@@ -104,7 +104,7 @@ void actSt08bKurenSwitch(GObj *volatile self)
         }
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     if (gflagChk(80) != 0) {
         scpAdpcmPlayRequestFunc(58, &h, 1, 1, 1);
@@ -171,7 +171,7 @@ void actSt08bKurenSwitch(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     if (gflagChk(80) != 0) {
         scpSearchGobj(365)->active = 1;

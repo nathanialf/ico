@@ -226,7 +226,7 @@ void actSt06aSuimonChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     FinishHint(19);
 
     SetRotObjectLockFlag(scpSearchGobj(1774), 1);
@@ -283,7 +283,7 @@ void actSt06aSuimonChk(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpSearchGobj(1751)->active = 1;
     scpSearchGobj(1752)->active = 0;
@@ -390,7 +390,7 @@ void actSt06aShutterOpen(GObj *volatile self)
 {
     GProc *h;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(107);
     WakeupHint(19);
     scpSleepEnemyAll();
@@ -432,7 +432,7 @@ void actSt06aShutterOpen(GObj *volatile self)
     scpSearchGobj(1743)->active = 1;
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     SetWayGroupActive(12, 1);
 }
 
@@ -444,7 +444,7 @@ void actSt06aBoxChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(109);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
@@ -481,7 +481,7 @@ void actSt06aBoxChk(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt06aStatueChk(GObj *volatile self)
@@ -497,7 +497,7 @@ void actSt06aStatueChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -530,7 +530,7 @@ void actSt06aStatueChk(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     _ACTWait(120);
 
@@ -543,7 +543,7 @@ void actSt06aHeadChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
     gflagOn(114);
@@ -624,14 +624,14 @@ void actSt06aHeadChk(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 static void actSt06aJumpMove(GObj *volatile self)
 {
     GProc *h;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpSleepEnemyAll();
 
     h = actCreateSubThread(actSt06aJumpSub, 21);
@@ -668,7 +668,7 @@ static void actSt06aJumpMove(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 static inline void actSt06aPistonRideOffChk(GObj *volatile self)

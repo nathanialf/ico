@@ -74,7 +74,7 @@ typedef struct { /* field names derived */
 } DObjRecord; /* derived name */
 
 static DObjRecord emptyDObj = {
-    {0, -1}, {0}, 0, 1, 1, 1, 0, 1548, {0}, 0, -1, {0},
+    {0, -1}, {0}, 0, 1, 1, 1, 0, 1551, {0}, 0, -1, {0},
 }; /* derived name */
 
 /* One entry of the rotation element array at 0x80c: a zero vector then
@@ -415,7 +415,7 @@ Sub15C *CSVSYSTEM_InitDObj(int id, SObjSimpleSetting *lay)
 
     d = iosMallocDebug(ios_partition_seki, sizeof(DObjRecord), __FILE__, 463);
     *(DObjRecord *)d = emptyDObj;
-    if (id != 1548) {
+    if (id != 1551) {
         CSVSYSTEM_ReadCharFiles(d, id);
     }
     debug_StdPrintfDummy("\x1b[35mALLOCED DOBJ\x1b[m\n");

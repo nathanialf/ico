@@ -114,7 +114,7 @@ static int kanbanBootMcCheck(void)
         if (bootKanban->key != 1) {
             break;
         }
-        if (bootKanban->layout->curItem == 5) {
+        if (bootKanban->layout->curItem == 12) {
             mcCheckStep = -1;
             kanbanReqDelFade(bootKanbanSub);
             kanbanReqDelFade(bootKanban);
@@ -152,11 +152,9 @@ void kanbanBootMain(void)
         }
         break;
     case 2:
-        if (kanbanBootMcCheck() == 0) {
-            return;
-        }
-        kanbanReqAllDelFade();
-        waitKanban = kanbanReqAdd(0, 1);
+        fbKeep = 0;
+        fadeStatus = 0;
+        waitKanban = kanbanReqAdd(4, 1);
         bootStep++;
         break;
     case 3:
@@ -168,19 +166,39 @@ void kanbanBootMain(void)
         if (waitTimer != -1) {
             break;
         }
+        kanbanReqAllDelFade();
         bootStep++;
         /* fallthrough */
     case 5:
+        if (kanbanBootMcCheck() == 0) {
+            return;
+        }
+        kanbanReqAllDelFade();
+        waitKanban = kanbanReqAdd(0, 1);
+        bootStep++;
+        break;
+    case 6:
+        waitTimer = (60 - systemStatus[0] * 10) / systemStatus[1] * 5;
+        bootStep++;
+        /* fallthrough */
+    case 7:
+        waitTimer--;
+        if (waitTimer != -1) {
+            break;
+        }
+        bootStep++;
+        /* fallthrough */
+    case 8:
         if (systemStatus[6] != 0) {
             return;
         }
         bootStep++;
         break;
-    case 6:
+    case 9:
         kanbanReqAllDelFade();
         bootStep++;
         break;
-    case 7:
+    case 10:
         if (waitKanban->layout != 0) {
             return;
         }

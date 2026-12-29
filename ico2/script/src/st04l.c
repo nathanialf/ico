@@ -276,7 +276,7 @@ static void actSt04lBallTurnCommon(GObj *volatile self)
 {
     GProc *h;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(turnFlag);
     scpSleepEnemyAll();
 
@@ -321,7 +321,7 @@ static void actSt04lBallTurnCommon(GObj *volatile self)
     scpSearchGobj(turnGobj2)->active = 1;
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 static ActMail c1BallMain_mes[2] = {{406, actSt04lC1BallSwitch}, {429}}; /* derived name */
@@ -512,7 +512,7 @@ void actSt04lCrestMain(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -621,7 +621,7 @@ void actSt04lCrest2Main(GObj *volatile self)
         }
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -667,7 +667,7 @@ void actSt04lCrest2Main(GObj *volatile self)
         scpFadeIn(3.0f);
     }
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
 }
@@ -708,7 +708,7 @@ void actSt04lCrest3Main(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -749,7 +749,7 @@ void actSt04lCrest3Main(GObj *volatile self)
         scpFadeIn(3.0f);
     }
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
 }
@@ -759,7 +759,7 @@ void actSt04eSolarBeamChk(GObj *volatile self)
     GProc *h;
 
     gflagOff(224);
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpAdpcmPlayRequestFunc(28, &crest2, 0, 1, 1);
@@ -876,7 +876,7 @@ void actSt04lStairChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
     scpPlayStart(girlGObj);
@@ -948,7 +948,7 @@ void actSt04lStairChk(GObj *volatile self)
     scpPlayEnd(girlGObj);
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     gflagOn(220);
     scpWakeupEnemyOne(3734);
 }
@@ -1112,7 +1112,7 @@ void actSt04lSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpKillEnemyAll();
     scpMaskGeneratorAll();
@@ -1175,7 +1175,7 @@ void actSt04lSekizoChk(GObj *volatile self)
     _ACTWait(1);
     iosOmSendMail(girlGObj, 63, boyGObj);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 
@@ -1187,7 +1187,7 @@ void actSt04lGondolaChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
     _ACTWait(15);
@@ -1259,7 +1259,7 @@ void actSt04lGondolaChk(GObj *volatile self)
     }
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 
     gondolaChk_mes[0].func = actSt04lGondolaCharaChk;
@@ -1621,7 +1621,7 @@ void actSt04lOriChk(GObj *volatile self)
     }
 
     scpSleepEnemyAll();
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpPlayMot(boyGObj, 0);
@@ -1670,7 +1670,7 @@ void actSt04lOriChk(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt04lOriRopeCutRChk(GObj *volatile self)
@@ -1815,7 +1815,7 @@ void actSt04lOri2Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     gflagOn(203);
     WakeupHint(15);
@@ -1857,7 +1857,7 @@ void actSt04lOri2Chk(GObj *volatile self)
 
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt04lCrest01(GObj *volatile self)
@@ -2856,7 +2856,7 @@ void actSt04lBrg1Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
     gflagOn(182);
@@ -2892,7 +2892,7 @@ void actSt04lBrg2Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
     gflagOn(183);
@@ -2939,7 +2939,7 @@ void actSt04lTuriChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(189);
     _ACTWait(10);
 
@@ -2950,7 +2950,7 @@ void actSt04lTuriChk(GObj *volatile self)
     }
 
     _ACTWait(1);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt04lGondolaCharaChk(GObj *volatile self)

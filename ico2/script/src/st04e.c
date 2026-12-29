@@ -56,7 +56,7 @@ void actSt04eWaterStop(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     demoEnd = 0;
     demoSkipped = 0;
@@ -93,7 +93,7 @@ void actSt04eWaterStop(GObj *volatile self)
     scpSearchGobj(1272)->active = 0;
 
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpWakeupEnemyAll();
 

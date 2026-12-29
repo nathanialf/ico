@@ -246,7 +246,7 @@ void actSt02aFenceOpen(GObj *volatile self)
     }
     SetWayGroupActive(26, 1);
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 }
 
@@ -348,7 +348,7 @@ void actSt02aGondolaUp(GObj *volatile self)
         scpAdpcmCloseFunc(&gondola);
     }
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
 
@@ -390,7 +390,7 @@ void actSt02aGondolaDown(GObj *volatile self)
         scpAdpcmCloseFunc(&gondola_test);
     }
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyAll();
 
@@ -682,7 +682,7 @@ void actSt02aFenceSwitch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     fence_switch_mail[0].func = actSt02aFenceOpen;
@@ -722,7 +722,7 @@ void actSt02aGondolaSwitch(GObj *volatile self)
     Act *sub = GOBJ_ACT(self);
 
     sub->mainMail = 0;
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 

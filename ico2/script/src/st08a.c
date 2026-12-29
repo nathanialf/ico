@@ -83,7 +83,7 @@ void actSt08aEne1Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyOne(3734);
     gflagOn(72);
@@ -102,7 +102,7 @@ void actSt08aEne1Chk(GObj *volatile self)
 
     scpPlayMot(boyGObj, 0);
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyOne(3734);
 }
 
@@ -118,7 +118,7 @@ void actSt08aEne2Chk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyOne(3734);
     gflagOff(391);
@@ -149,7 +149,7 @@ void actSt08aEne2Chk(GObj *volatile self)
 
     iosPadActRequestEnable = save;
     scpPlayMot(boyGObj, 0);
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyOne(3734);
 }
@@ -158,7 +158,7 @@ void actSt08aDoorUp(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(71);
     scpSleepEnemyAll();
 
@@ -190,7 +190,7 @@ void actSt08aDoorUp(GObj *volatile self)
     SetWayGroupActive(11, 1);
     scpWakeupEnemyAll();
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 /* .sdata: the scene's stream handle. */
@@ -233,7 +233,7 @@ static void actSt08aHasiUp(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(79);
     SetWayGroupActive(30, 1);
     scpSleepEnemyAll();
@@ -268,7 +268,7 @@ static void actSt08aHasiUp(GObj *volatile self)
     scpWakeupEnemyAll();
     scpSearchGobj(369)->active = 0;
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 static void actSt08aTorchOnChk(GObj *volatile self)
@@ -608,7 +608,7 @@ void actSt08aIntroChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     gflagOn(76);
@@ -619,7 +619,7 @@ void actSt08aIntroChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
 }
 

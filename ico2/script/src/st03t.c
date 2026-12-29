@@ -558,7 +558,7 @@ void actSt03tEneChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyOne(3734);
     gflagOn(104);
@@ -570,7 +570,7 @@ void actSt03tEneChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpBoyControlReadDisable = 0;
     scpWakeupEnemyOne(3734);
 }

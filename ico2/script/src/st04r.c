@@ -410,7 +410,7 @@ static void openGate(GObj *self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
@@ -455,7 +455,7 @@ static void openGate(GObj *self)
 
     scpWakeupEnemyAll();
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpBoyControlReadDisable = 0;
 }
@@ -549,7 +549,7 @@ void actSt04rSolarBeam(GObj *volatile self)
                 scpPlayMot(boyGObj, 0);
             }
 
-            lt_switch_layout(52);
+            lt_switch_layout(53);
 
             scpBoyControlReadDisable = 1;
             gflagOn(389);
@@ -580,7 +580,7 @@ void actSt04rSolarBeamChk(GObj *volatile self)
 
     gflagOn(234);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -697,7 +697,7 @@ void actSt04rStairChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
@@ -779,7 +779,7 @@ void actSt04rStairChk(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt04rSekizoChk(GObj *volatile self)
@@ -797,7 +797,7 @@ void actSt04rSekizoChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     scpKillEnemyAll();
@@ -864,7 +864,7 @@ void actSt04rSekizoChk(GObj *volatile self)
 
     iosOmSendMail(girlGObj, 63, boyGObj);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpBoyControlReadDisable = 0;
 }
@@ -943,7 +943,7 @@ void actSt04rBrgCommon(GObj *volatile self)
 {
     GProc *th;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
@@ -981,7 +981,7 @@ void actSt04rBrgCommon(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt04rRope3Chk(GObj *volatile self)
@@ -1426,7 +1426,7 @@ void actSt04rBarricadeChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
 
@@ -1462,7 +1462,7 @@ void actSt04rBarricadeChk(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actSt04rGondolaChk(GObj *volatile self)
@@ -1473,7 +1473,7 @@ void actSt04rGondolaChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
@@ -1561,7 +1561,7 @@ void actSt04rGondolaChk(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpWakeupEnemyAll();
 

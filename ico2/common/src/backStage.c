@@ -190,7 +190,7 @@ void backStageProcessMain(void)
     if (gflagChk(390) != 0) {
         return;
     }
-    if (current_layout_id != 51) {
+    if (current_layout_id != 52) {
         return;
     }
     if (stage_no == gameSysObjInfo[1].stage) {

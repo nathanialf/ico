@@ -267,7 +267,7 @@ void actE3Capsule(GObj *volatile self)
 
         scpFadeOut(255.0f, 0, 0, 0);
 
-        lt_switch_layout(52);
+        lt_switch_layout(53);
 
         stage_SetAnimation(32, 0, 0);
         stage_SetAnimation(26, 0, -1);
@@ -430,7 +430,7 @@ void actE3CageFallChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
 
@@ -469,7 +469,7 @@ void actE3CageFallDemo(GObj *volatile self)
 {
     float dir[4];
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
 
@@ -556,7 +556,7 @@ void actE3CageFallDemo(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpPlayMot(girlGObj, 532);
     {
@@ -600,7 +600,7 @@ inline void actE3CapsuleDemoEnd(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     enable_game_pause = 1;
 }
@@ -712,7 +712,7 @@ inline void actE3St09aGirlWay(GObj *volatile self)
     memset(way, 0, 16);
     RequestStageChangeDirect(girlGObj, 100, way, 180);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpBoyControlReadDisable = 0;
     brainUnlockGirl();
@@ -739,7 +739,7 @@ void actE3St09aSekizoChk(GObj *volatile self)
     scpKillEnemyAll();
     scpMaskGeneratorAll();
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     brainLockGirl();
@@ -821,7 +821,7 @@ void actE3GateChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     SetWindManager(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 5.0f, 0.0f);
 
@@ -913,7 +913,7 @@ void actE3GateDemo(GObj *volatile self)
 
     ReinitWindManager();
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     enable_game_pause = 0;
 
@@ -976,7 +976,7 @@ void actE3St01bInit(void)
 
 static void actE3St09aBrgDown(GObj *volatile self)
 {
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(86);
 
     scpAdpcmPlayRequestFunc(90, &sekizo_e3, 1, 1, 1);
@@ -1007,7 +1007,7 @@ static void actE3St09aBrgDown(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 void actE3Warning(GObj *volatile self)
@@ -1314,7 +1314,7 @@ inline void actE3DoorSwitch(GObj *volatile self)
 
 inline void actE3DoorUp(GObj *volatile self)
 {
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(359);
 
     _ACTWait(60);
@@ -1334,12 +1334,12 @@ inline void actE3DoorUp(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 }
 
 inline void actE3St13cIntroChk(GObj *volatile self)
 {
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     gflagOn(363);
 
     scpBoyControlReadDisable = 1;
@@ -1352,7 +1352,7 @@ inline void actE3St13cIntroChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpBoyControlReadDisable = 0;
 }
@@ -1379,7 +1379,7 @@ inline void actE3St01bEneChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     _ACTWait(30);
@@ -1393,7 +1393,7 @@ inline void actE3St01bEneChk(GObj *volatile self)
     }
     _ACTWait(1);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     scpBoyControlReadDisable = 0;
 }

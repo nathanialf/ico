@@ -168,7 +168,7 @@ void actSt04aGateChk(GObj *volatile self)
 
     th0 = actCreateSubThread(actSt04aEnvSe, 21);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
 
@@ -329,7 +329,7 @@ void actSt04aGateChk(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     SetStaticBlur(1);
 
@@ -674,7 +674,7 @@ void actSt04aGateOpenChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
 
@@ -812,7 +812,7 @@ void actSt04aGateOpenChk(GObj *volatile self)
 
     scpBoyControlReadDisable = 0;
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     SetWayGroupActive(2, 1);
 
@@ -1005,7 +1005,7 @@ void actSt04aGateOpen2Chk(GObj *volatile self)
     sceVu0SubVector(dir, ofs, test_CURRENTROOT(boyGObj));
     scpPlayMotDir(boyGObj, dir);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
@@ -1108,7 +1108,7 @@ void actConte09_2(GObj *volatile self)
     sceVu0SubVector(dir, ofs, test_CURRENTROOT(girlGObj));
     scpPlayMotDir(girlGObj, dir);
 
-    lt_switch_layout(51);
+    lt_switch_layout(52);
 
     while (stage_CheckAnimationFinish(737) == 0) {
         _ACTWait(1);
@@ -1180,7 +1180,7 @@ void actSt04aGateOpen3Chk(GObj *volatile self)
 
     gflagOn(142);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     scpPlayStart(boyGObj);
@@ -1434,7 +1434,7 @@ void actSt04aGateLChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     gflagOn(138);
@@ -1492,7 +1492,7 @@ void actSt04aGateRChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     scpBoyControlReadDisable = 1;
     gflagOn(139);
@@ -1735,7 +1735,7 @@ void actSt04aTorchAllFlagfChk(GObj *volatile self)
         _ACTWait(1);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
     scpSleepEnemyAll();
     gflagOn(153);
@@ -1790,7 +1790,7 @@ void actSt04aTorchAllFlagfChk(GObj *volatile self)
         scpFadeIn(3.0f);
     }
     scpBoyControlReadDisable = 0;
-    lt_switch_layout(51);
+    lt_switch_layout(52);
     scpWakeupEnemyAll();
 }
 

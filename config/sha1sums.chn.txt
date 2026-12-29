@@ -1,0 +1,7 @@
+# Format: <SHA-1>  <filename>
+# Target chn. ICO Mainland China retail disc (SCCS-40005).
+# Files live under baserom/chn/ (gitignored); the names below are basenames.
+# baseelf.elf: EE boot ELF extracted from the Mainland China retail disc.
+# baseelf.rom: objcopy -O binary --gap-fill=0x00 view; build/chn/ico.rom must have this SHA-1.
+0cf2d6c47dde1240537b4590b3112f34a6aaed99  baseelf.elf
+383b2c4af38b3006b8d9f76d94bed77ad839b172  baseelf.rom

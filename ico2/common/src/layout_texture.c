@@ -171,8 +171,8 @@ static inline int lt_property_visible(int no) /* derived name */
 {
     int vis = 1;
 
-    if (gFlagGameClear == 0 && current_layout_id == 55 && no >= 271 &&
-        (no < 279 || (no < 301 ? no >= 296 : 0))) {
+    if (gFlagGameClear == 0 && current_layout_id == 56 && no >= 278 &&
+        (no < 286 || (no < 308 ? no >= 303 : 0))) {
         vis = 0;
     }
     return vis;
@@ -195,7 +195,7 @@ static inline void lt_draw_layout(int no) /* derived name */
    out-of-line function and the second site set 3. */
 static inline void lt_switch_layout_7(int no) /* derived name */
 {
-    if ((fadeState == 2 && no != current_layout_id) || no == 59) {
+    if ((fadeState == 2 && no != current_layout_id) || no == 60) {
         nextLayout = no;
         display_texture_fade_cancel_chk(current_layout_id, no);
         if (fadeType == 1) {
@@ -209,7 +209,7 @@ static inline void lt_switch_layout_7(int no) /* derived name */
 
 static inline void lt_switch_layout_3(int no) /* derived name */
 {
-    if ((fadeState == 2 && no != current_layout_id) || no == 59) {
+    if ((fadeState == 2 && no != current_layout_id) || no == 60) {
         nextLayout = no;
         display_texture_fade_cancel_chk(current_layout_id, no);
         if (fadeType == 1) {
@@ -580,7 +580,7 @@ static void display_primary_texture_layout(int no, int sel)
             if ((pad[0].flags & 0x20) != 0) {
                 flag = m == 1;
             }
-            if ((fadeState == 2 && sel != current_layout_id) || sel == 59) {
+            if ((fadeState == 2 && sel != current_layout_id) || sel == 60) {
                 nextLayout = sel;
                 display_texture_fade_cancel_chk(current_layout_id, sel);
                 if (fadeType == 1) {
@@ -660,7 +660,7 @@ void exec_layout_texture(void)
 /* init_textures_of_specified_property is a file static, as is
    ico2/common/src/kanban's function of the same name */
 /* texProperty's texNo column, &texProperty[0].texNo */
-extern char D_0030A6EC[];
+extern char D_0030D5EC[];
 /* sce/'s string.h does not declare it */
 extern char *strtok(char *s, const char *sep);
 
@@ -715,9 +715,9 @@ static void init_textures_of_specified_property(int first, int last)
 
     for (i = first; i < last; i++) {
         no = lt_texture_no_of_property(i);
-        *(int *)(D_0030A6EC + i * 0x70) = no;
-        *(void **)(D_0030A6EC + i * 0x70 - 4) = tex_GetTextureData(no);
-        tex_SetSamplingType(*(void **)(D_0030A6EC + i * 0x70 - 4), 1, 1);
+        *(int *)(D_0030D5EC + i * 0x70) = no;
+        *(void **)(D_0030D5EC + i * 0x70 - 4) = tex_GetTextureData(no);
+        tex_SetSamplingType(*(void **)(D_0030D5EC + i * 0x70 - 4), 1, 1);
     }
 }
 
@@ -738,23 +738,23 @@ void init_layout_texture(int stage)
     if (stage == 1) {
         gflagInit();
         if (layout_boot_flag == 0) {
-            current_layout_id = 4;
+            current_layout_id = 5;
         } else if (mpegPlayReturnStage == stage) {
             mpegPlayReturnStage = 0;
             if (stage_after_skipping_demo == 0xFFFFFFFE) {
                 title_demo_mode = title_demo_mode ^ 1;
-                current_layout_id = 10;
+                current_layout_id = 11;
             } else if (stage_after_skipping_demo == 0xFFFFFFFF) {
-                current_layout_id = 7;
+                current_layout_id = 8;
                 title_demo_mode = title_demo_mode ^ 1;
             } else {
-                current_layout_id = 10;
+                current_layout_id = 11;
             }
         } else {
-            current_layout_id = 10;
+            current_layout_id = 11;
         }
     } else {
-        current_layout_id = 51;
+        current_layout_id = 52;
     }
     lt_init_stage_textures(stage);
     texLayout[current_layout_id].curItem = texLayout[current_layout_id].defaultItem;
@@ -765,7 +765,7 @@ void init_layout_texture(int stage)
 
 inline void lt_switch_layout(int no)
 {
-    if ((fadeState == 2 && no != current_layout_id) || no == 59) {
+    if ((fadeState == 2 && no != current_layout_id) || no == 60) {
         nextLayout = no;
         display_texture_fade_cancel_chk(current_layout_id, no);
         if (fadeType == 1) {

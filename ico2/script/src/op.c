@@ -97,13 +97,13 @@ void actOpDemo01(GObj *volatile self)
 
     inline int tick(void) /* derived name */
     {
-        if ((current_layout_id == 9 || current_layout_id == 10) && lt_continue_selected == 0) {
+        if ((current_layout_id == 10 || current_layout_id == 11) && lt_continue_selected == 0) {
             t--;
         } else {
             t = (60 - systemStatus[0] * 10) / systemStatus[1] * 10;
         }
         if (t < 0) {
-            current_layout_id = 52;
+            current_layout_id = 53;
             return 1;
         }
         return 0;
@@ -148,7 +148,7 @@ void actOpDemo01(GObj *volatile self)
         switch (opDemoMode) {
         case 0:
             debug_StdPrintfDummy("mode 0");
-            current_layout_id = 52;
+            current_layout_id = 53;
 
             if (titleAdpcm != 0) {
                 scpAdpcmFadeCloseFunc(&titleAdpcm, 288);
@@ -187,7 +187,7 @@ void actOpDemo01(GObj *volatile self)
         case 1:
             debug_StdPrintfDummy("mode 1");
             opTitleLogoMode = 1;
-            lt_switch_layout(9);
+            lt_switch_layout(10);
             th = actCreateSubThread(actTitleShortCut, 21);
 
             t = (60 - systemStatus[0] * 10) / systemStatus[1] * 10;
@@ -195,7 +195,7 @@ void actOpDemo01(GObj *volatile self)
             while (1) {
                 _ACTWait(1);
                 if (titleSubEnd != 0 && tick()) {
-                    lt_switch_layout(52);
+                    lt_switch_layout(53);
                     opDemoMode = opDemoNextMode;
                     break;
                 }
@@ -299,7 +299,7 @@ void actTitleReadTimeDemo0(GObj *volatile self)
     monitorCameraHold = 0;
 
     _ACTWait(1);
-    lt_switch_layout(52);
+    lt_switch_layout(53);
 
     _ACTWait(1);
 
@@ -471,7 +471,7 @@ void actTitleReadTimeDemo0(GObj *volatile self)
 
     debug_StdPrintfDummy("game mode %d %d\n", frame_count, gflagChk(386));
 
-    lt_switch_layout(9);
+    lt_switch_layout(10);
 
     if (titleAdpcm == 0) {
         scpAdpcmPlayRequestFunc(56, &titleAdpcm, 0, 0, 1);
@@ -509,7 +509,7 @@ void actOpDemo01_2(GObj *volatile self)
     adpcm_conte01_sea = 0;
     op2 = 0;
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     scpAdpcmPlayRequestFunc(7, &adpcm_conte01_sea, 0, 0, 1);
@@ -622,7 +622,7 @@ void actOpDemo02(GObj *volatile self)
         scpPlayMot(boyGObj, 0);
     }
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     stage_SetAnimation(147, 0, 0);
@@ -796,7 +796,7 @@ inline void actOpDemo03(GObj *volatile self)
     Act *act = actInitialize(self);
     _ACTWait(1);
 
-    lt_switch_layout(52);
+    lt_switch_layout(53);
     scpBoyControlReadDisable = 1;
 
     stage_SetAnimation(172, 0, 0);

@@ -3718,7 +3718,7 @@ void ACT_LAYOUT_GAMEOVER(void)
 {
     if (gameover_layout_flag == 0) {
         gameover_layout_flag = 1;
-        lt_switch_layout(59);
+        lt_switch_layout(60);
     }
 }
 
