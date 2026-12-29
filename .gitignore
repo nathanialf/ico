@@ -25,6 +25,7 @@ SLPM-*
 SCUS-*
 SCES-*
 SCPS-*
+SCCS*
 baserom/
 baseelf*
 # The discs' reference files (tools/extract_elf.py copies them to baserom/<slug>/)

@@ -45,8 +45,8 @@ and `VERSION_JUN26` blocks;
 **[Progress dashboard](https://nathanialf.github.io/ico/#pal)**: every
 section, directory, translation unit and function of each build compared with
 its base ELF. Each target's numbers on the site come from its own branch
-(`pal`, `jpn`, `kor`, `cn`, `ntsc`, `aug6` and `jun26`); the
-`docs/<slug>/` files here are `main`'s build record.
+(`pal`, `jpn`, `kor`, `cn`, `ntsc`, `aug6`, `jun26`, and `chn` while it is in
+progress); the `docs/<slug>/` files here are `main`'s build record.
 
 > [!IMPORTANT]
 > This project is not affiliated with Sony Interactive Entertainment or Team
@@ -286,6 +286,7 @@ target is chosen by `VERSION=<slug>`. Each target has its own
 | `jpn` | `jpn` | the single-target Japanese tree as it was at `4506374a6`, frozen, but for hotfixes and main's shared layer; current release `jpn-v1.0.3` (`346523c6c`) |
 | `kor` | `kor` | the single-target Korean tree as it was at `b65c0fcf4` (`kor-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `kor-v1.0.2` (`02f2fa99b`) |
 | `cn` | `cn` | the single-target Asian tree as it was at `c54f8b607` (`cn-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `cn-v1.0.1` (`8fc4618e1`) |
+| `chn` | `chn` (mainland China retail, SCCS-40005, `SCCS_400.05`) | the campaign branch for the mainland China retail disc: a single-target tree, not released, until it joins `main` |
 | `ntsc` | `ntsc` | the single-target USA tree as it was at `8c99cc75a` (`ntsc-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `ntsc-v1.0.2` (`4efc38828`) |
 | `aug6` | `aug6` | the single-target prototype tree as it was at `c8e730628` (`aug6-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `aug6-v1.0.2` (`33e69cd35`) |
 | `jun26` | `jun26` | the single-target demo tree as it was at `230819536` (`jun26-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `jun26-v1.0.2` (`5e83f0685`) |
@@ -295,7 +296,8 @@ on `main`, and a fix to one of their targets is ported to its branch as a
 hotfix release. No branch is merged into `main` (nor `main` into one); each
 carries the shared build layer, file for file (`tools/`, `build.sh`,
 `.github/` and `docs/index.html`, which `tools/check_shared_layer.sh` checks
-against `main`).
+against `main`). `chn` is not yet a target of `main`, which builds the seven
+above; it joins by the recipe in [`docs/BUILDING.md`](docs/BUILDING.md).
 
 ## PC port
 
