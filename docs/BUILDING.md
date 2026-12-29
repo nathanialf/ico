@@ -127,10 +127,10 @@ skips it.
 2. Fetches **ee-gcc 2.9-991111-01** into `tools/cc/ee-gcc2.9-991111/` from
    the `decompme/compilers` releases. Its bundled `as` (ee-as 2.9-991111)
    assembles the game, libc, libm and libgcc. It also fetches **ee-gcc 2.96**
-   into `tools/cc/ee-gcc2.96/` for its bundled SCE assembler
-   (2.10-ee-001003-1), which assembles Sony's SDK archives; that compiler is
-   never run. The script warns when a compiler is present but does not run
-   (missing 32-bit libraries).
+   into `tools/cc/ee-gcc2.96/`: its bundled SCE assembler (2.10-ee-001003-1)
+   assembles Sony's SDK archives, and its compiler builds `sce/libgb18030`
+   alone (section 4). The script warns when a compiler is present but does not
+   run (missing 32-bit libraries).
 3. Checks for `mips-linux-gnu-objcopy`.
 4. Builds the linker and the VU assembler from public GPL source (next
    section). On a four-core host the dvp-as source fetch takes about 20 s,
@@ -264,7 +264,14 @@ are required first, and the command fails naming any that is missing; then
   them: ee-gcc 2.9-991111 with the flags of the source's origin (the game
   `-g -G 8 -fno-common`; Sony's archives `-G 0`; libc, libm and libgcc
   `-G 0 -fno-builtin`) and the target's `-DVERSION_<SLUG>` and `LN` (below),
-  then the assembler of its archive. Both run through
+  then the assembler of its archive. One archive takes another compiler:
+  `sce/libgb18030` (derived name), the Chinese ROM font library that only the
+  `chn` target links (mainland China disc SCCS-40005; the target is still on
+  its own branch), compiles with SCE's ee-gcc 2.96-ee-001003-1 under the SDK
+  archives' flags and assembler. Its functions save registers in 8-byte slots,
+  which 2.9-991111 cannot emit for the 5900 under any option, and the `chn`
+  ELF carries the empty `.mdebug.eabi64` section that 2.96 puts in its objects
+  and no other target's ELF has. Compiler and assembler both run through
   `tools/period_env.sh`, which preloads `tools/period_obstack.c` to restore
   the obstack chunk size of the machine that built the game; ee-as's R5900
   short-loop padding depends on it;

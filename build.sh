@@ -43,6 +43,8 @@ NINJA=".venv/bin/ninja"
 toolchain_ok() {
     [[ -x .venv/bin/python && -x "$NINJA" ]] &&
     [[ -x tools/cc/ee-gcc2.9-991111/ee-gcc ]] &&
+    [[ -x tools/cc/ee-gcc2.96/ee-gcc ]] &&
+    [[ -x tools/cc/ee-gcc2.96/gcc-lib/ee/2.96-ee-001003-1/cc1 ]] &&
     [[ -x tools/cc/ee-gcc2.96/bin/as ]] &&
     [[ -x tools/cc/binutils-2.10-ee/bin/ld ]] &&
     [[ -x tools/cc/dvp-as/bin/dvp-as ]]

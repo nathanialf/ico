@@ -251,9 +251,10 @@ from a Sony SDK.
 
 | tool | role | source | licence |
 | --- | --- | --- | --- |
-| ee-gcc 2.9-991111-01 | compiles every C file | `decompme/compilers` release `ee-gcc2.9-991111-01.tar.xz` | GNU GPL (GCC) |
+| ee-gcc 2.9-991111-01 | compiles every C file but those of `sce/libgb18030/` | `decompme/compilers` release `ee-gcc2.9-991111-01.tar.xz` | GNU GPL (GCC) |
 | ee-as 2.9-991111 (bundled with that compiler) | assembles the game, libc, libm and libgcc | same archive | GNU GPL (binutils) |
-| SCE ee-as 2.10-ee-001003-1 (bundled with ee-gcc 2.96) | assembles the SDK archives under `sce/` | `decompme/compilers` release `ee-gcc2.96.tar.xz`; only its assembler runs | GNU GPL (binutils) |
+| SCE ee-as 2.10-ee-001003-1 (bundled with ee-gcc 2.96) | assembles the SDK archives under `sce/` | `decompme/compilers` release `ee-gcc2.96.tar.xz` | GNU GPL (binutils) |
+| SCE ee-gcc 2.96-ee-001003-1 | compiles `sce/libgb18030/` alone, a library only the `chn` target links (still on its own branch) | same archive | GNU GPL (GCC) |
 | GNU ld 2.10 with `tools/binutils-2.10-ee.patch` and `tools/binutils-2.10-dvp-ld.patch` | links `build/<slug>/ico.elf` | `ftp.gnu.org` `binutils-2.10.tar.gz` (sha256 pinned in `tools/setup.sh`) | GPL-2.0-or-later |
 | dvp-as with `tools/binutils-dvp-overlay-fill.patch` | assembles the VU1 microprograms | ps2dev `binutils-gdb`, branch `dvp-v2.45.1`, commit `3eb45ea3` | GPL-3.0-or-later |
 
@@ -262,7 +263,8 @@ libc, libm and libgcc from the compiler's install and every other library
 from Sony's SDK install, whose objects carry the later assembler's delay-slot
 filling (`tools/compile_c.sh`). The game compiles with `-g -G 8
 -fno-common`, Sony's libraries with `-G 0` and no `-g`, newlib and libgcc
-also with `-fno-builtin`. The first ld patch backports the R5900 machine type and the
+also with `-fno-builtin`. The one library built with the later compiler is
+`sce/libgb18030` (`docs/BUILDING.md`, section 4). The first ld patch backports the R5900 machine type and the
 DVP overlay sections from ps2dev's `binutils-2.14-PS2.patch`; the second
 places each VU overlay at address 0, the rule of the Cygnus linker shipped
 with the GPL ee-gcc 2.9-991111 sources. The licence notices are the tools'
