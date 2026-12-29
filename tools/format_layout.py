@@ -256,6 +256,11 @@ SELF_TEST = (
      "#ifdef VERSION_CN\n\nint c;\n\n#else\n\nint j;\n\n#endif\n\n#endif\n\n#else\n\nint p;\n\n#endif\nint z;\n",
      "#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN)\n#ifdef VERSION_KOR\nint k;\n#else\n"
      "#ifdef VERSION_CN\nint c;\n#else\nint j;\n#endif\n#endif\n#else\nint p;\n#endif\n\nint z;\n"),
+    # an eighth target's block beside the seventh's own, inside the arm the second shares with both
+    ("#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)\n\n#ifdef VERSION_CN\n\nint c;\n\n#else\n\n"
+     "#ifdef VERSION_CHN\n\nint m;\n\n#else\n\nint k;\n\n#endif\n\n#endif\n\n#else\n\nint j;\n\n#endif\nint z;\n",
+     "#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)\n#ifdef VERSION_CN\nint c;\n#else\n"
+     "#ifdef VERSION_CHN\nint m;\n#else\nint k;\n#endif\n#endif\n#else\nint j;\n#endif\n\nint z;\n"),
 )
 
 
