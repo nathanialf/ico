@@ -88,8 +88,8 @@ SECTIONS
     .DVP.overlay..unknvma.483563468.130.2 0 : { *(.DVP.overlay..unknvma.483563468.130.2) }
     .DVP.overlay..unknvma.483563468.455.3 0 : { *(.DVP.overlay..unknvma.483563468.455.3) }
     .DVP.overlay..0x0.30216547.11.0 0 : { *(.DVP.overlay..0x0.30216547.11.0) }
-    /* The empty section the font library's object brings
-     * (sce/libgb18030/fontlib_mdebug.s), not allocated. */
+    /* The empty section ee-gcc 2.96 opens each file with, not allocated: the
+     * font library's object (sce/libgb18030/fontlib.c) brings it. */
     .mdebug.eabi64 0x00732FA8 : { *(.mdebug.eabi64) }
 
     /* Sections the objects carry and the base ELF has none of. */

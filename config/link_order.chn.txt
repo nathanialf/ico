@@ -434,7 +434,6 @@ sce/libipu/libipu.c
 sce/libipu/ipuinit.c
 sce/libsndn2/sound.c
 sce/libgb18030/fontlib.c  # CHN only: the GB18030 ROM font reader and glyph cache
-sce/libgb18030/fontlib_mdebug.s  # scaffolding: the empty .mdebug.eabi64 the library's object brings
 sce/libm/math/sf_sin.c
 sce/libm/math/wf_acos.c
 sce/libm/math/wf_asin.c

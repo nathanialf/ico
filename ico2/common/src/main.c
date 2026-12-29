@@ -28,6 +28,7 @@
 #include "geometryManager.h"
 #include "libgraph.h"
 #include <stdlib.h>
+#include <fontlib.h>
 
 /* main.c's .data globals, each with an initialiser. systemStatus starts in NTSC mode (word 0)
    at a frame step of 2 (word 1). db is the GS double buffer (libgraph's
@@ -106,8 +107,6 @@ static void scheduler(void);
 /* motionOrientManager.h carries MotOriName and declares no movieFile */
 extern char movieFile[];
 int movie_abort_check(void);
-/* the font library's check that the console holds the Chinese font ROM */
-extern int fontRomCheck(void); /* derived name */
 
 /* the development build's Main also called debug_Menu, debug_SetBar and
    debug_SetBar2 and carried a frame-step block; the retail build compiled
@@ -320,6 +319,7 @@ static void boot(void)
     systemStatus[2] = 1;
     stage_no = 1;
     CheckPoint();
+    /* 0: neither a readable Chinese font ROM nor a TOOL console */
     if (fontRomCheck() == 0) {
         boot();
     }

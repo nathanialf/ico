@@ -7,11 +7,8 @@
 # `INCLUDE_ASM(stem);` at the function's place in the file, with the macro
 # from build/chn/stubs/include_asm.h, which gen_stub_s.py writes beside the
 # stubs. tools/check_dev_native.py refuses an INCLUDE_ASM whose stem has no
-# row here. The rows below are one object, sce/libgb18030/fontlib.c, the ROM
-# font library only this link has: its 68 functions, its .data and its .rodata,
-# one run each. Every other object is built from source. The object also brings
-# an empty .mdebug.eabi64, which no row can give: sce/libgb18030/fontlib_mdebug.s.
-# The names are derived; the disc names none of the library.
+# row here. The list has no rows, so the mechanism is idle, as it is on main:
+# every object of the mainland China link is built from source.
 #
 # Columns: <section> <name> <vma_lo> <vma_hi> <tu> [local] [align=N] [lines=N] [file=<stem>]
 #          [in=<file.c.inc>] [inline] [def]
@@ -58,74 +55,3 @@
 # back from main; --carve-all and --restore-all do every text row.
 # tools/object_check.py compares each object's .text with the base and a
 # TU's function order with the target's after a link.
-
-text   fontCacheHitGet      0x2768e8 0x2768f4 sce/libgb18030/fontlib.c
-text   fontCacheMissGet     0x2768f8 0x276904 sce/libgb18030/fontlib.c
-text   fontCacheCountClear  0x276908 0x27691c sce/libgb18030/fontlib.c
-text   fontRomCheck         0x276920 0x276a4c sce/libgb18030/fontlib.c
-text   fontFileOpen         0x276a50 0x276aac sce/libgb18030/fontlib.c
-text   fontFileClose        0x276ab0 0x276adc sce/libgb18030/fontlib.c
-text   fontOpenGB18030      0x276ae0 0x276b4c sce/libgb18030/fontlib.c
-text   fontOpenFNTHANCH     0x276b50 0x276bbc sce/libgb18030/fontlib.c
-text   fontCloseGB18030     0x276bc0 0x276bf0 sce/libgb18030/fontlib.c
-text   fontCloseFNTHANCH    0x276bf0 0x276c20 sce/libgb18030/fontlib.c
-text   fontCloseAny         0x276c20 0x276c60 sce/libgb18030/fontlib.c
-text   isRomverT            0x276c60 0x276da8 sce/libgb18030/fontlib.c
-text   fontCodeToIndex      0x276da8 0x276ea4 sce/libgb18030/fontlib.c
-text   fontLoadExpanded     0x276ea8 0x2770b4 sce/libgb18030/fontlib.c
-text   fontLoadRaw          0x2770b8 0x277224 sce/libgb18030/fontlib.c
-text   fontReadChars        0x277228 0x2773dc sce/libgb18030/fontlib.c
-text   fontReadRange        0x2773e0 0x277558 sce/libgb18030/fontlib.c
-text   fontClassCount       0x277558 0x2775b0 sce/libgb18030/fontlib.c
-text   fontCodeToClass      0x2775b0 0x277628 sce/libgb18030/fontlib.c
-text   fontRawSize          0x277628 0x277640 sce/libgb18030/fontlib.c
-text   fontFormatSize       0x277640 0x277678 sce/libgb18030/fontlib.c
-text   fontInit             0x277678 0x277758 sce/libgb18030/fontlib.c
-text   fontGetGlyph         0x277758 0x277c38 sce/libgb18030/fontlib.c
-text   fontFlagSet          0x277c38 0x277c48 sce/libgb18030/fontlib.c
-text   fontFlagClear        0x277c48 0x277c5c sce/libgb18030/fontlib.c
-text   fontCacheSize        0x277c60 0x277cb0 sce/libgb18030/fontlib.c
-text   fontCacheReset       0x277cb0 0x277d08 sce/libgb18030/fontlib.c
-text   fontCacheAdd         0x277d08 0x277e94 sce/libgb18030/fontlib.c
-text   gb4ToIndex           0x277e98 0x277f78 sce/libgb18030/fontlib.c
-text   gbk3ToIndex          0x277f78 0x277fd0 sce/libgb18030/fontlib.c
-text   gbk1ToIndex          0x277fd0 0x278058 sce/libgb18030/fontlib.c
-text   gbk2ToIndex          0x278058 0x2780f8 sce/libgb18030/fontlib.c
-text   asciiToIndex         0x2780f8 0x278100 sce/libgb18030/fontlib.c
-text   fontCodeToSlot       0x278100 0x2781e4 sce/libgb18030/fontlib.c
-text   fontPathGB18030      0x2781e8 0x2782a4 sce/libgb18030/fontlib.c
-text   fontPathFNTHANCH     0x2782a8 0x278364 sce/libgb18030/fontlib.c
-text   fontPathWipe         0x278368 0x2783a4 sce/libgb18030/fontlib.c
-text   fontConvert          0x2783a8 0x2783e4 sce/libgb18030/fontlib.c
-text   glyphExpand          0x2783e8 0x2789f8 sce/libgb18030/fontlib.c
-text   cacheInit            0x2789f8 0x278a0c sce/libgb18030/fontlib.c
-text   cacheFind            0x278a10 0x278a24 sce/libgb18030/fontlib.c
-text   cacheData            0x278a28 0x278a3c sce/libgb18030/fontlib.c
-text   cacheAdd             0x278a40 0x278a54 sce/libgb18030/fontlib.c
-text   cacheSize            0x278a58 0x278a68 sce/libgb18030/fontlib.c
-text   lruInit              0x278a68 0x278a90 sce/libgb18030/fontlib.c
-text   lruNilInit           0x278a90 0x278a9c sce/libgb18030/fontlib.c
-text   lruReset             0x278aa0 0x278ab8 sce/libgb18030/fontlib.c
-text   lruFind              0x278ab8 0x278b7c sce/libgb18030/fontlib.c
-text   lruData              0x278b80 0x278bd0 sce/libgb18030/fontlib.c
-text   lruAdd               0x278bd0 0x278d78 sce/libgb18030/fontlib.c
-text   rbDelete             0x278d78 0x278ecc sce/libgb18030/fontlib.c
-text   rbNodeSet            0x278ed0 0x278f78 sce/libgb18030/fontlib.c
-text   rbSuccessor          0x278f78 0x278ff8 sce/libgb18030/fontlib.c
-text   rbMinimum            0x278ff8 0x279034 sce/libgb18030/fontlib.c
-text   rbRotateLeft         0x279038 0x2790c4 sce/libgb18030/fontlib.c
-text   rbRotateRight        0x2790c8 0x279154 sce/libgb18030/fontlib.c
-text   rbInsertFixup        0x279158 0x2792b8 sce/libgb18030/fontlib.c
-text   rbDeleteFixup        0x2792b8 0x2794ac sce/libgb18030/fontlib.c
-text   lruOldest            0x2794b0 0x27955c sce/libgb18030/fontlib.c
-text   rbDepth              0x279560 0x27957c sce/libgb18030/fontlib.c
-text   rbDepthSub           0x279580 0x2795f8 sce/libgb18030/fontlib.c
-text   lruCount             0x2795f8 0x279600 sce/libgb18030/fontlib.c
-text   rbPrintSub           0x279600 0x2796f0 sce/libgb18030/fontlib.c
-text   rbPrint              0x2796f0 0x27970c sce/libgb18030/fontlib.c
-text   lruHead              0x279710 0x279718 sce/libgb18030/fontlib.c
-text   lruNodes             0x279718 0x279720 sce/libgb18030/fontlib.c
-text   lruDataTop           0x279720 0x279740 sce/libgb18030/fontlib.c
-text   lruNodeIndex         0x279740 0x279760 sce/libgb18030/fontlib.c
-data   fontData             0x54b110 0x54b148 sce/libgb18030/fontlib.c
-rodata fontRodata           0x634340 0x634540 sce/libgb18030/fontlib.c align=16
