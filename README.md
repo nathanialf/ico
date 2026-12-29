@@ -1,19 +1,21 @@
 # ico
 
 A source tree for the PlayStation 2 game **ICO** (Sony Computer Entertainment,
-2001) that rebuilds the boot ELF of five retail discs, the PAL one,
+2001) that rebuilds the boot ELF of six retail discs, the PAL one,
 SCES-50760 (`SCES_507.60`), the Japanese one, SCPS-11003 (`SCPS_110.03`;
 `SYSTEM.CNF` reads `VER = 1.02`, `VMODE = NTSC`), the Korean one,
 SCPS-56001 (`SCPS_560.01`; `VER = 1.00`, `VMODE = NTSC`), the Asian
 (Traditional Chinese) one, SCPS-55001 (`SCPS_550.01`; `VER = 1.02`,
-`VMODE = NTSC`), and the USA one,
+`VMODE = NTSC`), the mainland China one, SCCS-40005 (`SCCS_400.05`;
+`VER = 1.03`, `VMODE = NTSC`), and the USA one,
 SLUS-20218 (`SCUS_971.13`; `VER = 1.00`, `VMODE = NTSC`), of the August 6,
 2001 prototype disc (`SCUS_971.13`; `VER = 1.00`, `VMODE = NTSC`), and of
 the June 26, 2001 demo on the Official U.S. PlayStation Magazine demo disc 49
 (SCUS-97158; the demo's own ELF `CUS97113/SCPS_000.00`, which the disc's
 menu starts; `VER = 1.00`, `VMODE = NTSC`), with the toolchain the game was
 built with. `VERSION=pal`, `VERSION=jpn`, `VERSION=kor`, `VERSION=cn`,
-`VERSION=ntsc`, `VERSION=aug6` or `VERSION=jun26` picks the target. For each,
+`VERSION=chn`, `VERSION=ntsc`, `VERSION=aug6` or `VERSION=jun26` picks the
+target. For each,
 every byte the console loads is identical to the disc's (the ROM image SHA-1
 matches), and so is the ELF file itself (its SHA-1 matches the disc's).
 
@@ -21,12 +23,15 @@ The demo, the prototype and the USA, Japanese, Asian and Korean builds are
 earlier links of the same program as the PAL one: the demo's ELF carries the
 stamp `Jun 26 2001`, the others' debug menus' `DISC VER.` lines read `Aug  7
 2001`, `Aug 20 2001`, `Nov  2 2001` (`17:26:01` and `19:35:51`) and `Jan  9
-2002` (`debug.c`), PAL's `Jan 17 2002`; the Korean text is the Japanese one
-with 24 files changed, and the Asian text the Korean one with 15. One tree
-(`ico2/`, `sce/`) builds all seven: its base text is the PAL revision, and
+2002` (`debug.c`), PAL's `Jan 17 2002`. The mainland China build is the
+latest of all, `Oct 27 2003`. The Korean text is the Japanese one
+with 24 files changed, the Asian text the Korean one with 15, and the
+mainland China text the Korean one with 59 (nearly all of them in ids and
+counts) and a Chinese font library no other build has. One tree
+(`ico2/`, `sce/`) builds all eight: its base text is the PAL revision, and
 where another build differs the same file holds its lines inline in
-`VERSION_JPN`, `VERSION_KOR`, `VERSION_CN`, `VERSION_NTSC`, `VERSION_AUG6`
-and `VERSION_JUN26` blocks;
+`VERSION_JPN`, `VERSION_KOR`, `VERSION_CN`, `VERSION_CHN`, `VERSION_NTSC`,
+`VERSION_AUG6` and `VERSION_JUN26` blocks;
 [`docs/TARGETS.md`](docs/TARGETS.md) lists those differences and
 [`docs/BUILDING.md`](docs/BUILDING.md) explains the blocks.
 
@@ -46,8 +51,8 @@ and `VERSION_JUN26` blocks;
 **[Progress dashboard](https://nathanialf.github.io/ico/#pal)**: every
 section, directory, translation unit and function of each build compared with
 its base ELF. Each target's numbers on the site come from its own branch
-(`pal`, `jpn`, `kor`, `cn`, `ntsc`, `aug6`, `jun26`, and `chn` while it is in
-progress); the `docs/<slug>/` files here are `main`'s build record.
+(`pal`, `jpn`, `kor`, `cn`, `chn`, `ntsc`, `aug6` and `jun26`); the
+`docs/<slug>/` files here are `main`'s build record.
 
 > [!IMPORTANT]
 > This project is not affiliated with Sony Interactive Entertainment or Team
@@ -73,6 +78,9 @@ VERSION=kor ./build.sh
 # Asian (Traditional Chinese)
 cp "/path/to/Ico ASIA CHINESE.iso" baserom/Ico_CN.iso
 VERSION=cn ./build.sh
+# mainland China
+cp "/path/to/Ico (China).iso" baserom/Ico_CHN.iso
+VERSION=chn ./build.sh
 # USA
 cp "/path/to/Ico (USA).bin" baserom/Ico_USA.bin
 cp "/path/to/Ico (USA).cue" baserom/Ico_USA.cue
@@ -96,7 +104,7 @@ toolchain under `tools/cc/` is missing, extracts `baserom/<slug>/baseelf.elf`
 from the disc image when it is missing (`tools/extract_elf.sh`; for the
 Japanese, USA and prototype discs it first cooks the raw `.bin` into
 `baserom/Ico_JPN.iso`, `baserom/Ico_USA.iso` or `baserom/Ico_AUG6.iso` beside
-it, once; the PAL, Korean, Asian and demo images are plain ISOs, read directly; the
+it, once; the PAL, Korean, Asian, mainland China and demo images are plain ISOs, read directly; the
 demo disc's `SYSTEM.CNF` boots the magazine's menu, and the build reads the
 demo's own ELF, `CUS97113/SCPS_000.00`), then
 runs `tools/build.sh setup` (or `verify` when `build.ninja` already exists),
@@ -120,6 +128,8 @@ end.
 | kor | `baserom/kor/baseelf.rom` and `build/kor/ico.rom` (`objcopy -O binary`) | `f438c8f841a84837231d79cab0c761bfb211259b` |
 | cn | `baserom/cn/baseelf.elf` (the disc's `SCPS_550.01`) | `f3e784b6811af2de9570be5575d6db5962300bcd` |
 | cn | `baserom/cn/baseelf.rom` and `build/cn/ico.rom` (`objcopy -O binary`) | `d4b1294e86c063f2c34a86333eb5f2f2ed2de42a` |
+| chn | `baserom/chn/baseelf.elf` (the disc's `SCCS_400.05`) | `0cf2d6c47dde1240537b4590b3112f34a6aaed99` |
+| chn | `baserom/chn/baseelf.rom` and `build/chn/ico.rom` (`objcopy -O binary`) | `383b2c4af38b3006b8d9f76d94bed77ad839b172` |
 | ntsc | `baserom/ntsc/baseelf.elf` (the disc's `SCUS_971.13`) | `a4d8fc1948fb2da2395f3863a94a3b93de55de14` |
 | ntsc | `baserom/ntsc/baseelf.rom` and `build/ntsc/ico.rom` (`objcopy -O binary`) | `fbf50c75cd5911273511c4f9af90503ff8423582` |
 | aug6 | `baserom/aug6/baseelf.elf` (the prototype disc's `SCUS_971.13`) | `5d169c281756a8bde712704fa0cb9eb984693cd6` |
@@ -144,13 +154,13 @@ target its own line. The overlay contents are not code: each section
 is one byte repeated over the program's size, a byte the DVP assembler never
 set, so the five constant-address overlays (`.DVP.overlay..0x0.*`, one per
 program) carry whatever the assembler's heap held. On PAL's build machine and
-the Korean and Asian ones it was zero; the JPN, USA, Aug-6-2001 and Jun-26-2001
+the Korean, Asian and mainland China ones it was zero; the JPN, USA, Aug-6-2001 and Jun-26-2001
 discs carry 0x6E there, and every disc
 leaves the seven continuation overlays (`..unknvma.*`) zero.
 `tools/binutils-dvp-overlay-fill.patch` makes dvp-as write the byte
 explicitly (`--overlay-fill=N` for the five, 0 for the rest), taken from an
 `overlay-fill=N` token on the `.dsm` lines of the target's link order (none on
-pal's, kor's or cn's, `overlay-fill=110` on each of jpn's, ntsc's, aug6's and jun26's), so the build no longer depends on
+pal's, kor's, cn's or chn's, `overlay-fill=110` on each of jpn's, ntsc's, aug6's and jun26's), so the build no longer depends on
 the host's heap: with the unpatched assembler, a host that sets
 `MALLOC_PERTURB_` (145 gives 0x6E) fails PAL's whole-file SHA-1.
 `tools/check_elf.py --full-diff` prints the whole-file comparison.
@@ -160,7 +170,7 @@ the host's heap: with the unpatched assembler, a host that sets
 There is one badge per section of the base ELF, in link order.
 `tools/check_elf.py --progress` (`tools/build.sh progress`) rewrites them,
 `docs/<slug>/PROGRESS.md` ([pal](docs/pal/PROGRESS.md),
-[jpn](docs/jpn/PROGRESS.md), [kor](docs/kor/PROGRESS.md), [cn](docs/cn/PROGRESS.md), [ntsc](docs/ntsc/PROGRESS.md), [aug6](docs/aug6/PROGRESS.md), [jun26](docs/jun26/PROGRESS.md)) and the dashboard's `docs/<slug>/progress.json`
+[jpn](docs/jpn/PROGRESS.md), [kor](docs/kor/PROGRESS.md), [cn](docs/cn/PROGRESS.md), [chn](docs/chn/PROGRESS.md), [ntsc](docs/ntsc/PROGRESS.md), [aug6](docs/aug6/PROGRESS.md), [jun26](docs/jun26/PROGRESS.md)) and the dashboard's `docs/<slug>/progress.json`
 from the built ELF and its link map; `tools/build.sh progress-all` does it
 for every configured target.
 
@@ -180,7 +190,7 @@ Each disc's link includes 70 members of the game's own archive,
 three runs it does not list; the build generates 72 of those data-only runs
 for each disc (`config/data_members.<slug>.txt`), because `enemy-def` is
 committed source (below).
-The Japanese, Korean, Asian and USA discs ship no map, the prototype disc's map
+The Japanese, Korean, Asian, mainland China and USA discs ship no map, the prototype disc's map
 is PAL's and the demo's directory ships none, so each run's place in an ELF
 was found from
 the code that reads it, and each member keeps PAL's name by member order (the
@@ -220,7 +230,8 @@ sce/<archive>/              Sony's runtime libraries (libkernl, libgraph,
                             libdma, libpad, libmc, libcdvd, libmpeg, libipu,
                             libpkt, libscf, libsndn2, libvu0) and the
                             compiler's newlib libc and libm and libgcc, plus
-                            crt0.s
+                            crt0.s; and libgb18030 (a derived name), the
+                            Chinese font library only the chn target links
 config/                     per target <slug>: link_order.<slug>.txt (every
                             object in link order), link.<slug>.ld (the linker
                             script), data_members.<slug>.txt (the data-only
@@ -255,7 +266,7 @@ from a Sony SDK.
 | ee-gcc 2.9-991111-01 | compiles every C file but those of `sce/libgb18030/` | `decompme/compilers` release `ee-gcc2.9-991111-01.tar.xz` | GNU GPL (GCC) |
 | ee-as 2.9-991111 (bundled with that compiler) | assembles the game, libc, libm and libgcc | same archive | GNU GPL (binutils) |
 | SCE ee-as 2.10-ee-001003-1 (bundled with ee-gcc 2.96) | assembles the SDK archives under `sce/` | `decompme/compilers` release `ee-gcc2.96.tar.xz` | GNU GPL (binutils) |
-| SCE ee-gcc 2.96-ee-001003-1 | compiles `sce/libgb18030/` alone, a library only the `chn` target links (still on its own branch) | same archive | GNU GPL (GCC) |
+| SCE ee-gcc 2.96-ee-001003-1 | compiles `sce/libgb18030/` alone, a library only the `chn` target links | same archive | GNU GPL (GCC) |
 | GNU ld 2.10 with `tools/binutils-2.10-ee.patch` and `tools/binutils-2.10-dvp-ld.patch` | links `build/<slug>/ico.elf` | `ftp.gnu.org` `binutils-2.10.tar.gz` (sha256 pinned in `tools/setup.sh`) | GPL-2.0-or-later |
 | dvp-as with `tools/binutils-dvp-overlay-fill.patch` | assembles the VU1 microprograms | ps2dev `binutils-gdb`, branch `dvp-v2.45.1`, commit `3eb45ea3` | GPL-3.0-or-later |
 
@@ -274,7 +285,7 @@ The host's `mips-linux-gnu-objcopy` writes `build/<slug>/ico.rom`.
 
 ## Targets and branches
 
-A target is a slug: `pal`, `jpn`, `kor`, `cn` (Asian retail), `ntsc` (USA retail), `aug6` (the
+A target is a slug: `pal`, `jpn`, `kor`, `cn` (Asian retail), `chn` (mainland China retail), `ntsc` (USA retail), `aug6` (the
 August 6, 2001 prototype) or `jun26` (the June 26, 2001 demo).
 A tree builds the targets that have a `config/link_order.<slug>.txt`; the
 target is chosen by `VERSION=<slug>`. Each target has its own
@@ -284,23 +295,22 @@ target is chosen by `VERSION=<slug>`. Each target has its own
 
 | branch | targets | |
 | --- | --- | --- |
-| `main` | `pal` (PAL retail, SCES-50760, `SCES_507.60`), `jpn` (Japanese retail, SCPS-11003, `SCPS_110.03`), `kor` (Korean retail, SCPS-56001, `SCPS_560.01`), `cn` (Asian retail, SCPS-55001, `SCPS_550.01`), `ntsc` (USA retail, SLUS-20218, `SCUS_971.13`), `aug6` (the August 6, 2001 prototype, `SCUS_971.13`) and `jun26` (the June 26, 2001 demo, SCUS-97158, `CUS97113/SCPS_000.00`) | this document; all seven gate here |
+| `main` | `pal` (PAL retail, SCES-50760, `SCES_507.60`), `jpn` (Japanese retail, SCPS-11003, `SCPS_110.03`), `kor` (Korean retail, SCPS-56001, `SCPS_560.01`), `cn` (Asian retail, SCPS-55001, `SCPS_550.01`), `chn` (mainland China retail, SCCS-40005, `SCCS_400.05`), `ntsc` (USA retail, SLUS-20218, `SCUS_971.13`), `aug6` (the August 6, 2001 prototype, `SCUS_971.13`) and `jun26` (the June 26, 2001 demo, SCUS-97158, `CUS97113/SCPS_000.00`) | this document; all eight gate here |
 | `pal` | `pal` | the single-target PAL tree as it was at `738b77d1f`, frozen, but for hotfixes and main's shared layer; current release `pal-v1.0.5` (`d7d8db6da`) |
 | `jpn` | `jpn` | the single-target Japanese tree as it was at `4506374a6`, frozen, but for hotfixes and main's shared layer; current release `jpn-v1.0.3` (`346523c6c`) |
 | `kor` | `kor` | the single-target Korean tree as it was at `b65c0fcf4` (`kor-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `kor-v1.0.2` (`02f2fa99b`) |
 | `cn` | `cn` | the single-target Asian tree as it was at `c54f8b607` (`cn-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `cn-v1.0.1` (`8fc4618e1`) |
-| `chn` | `chn` (mainland China retail, SCCS-40005, `SCCS_400.05`) | the campaign branch for the mainland China retail disc: a single-target tree, not released, until it joins `main` |
+| `chn` | `chn` | the single-target mainland China tree as it was at `2e141fa4d`, frozen, but for hotfixes and main's shared layer |
 | `ntsc` | `ntsc` | the single-target USA tree as it was at `8c99cc75a` (`ntsc-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `ntsc-v1.0.2` (`4efc38828`) |
 | `aug6` | `aug6` | the single-target prototype tree as it was at `c8e730628` (`aug6-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `aug6-v1.0.2` (`33e69cd35`) |
 | `jun26` | `jun26` | the single-target demo tree as it was at `230819536` (`jun26-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `jun26-v1.0.2` (`5e83f0685`) |
 
-`pal`, `jpn`, `kor`, `cn`, `ntsc`, `aug6` and `jun26` are history: new work lands
+`pal`, `jpn`, `kor`, `cn`, `chn`, `ntsc`, `aug6` and `jun26` are history: new work lands
 on `main`, and a fix to one of their targets is ported to its branch as a
 hotfix release. No branch is merged into `main` (nor `main` into one); each
 carries the shared build layer, file for file (`tools/`, `build.sh`,
 `.github/` and `docs/index.html`, which `tools/check_shared_layer.sh` checks
-against `main`). `chn` is not yet a target of `main`, which builds the seven
-above; it joins by the recipe in [`docs/BUILDING.md`](docs/BUILDING.md).
+against `main`).
 
 ## PC port
 

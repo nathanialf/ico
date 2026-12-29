@@ -39,7 +39,8 @@ git merge upstream/main
 
 Conflicts in `ico2/` are resolved in favour of keeping the port's host
 changes while taking the upstream names, types and fixes. Only `main` is
-merged; the `ntsc` and `aug6` branches are not part of the port.
+merged; the frozen single-target branches (`pal`, `jpn`, `kor`, `cn`, `chn`,
+`ntsc`, `aug6` and `jun26`) are not part of the port.
 
 ## Byte matching
 

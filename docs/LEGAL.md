@@ -35,7 +35,8 @@ respective owners.
 - The ICO disc image (`.bin`, `.iso`, `.cue` or any other form), in whole or
   in part.
 - The boot ELF of any revision (`SCES_507.60`, `SCPS_110.03`,
-  `SCUS_971.13`, the prototypes), or any part of it.
+  `SCPS_560.01`, `SCPS_550.01`, `SCCS_400.05`, `SCUS_971.13`, the
+  prototypes), or any part of it.
 - Audio, images, textures, models, text or other assets from the disc.
 - The game's data tables (next section).
 - Symbol tables, map files or other identifier tables, and any debug string,
@@ -55,7 +56,7 @@ suspect a file in this repository breaks these rules, open an issue tagged
 
 Each disc's link includes 70 members of the game's archive `ico2000.a` that
 have data sections and no code (MAIN.MAP of the PAL disc; the Japanese,
-Korean, Asian, prototype and demo links have the same set, the USA link all
+Korean, Asian, mainland China, prototype and demo links have the same set, the USA link all
 but the hint table and the subtitle file names), plus three data runs
 MAIN.MAP does not list (none of which the prototype's or the demo's link has);
 `config/data_members.<slug>.txt` lists them all for each target except
@@ -239,6 +240,27 @@ tracked sources; nothing of the code is read from the disc.
 `tools/extract_elf.sh` copies `SYSTEM.CNF` into gitignored `baserom/cn/`.
 The disc's other files (its data archive `DFDATAS/DATA.DF`, the IOP modules
 and `IOPRP224.IMG`) are never read by the build and never committed.
+
+## Mainland China retail disc (`chn`)
+
+The mainland China retail disc (`SCCS-40005`, boot ELF `SCCS_400.05`,
+`SYSTEM.CNF` `VER = 1.03`) ships no linker map, listing or address table next
+to its boot ELF either. Its names are the Korean build's, carried to this ELF
+by the same instruction-stream correlation against the Korean build: of the
+5727 functions the census pairs, 5483 have equal bodies, and nearly all the
+others differ only in ids and counts that follow the tables' new rows. Every
+one of them compiles to this ELF's bytes at the address the link gives it.
+The font library, `sce/libgb18030/`, pairs with no function of any other
+build: its source was written from this ELF's code, and its names are
+derived. No name or address comes from any file of the disc other than the
+user's own ELF: every address in `config/*.chn.*` was found in it.
+
+Of the user's disc the build reads `SYSTEM.CNF`, to find the boot file, and
+`SCCS_400.05`: it checks the ELF's SHA-1 and generates the 72 data-only
+members from it (above). Every function, the five VU1 microprograms, Sony's
+libraries and the font library are compiled or assembled from the tracked
+sources; nothing of the code is read from the disc.
+`tools/extract_elf.sh` copies `SYSTEM.CNF` into gitignored `baserom/chn/`.
 
 ## USA retail disc (`ntsc`)
 

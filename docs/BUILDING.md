@@ -36,6 +36,8 @@ one revision of its disc:
 - `cn`: the Asian (Traditional Chinese) disc, SCPS-55001, as the plain
   2048-byte-sector ISO a DVD dump writes (no `.cue`). The revision is
   `VER = 1.02`.
+- `chn`: the mainland China disc, SCCS-40005, as the plain 2048-byte-sector
+  ISO a DVD dump writes (no `.cue`). The revision is `VER = 1.03`.
 - `ntsc`: the USA disc, SLUS-20218, as the raw `.bin` a dump writes and its
   `.cue` (MODE2/2352, read as the Japanese one is). The revision is
   `VER = 1.00`.
@@ -59,6 +61,8 @@ one revision of its disc:
 | kor | `baserom/kor/baseelf.rom`, its `objcopy -O binary --gap-fill=0x00` view | `f438c8f841a84837231d79cab0c761bfb211259b` |
 | cn | `baserom/cn/baseelf.elf`, the disc's `SCPS_550.01` | `f3e784b6811af2de9570be5575d6db5962300bcd` |
 | cn | `baserom/cn/baseelf.rom`, its `objcopy -O binary --gap-fill=0x00` view | `d4b1294e86c063f2c34a86333eb5f2f2ed2de42a` |
+| chn | `baserom/chn/baseelf.elf`, the disc's `SCCS_400.05` | `0cf2d6c47dde1240537b4590b3112f34a6aaed99` |
+| chn | `baserom/chn/baseelf.rom`, its `objcopy -O binary --gap-fill=0x00` view | `383b2c4af38b3006b8d9f76d94bed77ad839b172` |
 | ntsc | `baserom/ntsc/baseelf.elf`, the disc's `SCUS_971.13` | `a4d8fc1948fb2da2395f3863a94a3b93de55de14` |
 | ntsc | `baserom/ntsc/baseelf.rom`, its `objcopy -O binary --gap-fill=0x00` view | `fbf50c75cd5911273511c4f9af90503ff8423582` |
 | aug6 | `baserom/aug6/baseelf.elf`, the prototype disc's `SCUS_971.13` | `5d169c281756a8bde712704fa0cb9eb984693cd6` |
@@ -75,6 +79,7 @@ cp "/path/to/Ico (Japan).bin" baserom/Ico_JPN.bin
 cp "/path/to/Ico (Japan).cue" baserom/Ico_JPN.cue
 cp "/path/to/Ico (Korea).iso" baserom/Ico_KOR.iso
 cp "/path/to/Ico ASIA CHINESE.iso" baserom/Ico_CN.iso
+cp "/path/to/Ico (China).iso" baserom/Ico_CHN.iso
 cp "/path/to/Ico (USA).bin" baserom/Ico_USA.bin
 cp "/path/to/Ico (USA).cue" baserom/Ico_USA.cue
 cp "/path/to/Ico (prototype).bin" baserom/Ico_AUG6.bin
@@ -84,6 +89,7 @@ VERSION=pal ./build.sh
 VERSION=jpn ./build.sh
 VERSION=kor ./build.sh
 VERSION=cn ./build.sh
+VERSION=chn ./build.sh
 VERSION=ntsc ./build.sh
 VERSION=aug6 ./build.sh
 VERSION=jun26 ./build.sh
@@ -101,7 +107,7 @@ the toolchain already installed and `baserom/<slug>/` already extracted,
 `rm -rf build build.ninja && tools/build.sh setup && .venv/bin/ninja` took
 22 s and 39 s in two runs for `pal` and
 `tools/build.sh clean && tools/build.sh setup && .venv/bin/ninja` took 51 s
-and 47 s in two runs for `jpn`, 31 s and 30 s for `kor`, 30 s and 30 s for `cn`, 40 s and 41 s for
+and 47 s in two runs for `jpn`, 31 s and 30 s for `kor`, 30 s and 30 s for `cn`, 41 s and 40 s for `chn`, 40 s and 41 s for
 `ntsc`, 32 s and 32 s for `aug6` and 44 s and 45 s for `jun26`; each ended with
 `check_elf: gate PASS`. A
 fresh clone of the public repository, with the toolchain downloads of
@@ -164,15 +170,15 @@ dvp-as sizes each `.DVP.overlay.*` section as one byte repeated over the
 program's length and never writes that byte (`create_vuoverlay_section` in
 `gas/config/tc-dvp.c` drops the pointer `frag_var` returns), so the section
 carries whatever the assembler's heap held. The five constant-address
-overlays, one per program, are zero on the PAL, Korean and Asian discs and
-0x6E on the JPN, USA, Aug-6-2001 and Jun-26-2001 discs; the seven
-continuation overlays are zero on all seven.
+overlays, one per program, are zero on the PAL, Korean, Asian and mainland
+China discs and 0x6E on the JPN, USA, Aug-6-2001 and Jun-26-2001 discs; the
+seven continuation overlays are zero on all eight.
 Assembling with `MALLOC_PERTURB_=145` (glibc then fills new memory with 0x6E)
 reproduces the second pattern in all twelve. The patch writes the byte
 explicitly: `--overlay-fill=N` (0 to 255, default 0) for an overlay whose VU
 address is a constant, 0 for the others. `tools/gen_ninja.py` passes the
 option only when a `.dsm` line of the link order carries an `overlay-fill=N`
-token; PAL's, the Korean and the Asian ones carry none, so their command lines also work
+token; PAL's, the Korean, the Asian and the mainland China ones carry none, so their command lines also work
 with an unpatched dvp-as. The five `.dsm` lines of `config/link_order.jpn.txt`,
 of `config/link_order.ntsc.txt`, of `config/link_order.aug6.txt` and of
 `config/link_order.jun26.txt` carry `overlay-fill=110` (0x6E), so the
@@ -210,6 +216,7 @@ gitignored.
 | jpn | `Ico_JPN.bin` and `Ico_JPN.cue` | `SCPS_110.03` | `SYSTEM.CNF` (the Japanese disc ships no map or listing) |
 | kor | `Ico_KOR.iso` | `SCPS_560.01` | `SYSTEM.CNF` (the Korean disc ships no map or listing) |
 | cn | `Ico_CN.iso` | `SCPS_550.01` | `SYSTEM.CNF` (the Asian disc ships no map or listing) |
+| chn | `Ico_CHN.iso` | `SCCS_400.05` | `SYSTEM.CNF` (the mainland China disc ships no map or listing) |
 | ntsc | `Ico_USA.bin` and `Ico_USA.cue` | `SCUS_971.13` | `SYSTEM.CNF` (the USA disc ships no map or listing) |
 | aug6 | `Ico_AUG6.bin` and `Ico_AUG6.cue` | `SCUS_971.13` | `MAIN.MAP` (the PAL disc's file, describing PAL's link), `TRFILE.TXT`, `SYSTEM.CNF` (reference material, `docs/LEGAL.md`; the prototype disc ships no listing) |
 | jun26 | `Ico_JUN26.iso` | `CUS97113/SCPS_000.00` (the disc's `SYSTEM.CNF` boots the menu, `SCUS_971.58`) | `SYSTEM.CNF` (the demo's directory ships no map or listing) |
@@ -232,9 +239,9 @@ from these inputs:
 
 - `config/link_order.<slug>.txt`: every object of the link in the retail
   link's order, one source per line, with the data-only members as `data:`
-  lines. The Japanese, Korean, Asian and USA discs have no map, the prototype
+  lines. The Japanese, Korean, Asian, mainland China and USA discs have no map, the prototype
   disc's map is PAL's and the demo's directory ships none, so `jpn`'s,
-  `kor`'s, `cn`'s, `ntsc`'s, `aug6`'s and `jun26`'s orders are PAL's carried over by
+  `kor`'s, `cn`'s, `chn`'s, `ntsc`'s, `aug6`'s and `jun26`'s orders are PAL's carried over by
   the function census, and each line that departs from it says why.
   `tools/gen_ninja.py` runs `tools/check_targets.py` first (below)
   and fails if a source is missing from every configured target's order.
@@ -266,8 +273,7 @@ are required first, and the command fails naming any that is missing; then
   `-G 0 -fno-builtin`) and the target's `-DVERSION_<SLUG>` and `LN` (below),
   then the assembler of its archive. One archive takes another compiler:
   `sce/libgb18030` (derived name), the Chinese ROM font library that only the
-  `chn` target links (mainland China disc SCCS-40005; the target is still on
-  its own branch), compiles with SCE's ee-gcc 2.96-ee-001003-1 under the SDK
+  `chn` target links (mainland China disc SCCS-40005), compiles with SCE's ee-gcc 2.96-ee-001003-1 under the SDK
   archives' flags and assembler. Its functions save registers in 8-byte slots,
   which 2.9-991111 cannot emit for the 5900 under any option, and the `chn`
   ELF carries the empty `.mdebug.eabi64` section that 2.96 puts in its objects
@@ -387,7 +393,9 @@ are required first, and the command fails naming any that is missing; then
   functions the target emits earlier;
 - links with ld 2.10 and `config/link.<slug>.ld`, once to `build/<slug>/ico.syms.elf`
   (symbols kept, with the map `build/<slug>/ico.<slug>.map`) and once stripped to
-  `build/<slug>/ico.elf`, as the base is;
+  `build/<slug>/ico.elf`, as the base is. `config/link.chn.ld` lists the twelve
+  overlay sections and, after them, the font library's empty
+  `.mdebug.eabi64`, so that ELF's section headers are in its disc's order;
 - writes `build/<slug>/ico.rom` with `objcopy -O binary`;
 - runs `tools/check_elf.py --gate`: every allocated section of
   `build/<slug>/ico.elf` must hold the base ELF's bytes at the base's addresses,
@@ -576,8 +584,46 @@ targets passes the column limit, so it names the two it leaves out: `#if
 !defined(VERSION_PAL) && !defined(VERSION_JUN26)` holds the lines every
 build but PAL and the demo shares, `#if !defined(VERSION_PAL) &&
 !defined(VERSION_NTSC)` the Japanese lines the prototype and the demo have,
-and the two PAL-only blocks that name JPN, KOR and JUN26 hold an `#ifndef
-VERSION_CN` inside.
+and the two PAL-only blocks that name JPN, KOR and JUN26 hold an `#if
+!defined(VERSION_CN) && !defined(VERSION_CHN)` inside.
+
+The mainland China retail build's text is the Korean branch's too, with 59
+files changed, nearly all in ids and counts, and the font library added: its
+tables have a warning sign's row and three empty model rows more than the
+Korean ones, so the layout, property and model ids after them move. Its name stands beside KOR's in every
+version condition (`#if defined(VERSION_JPN) || defined(VERSION_KOR) ||
+defined(VERSION_CN) || defined(VERSION_CHN)`, `#if defined(VERSION_KOR) ||
+defined(VERSION_CHN)` where the Asian build takes the Japanese arm, `&&
+!defined(VERSION_CHN)` after `!defined(VERSION_CN)`), and its own lines sit
+in `#ifdef VERSION_CHN` blocks inside that arm:
+
+```c
+#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)
+#if defined(VERSION_KOR) || defined(VERSION_CHN)
+#ifdef VERSION_CHN
+        case 15:
+#else
+        case 8:
+#endif
+#else
+        case 14:
+#endif
+#else
+        case 44:
+#endif
+```
+
+(`layout_action.c`'s `la_vibe_select`; the Asian build has the Japanese 14).
+Where the Korean arm holds an `#ifdef VERSION_CN` block, the `#ifdef
+VERSION_CHN` one nests in its `#else`. The one file where the build has the
+Japanese lines and not the Korean ones is `itou_boss.c`, whose three `#if
+defined(VERSION_KOR) || defined(VERSION_CN)` blocks do not name it. The
+four-name condition is 95 columns long, so where a fifth name would join it
+the condition names the three targets it leaves out: `#if
+!defined(VERSION_PAL) && !defined(VERSION_NTSC) && !defined(VERSION_JUN26)`
+for the Japanese lines the prototype has, `#if defined(VERSION_PAL) ||
+defined(VERSION_AUG6) || defined(VERSION_JUN26)` for PAL's lines that those
+four builds and the USA one lack.
 
 The three-way sites nest rather than take `#elif` arms because clang-format
 formats each arm count of a nesting level in a pass of its own: with a third
@@ -590,40 +636,43 @@ read them; they suit a file whose other blocks keep their braces whole.
 
 `tools/compile_c.sh` defines `VERSION_<SLUG>` for the target it compiles
 (`-DVERSION_PAL`, `-DVERSION_JPN`, `-DVERSION_KOR`, `-DVERSION_CN`,
-`-DVERSION_NTSC`, `-DVERSION_AUG6`, `-DVERSION_JUN26`), and `tools/gen_ninja.py`'s `vucpp`
+`-DVERSION_CHN`, `-DVERSION_NTSC`, `-DVERSION_AUG6`, `-DVERSION_JUN26`), and `tools/gen_ninja.py`'s `vucpp`
 rule defines the same for the VU program text. A block covers whole
 statements, and where most of a function or declaration differs the block
 holds each target's whole definition rather than interleaving them line by
 line. A comment that differs only in a value names every target's
-(`0x194 bytes (JPN, KOR and CN 0x190)`). The `.dsm` files are not preprocessed
+(`0x194 bytes (JPN, KOR, CN and CHN 0x190)`). The `.dsm` files are not preprocessed
 and have no blocks; their header comments name every target's addresses.
 The `.vsm` program texts are preprocessed with the target defined and hold
 blocks only where every target's overlay boundaries stay at their lines
 (above).
 Every object is built from its row's path
 (`build/jpn/ico2/script/src/st02a.o`), and the link order's rows name the
-same files for every target; `sce/libscf/libscf.c` is compiled only for PAL,
-whose link order alone lists it.
+same files for every target; `sce/libscf/libscf.c` is compiled only for PAL
+and `sce/libgb18030/fontlib.c` only for CHN, whose link orders alone list them.
 
 **Line numbers.** The original build passed `__LINE__` to its debug
 allocators and asserts, so those lines are part of each build's data, and
 they differ between builds. The repository's lines are not the original
 files' lines, so such a call spells the number, and `LN(pal, jpn, kor, ntsc,
-aug6, jun26, cn)` picks the target's: `iosMallocDebug(ios_partition_seki, asize,
-"src/FileManager.c", LN(349, 331, 331, 312, 312, 306, 331))`. `tools/compile_c.sh`
+aug6, jun26, cn, chn)` picks the target's: `iosMallocDebug(ios_partition_seki, asize,
+"src/FileManager.c", LN(349, 331, 331, 312, 312, 306, 331, 331))`. `tools/compile_c.sh`
 defines `LN` with `VERSION_<SLUG>`; `ico2/ito/include/mv_defs.h`'s
 `alloc_zeroed` is the header case (lines 43 and 44 on PAL, 42 and 43 on JPN,
-KOR, NTSC, AUG6, JUN26 and CN). The Korean build has the Japanese numbers except
+KOR, NTSC, AUG6, JUN26, CN and CHN). The Korean build has the Japanese numbers except
 in `cdvd.c` and `pad.c`, which have PAL's, and `jimaku.c`'s assertion, 658.
 The Asian build has the Korean numbers (1263 sites) except in `pad.c`, which
-has the Japanese ones (18).
+has the Japanese ones (18). The mainland China build has the Korean numbers at
+every site (1281).
 The USA build's, the prototype's and the demo's numbers are their own at
 every site they compile, and PAL's stands as the argument at a site in an
 arm a target does not compile. A site whose line the earlier builds share
 spells one literal (`debug_assert(__FILE__, 598)`) until a target's differs:
 456 such sites took `LN(n, n, n, n, m)` at the prototype's join and 154 more
 `LN(n, n, n, n, n, m)` at the demo's; at the Asian build's join every site
-took its seventh argument and none spelled one literal. `flag.c`'s `InitFlagGeo` passed
+took its seventh argument and none spelled one literal, and at the mainland
+China build's each took its eighth. `debug_openLog`'s assertion, disabled in every
+build, keeps `__LINE__`: it leaves no line in any ELF. `flag.c`'s `InitFlagGeo` passed
 `__LINE__` in the original, so it spells each line too (PAL 87, 95, 102,
 132, 145 and 172; the USA build, the prototype and the demo 31, 39, 46, 65
 and 77), the macro `FLAG_ALLOC_NODES` taking the caller's line as its third
@@ -656,7 +705,7 @@ adding a source needs `tools/build.sh regen`, and editing a header needs
 `tools/build.sh clean`.
 
 **Joining a later target.** Every target is on `main`; `kor`, `ntsc`,
-`aug6`, `jun26` and `cn` joined by these steps, which a further target would
+`aug6`, `jun26`, `cn` and `chn` joined by these steps, which a further target would
 follow.
 
 1. Copy the branch's `config/*.<slug>.*` files and its
@@ -670,7 +719,8 @@ follow.
    has that target's lines, and keeps its own lines in `#ifdef
    VERSION_<SLUG>` blocks nested inside them (`cn`, seeded from `kor`, is
    named beside KOR, and takes the Japanese arm where the Korean build has
-   lines of its own and the Asian one has the Japanese); a branch seeded from PAL's
+   lines of its own and the Asian one has the Japanese; `chn`, seeded from `kor`
+   too, is named beside it everywhere but in `itou_boss.c`); a branch seeded from PAL's
    tree (`ntsc`) puts its lines in `#ifdef VERSION_<SLUG>` blocks against
    PAL's, nested in the PAL arm where a Japanese block already stands, and
    names itself in a Japanese condition where it has those lines. A branch
@@ -686,7 +736,7 @@ follow.
    `#line LN(...) ""` before it gives the target its line (`jun26`'s mesh,
    normal_c and normal_l).
 3. Add the target to `VERSION_DEFS` in `tools/compile_c.sh`, give `LN` its
-   argument there (`LN(pal, jpn, kor, ntsc, aug6, jun26, cn, <slug>)`), and add the
+   argument there (`LN(pal, jpn, kor, ntsc, aug6, jun26, cn, chn, <slug>)`), and add the
    target's number to every `LN(...)` call: its own where it compiles the
    line, the base target's where it does not. A site that still passes
    `__LINE__` (`flag.c` did) or spells one literal for every target spells
@@ -734,12 +784,12 @@ The dashboard is `docs/index.html`, which reads each target's `progress.json`.
 On a push that changes `docs/index.html`, a `docs/<slug>/progress.json` or
 `docs/<slug>/PROGRESS.md`, the workflow or its script, `.github/workflows/pages.yml` runs
 `.github/scripts/build_pages_site.sh`, which assembles one site and deploys
-it to GitHub Pages. A push to any of `main`, `pal`, `jpn`, `kor`, `cn`,
+it to GitHub Pages. A push to any of `main`, `pal`, `jpn`, `kor`, `cn`, `chn`,
 `ntsc`, `aug6` and `jun26` deploys, and every deploy assembles the whole site. The
 page is `main`'s `docs/index.html` (read from `origin/main` on the other
 branches). Every target's `progress.json` and `PROGRESS.md` come from that
-target's own branch: `pal`, `jpn`, `kor`, `cn`, `ntsc`, `aug6` and `jun26`, all
-frozen, supply `docs/pal/`, `docs/jpn/`, `docs/kor/`, `docs/cn/`, `docs/ntsc/`,
+target's own branch: `pal`, `jpn`, `kor`, `cn`, `chn`, `ntsc`, `aug6` and `jun26`, all
+frozen, supply `docs/pal/`, `docs/jpn/`, `docs/kor/`, `docs/cn/`, `docs/chn/`, `docs/ntsc/`,
 `docs/aug6/` and `docs/jun26/`. `main`'s `docs/<slug>/` stay
 as the combined build's progress record and are never published. Each tab's
 repo and `PROGRESS.md` links point at its branch.
@@ -778,4 +828,4 @@ gate after formatting.
 
 Any PS2 emulator can run `build/<slug>/ico.elf` as a sanity check, with
 `baserom/Ico_PAL.iso` (or, for `jpn`, the cooked `baserom/Ico_JPN.iso`, or the
-`.bin` and `.cue`; for `kor`, `baserom/Ico_KOR.iso`) as the disc for the game's data files.
+`.bin` and `.cue`; for `kor`, `baserom/Ico_KOR.iso`; for `chn`, `baserom/Ico_CHN.iso`) as the disc for the game's data files.
