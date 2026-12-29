@@ -221,6 +221,17 @@ SELF_TEST = (
     ("#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_NTSC)\n#endif", 0),
     ("#if !defined(VERSION_PAL) && !defined(VERSION_JUN26)\n#else\n#endif", 0),
     ("#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_JUN26)\n#ifndef VERSION_CN\n#endif\n#endif", 0),
+    # an eighth target: named beside the second and the seventh, nested inside that arm beside
+    # the seventh's own block or in the arm the second and it share, excluded beside them, named
+    # by the complement (three names left out) where five would pass the column limit, or
+    # excluded with the seventh inside a three-name PAL-only block
+    ("#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)\n#ifdef VERSION_CHN\n#else\n#endif\n#else\n#endif", 0),
+    ("#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)\n#ifdef VERSION_CN\n#else\n#ifdef VERSION_CHN\n#else\n#endif\n#endif\n#else\n#endif", 0),
+    ("#if defined(VERSION_KOR) || defined(VERSION_CHN)\n#ifdef VERSION_CHN\n#else\n#endif\n#else\n#endif", 0),
+    ("#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_CHN)\n#endif", 0),
+    ("#if !defined(VERSION_PAL) && !defined(VERSION_NTSC) && !defined(VERSION_JUN26)\n#ifdef VERSION_CHN\n#else\n#endif\n#else\n#endif", 0),
+    ("#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)\n#else\n#endif", 0),
+    ("#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_JUN26)\n#if !defined(VERSION_CN) && !defined(VERSION_CHN)\n#endif\n#endif", 0),
     ("#if 0\n#ifdef VERSION_JPN\n#endif\n#elif 1\n#endif", 0),
     ("#if defined(VERSION_JPN) && defined(VERSION_KOR)\n#endif", 1),
     ("#if defined(VERSION_JPN) || !defined(VERSION_KOR)\n#endif", 1),
@@ -275,7 +286,15 @@ def self_test() -> int:
                              ("#if !defined(VERSION_PAL) && !defined(VERSION_JUN26)", "cn", True),
                              ("#if !defined(VERSION_PAL) && !defined(VERSION_JUN26)", "aug6", True),
                              ("#if !defined(VERSION_PAL) && !defined(VERSION_JUN26)", "pal", False),
-                             ("#ifdef VERSION_CN", "kor", False)):
+                             ("#ifdef VERSION_CN", "kor", False),
+                             ("#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)", "chn", True),
+                             ("#if defined(VERSION_KOR) || defined(VERSION_CN)", "chn", False),
+                             ("#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_CN) && !defined(VERSION_CHN)", "chn", False),
+                             ("#if !defined(VERSION_PAL) && !defined(VERSION_JUN26)", "chn", True),
+                             ("#if !defined(VERSION_PAL) && !defined(VERSION_NTSC) && !defined(VERSION_JUN26)", "aug6", True),
+                             ("#if defined(VERSION_PAL) || defined(VERSION_AUG6) || defined(VERSION_JUN26)", "chn", False),
+                             ("#ifdef VERSION_CN", "chn", False),
+                             ("#ifdef VERSION_CHN", "cn", False)):
         _, slugs, positive = version_condition(line)
         ok = condition_holds(slugs, positive, slug) == want
         failed += not ok

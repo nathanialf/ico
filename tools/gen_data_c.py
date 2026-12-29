@@ -302,6 +302,17 @@ VERSION_LINES_SELF_TEST = (
      {"pal": "p", "jpn": "l", "kor": "l", "cn": "l", "ntsc": "l", "aug6": "l", "jun26": "p"}),
     ("#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_JUN26)\n#ifndef VERSION_CN\np\n#endif\n#endif",
      {"pal": "p", "kor": "", "cn": "", "ntsc": "p", "jun26": ""}),
+    # an eighth target named beside the second and the seventh, with its own block inside the arm
+    # beside the seventh's or in the arm it shares with the second, and the complement that
+    # leaves three names out where five would pass the column limit
+    ("#if defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)\n#ifdef VERSION_CN\nc\n#else\n#ifdef VERSION_CHN\nm\n#else\nk\n#endif\n#endif\n#else\nj\n#endif",
+     {"jpn": "j", "kor": "k", "cn": "c", "chn": "m"}),
+    ("#if defined(VERSION_JPN) || defined(VERSION_KOR) || defined(VERSION_CN) || defined(VERSION_CHN)\n#if defined(VERSION_KOR) || defined(VERSION_CHN)\n#ifdef VERSION_CHN\nm\n#else\nk\n#endif\n#else\nj\n#endif\n#else\np\n#endif",
+     {"pal": "p", "jpn": "j", "kor": "k", "cn": "j", "chn": "m", "ntsc": "p"}),
+    ("#if !defined(VERSION_PAL) && !defined(VERSION_NTSC) && !defined(VERSION_JUN26)\n#ifdef VERSION_CHN\nm\n#else\nl\n#endif\n#else\np\n#endif",
+     {"pal": "p", "jpn": "l", "kor": "l", "cn": "l", "chn": "m", "ntsc": "p", "aug6": "l", "jun26": "p"}),
+    ("#if !defined(VERSION_JPN) && !defined(VERSION_KOR) && !defined(VERSION_JUN26)\n#if !defined(VERSION_CN) && !defined(VERSION_CHN)\np\n#endif\n#endif",
+     {"pal": "p", "cn": "", "chn": "", "aug6": "p", "jun26": ""}),
 )
 
 
