@@ -118,8 +118,10 @@ are this project's, as is `sce/libsndn2/sound.h`, named after its member
 it. The listing attributes no rows to `/usr/local/sce/ee/include`, so no SDK
 header compiled code into the game. This link, like the Japanese and
 Korean ones, has no `libscf` member, so this branch has no `sce/libscf/` and
-no `libscf.h`. The font library only this link has, `sce/libgb18030/`, has no
-header: `main.c` declares the one function it calls, `fontRomCheck`.
+no `libscf.h`. The font library only this link has, `sce/libgb18030/`, has one
+header, `fontlib.h`, with its records and prototypes; its name is derived like
+everything in it, and `main.c` includes it for the one function the game
+calls, `fontRomCheck`.
 
 ## Derived names
 

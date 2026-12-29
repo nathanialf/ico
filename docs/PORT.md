@@ -4,8 +4,7 @@
 that is being turned into a native PC port (64-bit Linux and Windows). Its
 reference is `main`, which rebuilds the PAL boot ELF with the period
 toolchain and holds no disc data. This branch rebuilds the mainland China
-boot ELF the same way, its font library still read from the disc
-([`TARGETS.md`](TARGETS.md)), and is a reference for that build only; the
+boot ELF the same way ([`TARGETS.md`](TARGETS.md)) and is a reference for that build only; the
 port does not build on it. The port keeps the game code under `ico2/` but builds it
 with a modern host compiler and drops byte matching.
 

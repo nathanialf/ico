@@ -63,9 +63,9 @@ skips it.
 2. Fetches **ee-gcc 2.9-991111-01** into `tools/cc/ee-gcc2.9-991111/` from
    the `decompme/compilers` releases. Its bundled `as` (ee-as 2.9-991111)
    assembles the game, libc, libm and libgcc. It also fetches **ee-gcc 2.96**
-   into `tools/cc/ee-gcc2.96/` for its bundled SCE assembler
-   (2.10-ee-001003-1), which assembles Sony's SDK archives; that compiler is
-   never run. The script warns when a compiler is present but does not run
+   into `tools/cc/ee-gcc2.96/`: its bundled SCE assembler (2.10-ee-001003-1)
+   assembles Sony's SDK archives, and the compiler itself (2.96-ee-001003-1)
+   builds one archive, the font library `sce/libgb18030/`. The script warns when a compiler is present but does not run
    (missing 32-bit libraries).
 3. Checks for `mips-linux-gnu-objcopy`.
 4. Builds the linker and the VU assembler from public GPL source (next
@@ -172,9 +172,11 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
 (`tools/gen_ninja.py`):
 
 - compiles every C source under `ico2/` and `sce/` with `tools/compile_c.sh`:
-  ee-gcc 2.9-991111 with the flags of the source's origin (the game
-  `-g -G 8 -fno-common`; Sony's archives `-G 0`; libc, libm and libgcc
-  `-G 0 -fno-builtin`), then the assembler of its archive. Both run through
+  the compiler of its archive (ee-gcc 2.96 for `sce/libgb18030/`, whose object
+  brings the ELF's empty `.mdebug.eabi64` section, ee-gcc 2.9-991111 for all
+  the rest) with the flags of the source's origin (the game
+  `-g -G 8 -fno-common`; Sony's archives and the font library `-G 0`; libc,
+  libm and libgcc `-G 0 -fno-builtin`), then the assembler of its archive. Both run through
   `tools/period_env.sh`, which preloads `tools/period_obstack.c` to restore
   the obstack chunk size of the machine that built the game; ee-as's R5900
   short-loop padding depends on it;
@@ -205,9 +207,8 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
   member's ROM range with its relocations applied, and a label a source
   spells inside the member (`D_<VMA>`) is bound to the member's symbol plus
   its offset by `build/chn/data/<member>.alias.ld`;
-- writes the stubs, when `config/stubs.chn.txt` has rows (on this branch
-  they are one object, `sce/libgb18030/fontlib.c`, the font library only this
-  disc links: its 68 functions and its .data and .rodata runs). While a target is
+- writes the stubs, when `config/stubs.chn.txt` has rows (on this branch it
+  has none, as on `main`, and this step does nothing). While a target is
   rebuilt from a tree seeded from another, a function whose C does not yet
   give that target's bytes is listed there with its address range and its
   translation unit, and the C
@@ -279,15 +280,11 @@ ELF and ROM (`tools/verify_elf.py`), and writes `build.ninja` with
   `build/chn/ico.layout.elf`), relocated fields masked, and with `--order` each
   TU's function order with the target's, naming a stub placed before
   functions the target emits earlier;
-- assembles `sce/libgb18030/fontlib_mdebug.s`, scaffolding that goes with the
-  stubs: this ELF has a 28th section header, an empty `.mdebug.eabi64` no
-  other build has, which the font library's object brings (ee-gcc 2.96's cc1
-  writes that directive at the top of every file, 2.9-991111's has none) and
-  the stubs cannot. `config/link.chn.ld` lists the twelve overlay sections so
-  that the empty one follows them, as in the disc's header table;
 - links with ld 2.10 and `config/link.chn.ld`, once to `build/chn/ico.syms.elf`
   (symbols kept, with the map `build/chn/ico.chn.map`) and once stripped to
-  `build/chn/ico.elf`, as the base is;
+  `build/chn/ico.elf`, as the base is. The script lists the twelve overlay
+  sections and, after them, the font library's empty `.mdebug.eabi64`, so the
+  section headers are in the disc's order;
 - writes `build/chn/ico.rom` with `objcopy -O binary`;
 - runs `tools/check_elf.py --gate`: every allocated section of
   `build/chn/ico.elf` must hold the base ELF's bytes at the base's addresses,

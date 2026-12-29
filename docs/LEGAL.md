@@ -187,17 +187,16 @@ by the same instruction-stream correlation against the Korean build: of the
 5727 functions the census pairs, 5483 have equal bodies, and nearly all the
 others differ only in ids and counts that follow the tables' new rows. Every
 one of them compiles to this ELF's bytes at the address the link gives it.
-The font library (below) pairs with no function of any other build, so its
-names are derived. No
+The font library, `sce/libgb18030/`, pairs with no function of any other
+build: its source was written from this ELF's code, and its names are derived. No
 name or address comes from any file of the disc other than the user's own
 ELF.
 
 Of the user's disc the build reads `SYSTEM.CNF`, to find the boot file, and
-`SCCS_400.05`: it checks the ELF's SHA-1, generates the 72 data-only members
-from it (above) and, until its source is written, reads the words of the font
-library only this disc links (`config/stubs.chn.txt`, written to gitignored
-`build/chn/stubs/`). Every other function, the five VU1 microprograms and
-Sony's libraries are compiled or assembled from the tracked sources.
+`SCCS_400.05`: it checks the ELF's SHA-1 and generates the 72 data-only
+members from it (above). Every function, the five VU1 microprograms and
+Sony's libraries are compiled or assembled from the tracked sources; nothing
+of the code is read from the disc.
 `tools/extract_elf.sh` copies `SYSTEM.CNF` into gitignored `baserom/chn/`.
 The disc's other files (its data archive `DFDATAS/DATA.DF`, the IOP modules
 and `IOPRP224.IMG`) are never read by the build and never committed.

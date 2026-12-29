@@ -7,10 +7,9 @@ toolchain the game was built with. Every byte the console loads is identical
 to the disc's (the ROM image SHA-1 matches), and so is the ELF file itself
 (its SHA-1 matches the disc's). Every object of the link is built from the
 sources under `ico2/` and `sce/`, or, for the game's code-less data members,
-generated from the user's own disc at build time, as on `main`, with one
-exception: the font library only this disc links (68 functions, one object)
-is not in source yet, and the build reads it from the user's own disc
-(`config/stubs.chn.txt`).
+generated from the user's own disc at build time, as on `main`. One object is
+in no other build: a Chinese font library of 68 functions,
+`sce/libgb18030/fontlib.c`, whose names are all derived.
 
 The mainland China build is the latest of the builds this project covers:
 its debug menu's `DISC VER.` line reads `Oct 27 2003` `16:54:44` (`debug.c`; the Korean
@@ -138,15 +137,16 @@ sce/<archive>/              Sony's runtime libraries (libkernl, libgraph,
                             libdma, libpad, libmc, libcdvd, libmpeg, libipu,
                             libpkt, libsndn2, libvu0) and the compiler's
                             newlib libc and libm and libgcc, plus crt0.s;
-                            this link has no libscf member, and its font
-                            library, libgb18030, is stubs
+                            this link has no libscf member, and it alone has
+                            libgb18030, the Chinese font library (a derived
+                            name)
 config/                     link_order.chn.txt (every object in link order),
                             link.chn.ld (the linker script),
                             data_members.chn.txt (the data-only members),
                             data_schema.chn.txt (the record type, count and
                             names of each member built as C),
-                            stubs.chn.txt (the campaign stub list: the font
-                            library),
+                            stubs.chn.txt (the campaign stub list, with no
+                            rows),
                             sha1sums.chn.txt
 tools/                      setup, extraction, build and gate scripts, the
                             same on every target branch, listed in
@@ -170,9 +170,10 @@ from a Sony SDK.
 
 | tool | role | source | licence |
 | --- | --- | --- | --- |
-| ee-gcc 2.9-991111-01 | compiles every C file | `decompme/compilers` release `ee-gcc2.9-991111-01.tar.xz` | GNU GPL (GCC) |
+| ee-gcc 2.9-991111-01 | compiles every C file but the font library's | `decompme/compilers` release `ee-gcc2.9-991111-01.tar.xz` | GNU GPL (GCC) |
 | ee-as 2.9-991111 (bundled with that compiler) | assembles the game, libc, libm and libgcc | same archive | GNU GPL (binutils) |
-| SCE ee-as 2.10-ee-001003-1 (bundled with ee-gcc 2.96) | assembles the SDK archives under `sce/` | `decompme/compilers` release `ee-gcc2.96.tar.xz`; only its assembler runs | GNU GPL (binutils) |
+| SCE ee-gcc 2.96-ee-001003-1 | compiles `sce/libgb18030/`, the font library | `decompme/compilers` release `ee-gcc2.96.tar.xz` | GNU GPL (GCC) |
+| SCE ee-as 2.10-ee-001003-1 (bundled with that compiler) | assembles the SDK archives and the font library under `sce/` | same archive | GNU GPL (binutils) |
 | GNU ld 2.10 with `tools/binutils-2.10-ee.patch` and `tools/binutils-2.10-dvp-ld.patch` | links `build/chn/ico.elf` | `ftp.gnu.org` `binutils-2.10.tar.gz` (sha256 pinned in `tools/setup.sh`) | GPL-2.0-or-later |
 | dvp-as with `tools/binutils-dvp-overlay-fill.patch` | assembles the VU1 microprograms | ps2dev `binutils-gdb`, branch `dvp-v2.45.1`, commit `3eb45ea3` | GPL-3.0-or-later |
 
@@ -180,7 +181,10 @@ The assembler follows the archive, as the disc's link did: the PAL disc's
 MAIN.MAP takes libc, libm and libgcc from the compiler's install and every
 other library
 from Sony's SDK install, whose objects carry the later assembler's delay-slot
-filling (`tools/compile_c.sh`). The game compiles with `-g -G 8
+filling (`tools/compile_c.sh`). The compiler follows the archive too: the font
+library's functions save registers in 8-byte stack slots and the ELF has the
+empty `.mdebug.eabi64` section, both of which ee-gcc 2.96 writes and
+2.9-991111 does not ([`docs/TARGETS.md`](docs/TARGETS.md)). The game compiles with `-g -G 8
 -fno-common`, Sony's libraries with `-G 0` and no `-g`, newlib and libgcc
 also with `-fno-builtin`. The first ld patch backports the R5900 machine type and the
 DVP overlay sections from ps2dev's `binutils-2.14-PS2.patch`; the second

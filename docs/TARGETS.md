@@ -60,12 +60,18 @@ Prints and assertions:
 Code only this build has: the font library, `sce/libgb18030/fontlib.c`,
 between `libsndn2` and `libm` in the link. It turns a GB18030 code into a
 glyph of the console's font ROM (`rom2:GB18030`, `rom2:FNTHANCH`) and keeps
-drawn glyphs in a cache; the game calls only its `fontRomCheck`. Its 68
-functions are stubs read from the user's disc at build time
-(`config/stubs.chn.txt`), and every name in it is derived. The compiler and
-flags that built it are not settled. Its object also brings an empty section,
-`.mdebug.eabi64`, that no other build has; until the library is in source,
-`sce/libgb18030/fontlib_mdebug.s` stands in for it.
+glyphs in memory or in a cache; the game calls only its `fontRomCheck`. The
+disc names nothing of it, so the directory, the file and the names of its 68
+functions, its records and its fields are derived.
+
+The library is the one archive built by another compiler, SCE's ee-gcc
+2.96-ee-001003-1, with the SDK archives' flags and assembler
+(`tools/compile_c.sh`). Two things in the ELF show it. The library's functions
+save registers in 8-byte stack slots, where ee-gcc 2.9-991111, which built
+everything else, uses 16-byte ones. And the ELF has an empty section that no
+other build has, `.mdebug.eabi64`: 2.96 opens every file it writes with that
+section's directive, 2.9-991111 has none, and the library's object brings it to
+the link.
 
 Link order. The Korean link's, with the font library added; `libscf` is
 absent and `texture-path` is in `.rodata`, as there. `DObj.c`'s `.rodata`
