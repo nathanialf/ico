@@ -300,7 +300,7 @@ target is chosen by `VERSION=<slug>`. Each target has its own
 | `jpn` | `jpn` | the single-target Japanese tree as it was at `4506374a6`, frozen, but for hotfixes and main's shared layer; current release `jpn-v1.0.3` (`346523c6c`) |
 | `kor` | `kor` | the single-target Korean tree as it was at `b65c0fcf4` (`kor-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `kor-v1.0.2` (`02f2fa99b`) |
 | `cn` | `cn` | the single-target Asian tree as it was at `c54f8b607` (`cn-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `cn-v1.0.1` (`8fc4618e1`) |
-| `chn` | `chn` | the single-target mainland China tree as it was at `2e141fa4d`, frozen, but for hotfixes and main's shared layer |
+| `chn` | `chn` | the single-target mainland China tree as it was at `2e141fa4d` (`chn-v1.0.0`), frozen, but for hotfixes and main's shared layer |
 | `ntsc` | `ntsc` | the single-target USA tree as it was at `8c99cc75a` (`ntsc-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `ntsc-v1.0.2` (`4efc38828`) |
 | `aug6` | `aug6` | the single-target prototype tree as it was at `c8e730628` (`aug6-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `aug6-v1.0.2` (`33e69cd35`) |
 | `jun26` | `jun26` | the single-target demo tree as it was at `230819536` (`jun26-v1.0.0`), frozen, but for hotfixes and main's shared layer; current release `jun26-v1.0.2` (`5e83f0685`) |
